@@ -175,8 +175,8 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     '\n'
                     '- **[Metabolic Models](MetabolicModel.md)**: Systems biology '
                     'models of cellular metabolism,\n'
-                    '  including flux balance analysis, kinetic modeling, and '
-                    'constraint-based approaches for\n'
+                    '  including flux balance analysis and constraint-based '
+                    'approaches for\n'
                     '  understanding metabolic perturbations.\n'
                     '\n'
                     '- **[Kinetic Models](KineticModel.md)**: Mechanistic models '
@@ -1870,9 +1870,9 @@ class LogicalModel(InSilicoModel):
     """
     A network model in which each component takes one of a small number of discrete activity levels, and is updated by logical rules over the levels of its regulators. Boolean models, where each component is on or off, are the commonest kind; multi-valued and probabilistic Boolean models are included. Often derived from a molecular interaction map and exchanged as SBML-qual.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to BOOLEAN_NETWORK in DisMech's "
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['MAMO:0000030'],
+         'comments': ["Corresponds to BOOLEAN_NETWORK in DisMech's "
                       'ComputationalModelTypeEnum.'],
-         'exact_mappings': ['MAMO:0000030'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'narrow_mappings': ['MAMO:0000053']})
 
@@ -1925,7 +1925,7 @@ class AgentBasedModel(InSilicoModel):
 
 class BiomechanicalModel(InSilicoModel):
     """
-    A continuum-mechanics model of how a tissue, organ or body region deforms or carries load, usually solved by the finite element method on a mesh of the anatomy. Its outputs are mechanical quantities such as stress, strain and strain rate. Example: a finite element model of the human head that predicts where brain tissue strain is highest during an impact.
+    A continuum-mechanics model of how a tissue, organ or body region deforms or carries load, usually solved by the finite element method on a mesh of the anatomy. Its outputs are mechanical quantities such as stress, strain and strain rate. Example: a three-dimensional computational model of the human head that predicts where brain tissue strain is highest during an impact.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to BIOMECHANICAL in DisMech's "
                       'ComputationalModelTypeEnum.',

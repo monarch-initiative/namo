@@ -72,7 +72,7 @@ description: |
     biological systems.
 
   - **[Metabolic Models](MetabolicModel.md)**: Systems biology models of cellular metabolism,
-    including flux balance analysis, kinetic modeling, and constraint-based approaches for
+    including flux balance analysis and constraint-based approaches for
     understanding metabolic perturbations.
 
   - **[Kinetic Models](KineticModel.md)**: Mechanistic models whose state variables change
@@ -882,9 +882,12 @@ classes:
         description: >-
           Cross-validation strategy and results
 
-  # Mechanistic in silico models. Each class below corresponds to a value of
-  # DisMech's ComputationalModelTypeEnum that had no NAMO class; the comment on
-  # each names it, so the two schemas can be crosswalked.
+  # ------------------------------------------
+  # Mechanistic in silico models: KineticModel, LogicalModel, AgentBasedModel
+  # and BiomechanicalModel. Each corresponds to a value of DisMech's
+  # ComputationalModelTypeEnum that had no NAMO class; the comment on each
+  # names it, so the two schemas can be crosswalked.
+  # ------------------------------------------
   KineticModel:
     is_a: InSilicoModel
     description: >-
@@ -917,7 +920,7 @@ classes:
     comments:
       - >-
         Corresponds to BOOLEAN_NETWORK in DisMech's ComputationalModelTypeEnum.
-    exact_mappings:
+    close_mappings:
       - MAMO:0000030  # logical model
     narrow_mappings:
       - MAMO:0000053  # boolean model
@@ -941,8 +944,9 @@ classes:
       A continuum-mechanics model of how a tissue, organ or body region deforms
       or carries load, usually solved by the finite element method on a mesh of
       the anatomy. Its outputs are mechanical quantities such as stress, strain
-      and strain rate. Example: a finite element model of the human head that
-      predicts where brain tissue strain is highest during an impact.
+      and strain rate. Example: a three-dimensional computational model of the
+      human head that predicts where brain tissue strain is highest during an
+      impact.
     comments:
       - >-
         Corresponds to BIOMECHANICAL in DisMech's ComputationalModelTypeEnum.
@@ -952,6 +956,9 @@ classes:
         that mechanical quantity to the injury.
     related_mappings:
       - MAMO:0000034  # finite element spatial model
+  # ------------------------------------------
+  # End of mechanistic in silico models
+  # ------------------------------------------
 
   # Legacy for backward compatibility
   MetabolicModel:
