@@ -42,7 +42,7 @@ jobs:
 
       # https://github.com/anthropics/claude-code-action
       - name: Review the pull request
-        uses: anthropics/claude-code-action@v1.0.275
+        uses: anthropics/claude-code-action@v1.0.290
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Post as github-actions[bot] with this job's token, so the
