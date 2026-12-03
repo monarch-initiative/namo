@@ -1,10 +1,10 @@
 id: "organoid:001"
 name: "3D Brain Organoid Model"
 description: >-
-  A 3D brain organoid derived from human induced pluripotent stem cells (iPSCs) 
-  that recapitulates key aspects of early human brain development. The organoid 
-  contains neural progenitor cells, mature neurons, astrocytes, and oligodendrocytes 
-  organized in cortical-like structures with defined layers. Used for modeling 
+  A 3D brain organoid derived from human induced pluripotent stem cells (iPSCs)
+  that recapitulates key aspects of early human brain development. The organoid
+  contains neural progenitor cells, mature neurons, astrocytes, and oligodendrocytes
+  organized in cortical-like structures with defined layers. Used for modeling
   neurodevelopmental disorders and drug screening.
 type: "Organoid"
 organ_modeled:
@@ -21,14 +21,16 @@ cell_types:
     name: "neural progenitor cell"
   - id: "CL:0000125"
     name: "glial cell"
-cell_source: "Human induced pluripotent stem cells (iPSCs) from healthy donors"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells (iPSCs) from healthy donors"
 differentiation_method: >-
-  Dual SMAD inhibition protocol with LDN193189 and SB431542 followed by 
-  neural induction using N2B27 medium. Organoids are generated using 
+  Dual SMAD inhibition protocol with LDN193189 and SB431542 followed by
+  neural induction using N2B27 medium. Organoids are generated using
   hanging drop method followed by embedding in Matrigel droplets.
 culture_system: >-
-  Matrigel dome culture with orbital shaking at 80 rpm. Organoids are 
-  maintained in neural differentiation medium with regular feeding every 
+  Matrigel dome culture with orbital shaking at 80 rpm. Organoids are
+  maintained in neural differentiation medium with regular feeding every
   3-4 days for up to 60 days.
 models:
   - biological_system_modeled: "neurodevelopment:001"

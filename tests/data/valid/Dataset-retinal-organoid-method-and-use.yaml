@@ -19,7 +19,9 @@ model_systems:
         name: "photoreceptor cell"
       - id: "CL:0000740"
         name: "retinal ganglion cell"
-    cell_source: "Human induced pluripotent stem cells"
+    cell_source:
+      - IPSC_DERIVED
+    cell_source_description: "Human induced pluripotent stem cells"
     references:
       - id: "PMID:37686457"
         title: "Establishing Functional Retina in a Dish: Progress and Promises of Induced Pluripotent Stem Cell-Based Retinal Neuron Differentiation"
@@ -46,7 +48,9 @@ model_systems:
     cell_types:
       - id: "CL:0000210"
         name: "photoreceptor cell"
-    cell_source: >-
+    cell_source:
+      - IPSC_DERIVED
+    cell_source_description: >-
       Induced pluripotent stem cells from a Leber congenital amaurosis type 10
       patient homozygous for CEP290 c.2991+1655A>G
     references:

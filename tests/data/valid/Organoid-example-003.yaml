@@ -1,10 +1,10 @@
 id: "organoid:003"
 name: "Human Intestinal Organoid"
 description: >-
-  A 3D intestinal organoid derived from human intestinal stem cells that 
-  recapitulates the architecture and function of the small intestine. 
-  Contains crypt-villus structures with stem cells, Paneth cells, 
-  enterocytes, and goblet cells. Exhibits barrier function, nutrient 
+  A 3D intestinal organoid derived from human intestinal stem cells that
+  recapitulates the architecture and function of the small intestine.
+  Contains crypt-villus structures with stem cells, Paneth cells,
+  enterocytes, and goblet cells. Exhibits barrier function, nutrient
   absorption, and antimicrobial peptide secretion.
 type: "Organoid"
 organ_modeled:
@@ -21,15 +21,17 @@ cell_types:
     name: "intestinal enteroendocrine cell"
   - id: "CL:0002250"
     name: "intestinal crypt stem cell"
-cell_source: "Human small intestinal crypts isolated from biopsy samples"
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+cell_source_description: "Human small intestinal crypts isolated from biopsy samples"
 differentiation_method: >-
-  Intestinal stem cells are embedded in Matrigel and cultured in 
-  IntestiCult medium containing Wnt3a, R-spondin1, Noggin, and EGF. 
-  Organoids develop crypt-villus architecture through self-organization 
+  Intestinal stem cells are embedded in Matrigel and cultured in
+  IntestiCult medium containing Wnt3a, R-spondin1, Noggin, and EGF.
+  Organoids develop crypt-villus architecture through self-organization
   over 5-7 days.
 culture_system: >-
-  Matrigel dome culture in 24-well plates with IntestiCult Organoid 
-  Growth Medium. Cultures maintained at 37°C with 5% CO2, passaged 
+  Matrigel dome culture in 24-well plates with IntestiCult Organoid
+  Growth Medium. Cultures maintained at 37°C with 5% CO2, passaged
   every 7-10 days by mechanical dissociation.
 models:
   - biological_system_modeled: "intestinal_barrier:001"

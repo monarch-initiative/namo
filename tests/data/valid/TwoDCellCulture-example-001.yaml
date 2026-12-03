@@ -13,7 +13,9 @@ complexity_level: "MODERATE"
 cell_types:
   - id: "CL:0000182"
     name: "hepatocyte"
-cell_source: "Primary human hepatocytes isolated from healthy donor liver tissue"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human hepatocytes isolated from healthy donor liver tissue"
 substrate_type: "Collagen-coated tissue culture plates with hepatocyte attachment factor"
 confluence_level: 0.85
 passage_protocol: "Primary cells, passage 0 - no passaging required, maintained for 3-7 days"

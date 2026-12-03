@@ -1,12 +1,12 @@
 id: "organonchip:002"
 name: "Human Lung Alveolus Chip for COVID-19"
 description: >-
-  A human lung alveolus-on-chip model designed to study SARS-CoV-2 infection and 
-  viral pneumonia. Features alveolar epithelial cells (enriched in AT2 cells expressing 
-  ACE2 receptor) interfaced with pulmonary microvascular endothelium. The chip 
-  incorporates cyclic mechanical strain to simulate breathing motions, which amplifies 
-  innate immune responses via mechanosensitive pathways (TRPV4 and RAGE signaling). 
-  Upon infection, the model exhibits cytokine storm-like responses and transcriptomic 
+  A human lung alveolus-on-chip model designed to study SARS-CoV-2 infection and
+  viral pneumonia. Features alveolar epithelial cells (enriched in AT2 cells expressing
+  ACE2 receptor) interfaced with pulmonary microvascular endothelium. The chip
+  incorporates cyclic mechanical strain to simulate breathing motions, which amplifies
+  innate immune responses via mechanosensitive pathways (TRPV4 and RAGE signaling).
+  Upon infection, the model exhibits cytokine storm-like responses and transcriptomic
   changes closely resembling severe viral infections in human lungs.
 type: "OrganOnChip"
 organ_modeled:
@@ -19,7 +19,9 @@ cell_types:
     name: "pulmonary alveolar type 1 cell"
   - id: "CL:0002543"
     name: "vein endothelial cell"
-cell_source: "Primary human alveolar epithelial cells and lung microvascular endothelial cells"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human alveolar epithelial cells and lung microvascular endothelial cells"
 microfluidic_design:
   id: "microfluidic:002"
   name: "Lung Alveolus Chip Design"

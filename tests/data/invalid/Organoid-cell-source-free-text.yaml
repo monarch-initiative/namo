@@ -1,0 +1,6 @@
+# Invalid: cell_source takes values from CellSourceEnum. Prose belongs in
+# cell_source_description.
+id: "namo:example/organoid-cell-source-free-text"
+name: "Organoid with a free-text cell source"
+cell_source:
+  - "Human induced pluripotent stem cells from healthy donors"

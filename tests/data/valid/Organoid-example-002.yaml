@@ -1,10 +1,10 @@
 id: "organoid:002"
 name: "Hepatic Organoid Model"
 description: >-
-  A liver organoid system derived from human hepatocytes and cholangiocytes 
-  that recapitulates key hepatic functions including albumin production, 
-  urea synthesis, and cytochrome P450 metabolism. The organoid maintains 
-  hepatocyte polarity and bile canaliculi formation, making it suitable 
+  A liver organoid system derived from human hepatocytes and cholangiocytes
+  that recapitulates key hepatic functions including albumin production,
+  urea synthesis, and cytochrome P450 metabolism. The organoid maintains
+  hepatocyte polarity and bile canaliculi formation, making it suitable
   for drug metabolism and hepatotoxicity studies.
 type: "Organoid"
 organ_modeled:
@@ -19,15 +19,17 @@ cell_types:
     name: "hepatic stellate cell"
   - id: "CL:0000091"
     name: "Kupffer cell"
-cell_source: "Primary human hepatocytes and cholangiocytes isolated from donor liver tissue"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human hepatocytes and cholangiocytes isolated from donor liver tissue"
 differentiation_method: >-
-  Co-culture of primary hepatocytes and cholangiocytes in hepatocyte 
-  culture medium supplemented with hepatocyte growth factor (HGF) and 
-  epidermal growth factor (EGF). Organoids form through self-organization 
+  Co-culture of primary hepatocytes and cholangiocytes in hepatocyte
+  culture medium supplemented with hepatocyte growth factor (HGF) and
+  epidermal growth factor (EGF). Organoids form through self-organization
   over 7-10 days.
 culture_system: >-
-  Low-attachment plates with hepatocyte organoid medium containing 
-  Wnt3a, R-spondin, and Noggin. Cultures maintained at 37°C with 5% CO2 
+  Low-attachment plates with hepatocyte organoid medium containing
+  Wnt3a, R-spondin, and Noggin. Cultures maintained at 37°C with 5% CO2
   and medium changed every 2-3 days.
 models:
   - biological_system_modeled: "hepatic_function:001"

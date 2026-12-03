@@ -27,7 +27,9 @@ cell_types:
     name: "neuron"
   - id: "CL:0000127"
     name: "astrocyte"
-cell_source: "Primary human neurons and astrocytes derived from fetal brain tissue"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human neurons and astrocytes derived from fetal brain tissue"
 interaction_mechanisms:
   - "Gap junction communication"
   - "Neurotrophic factor secretion"

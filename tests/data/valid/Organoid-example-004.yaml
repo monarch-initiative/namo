@@ -24,7 +24,9 @@ cell_types:
     name: "blood vessel endothelial cell"
   - id: "CL:1000692"
     name: "kidney interstitial fibroblast"
-cell_source: "Human induced pluripotent stem cells (iPSCs) from healthy donors"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells (iPSCs) from healthy donors"
 differentiation_method: >-
   Protocol based on developmental kidney organogenesis using sequential growth
   factor treatment including activating canonical Wnt signaling, followed by
