@@ -25,7 +25,8 @@ CellularSystem:
       bindings: CL (Cell Ontology)
 
     cell_source:  # MIACA: Cell sourcing
-      description: Primary, iPSC-derived, immortalized
+      range: CellSourceEnum
+      description: Primary, stem-cell-derived, immortalized
 
     culture_conditions:  # MIACA: Culture parameters
       description: Media, supplements, conditions
@@ -111,7 +112,8 @@ organoid:
     - id: CL:0000182
       name: hepatocyte
 
-  cell_source: "iPSC-derived"
+  cell_source:
+    - IPSC_DERIVED
 
   culture_conditions: |
     Hepatocyte maturation medium with

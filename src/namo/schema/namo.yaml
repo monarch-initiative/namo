@@ -373,7 +373,12 @@ classes:
         guideline for cellular assays. This class has not been checked against it.
     abstract: true
     see_also:
-      - https://miaca.sourceforge.net/
+      - https://doi.org/10.5966/sctm.2015-0393
+    exact_mappings:
+      - MIACA:cellular_assay
+    slots:
+      - cell_source
+      - cell_source_description
     attributes:
       cell_types:
         range: Cell
@@ -385,9 +390,6 @@ classes:
           - binds_value_of: id
             range: CellTypeEnum
             obligation_level: REQUIRED
-      cell_source:
-        description: >-
-          Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)
       differentiation_method:
         description: >-
           Method used to differentiate the cells into the cell type or structure
@@ -507,6 +509,11 @@ classes:
     abstract: true
     see_also:
       - https://www.iso.org/standard/74157.html
+    exact_mappings:
+      - ISO22916:microfluidic_device
+    slots:
+      - cell_source
+      - cell_source_description
     attributes:
       microfluidic_design:
         range: MicrofluidicDesign
@@ -561,9 +568,6 @@ classes:
           - binds_value_of: id
             range: CellTypeEnum
             obligation_level: REQUIRED
-      cell_source:
-        description: >-
-          Source of cells (e.g., primary human cells, iPSC-derived, cell line, patient-derived)
 
   TissueOnChip:
     is_a: MicrophysiologicalSystem
@@ -1854,6 +1858,22 @@ slots:
     description: A human-readable description for a thing
   type:
     designates_type: true
+  cell_source:
+    range: CellSourceEnum
+    multivalued: true
+    description: >-
+      How the cells of the model were obtained: taken from tissue as primary
+      cells, grown from adult stem cells, differentiated from pluripotent stem
+      cells, or taken from an immortalized line. Give more than one value when
+      the model combines cells obtained in different ways, such as a cell line
+      co-cultured with primary cells. This says nothing about the donor or the
+      state of the tissue; put that, and any other detail, in
+      cell_source_description. (namo#24)
+  cell_source_description:
+    description: >-
+      Free-text detail on where the cells came from that cell_source does not
+      hold: the donor or patient, the tissue and whether it was healthy or
+      diseased, the supplier, a genotype.
 
 enums:
 
@@ -2217,6 +2237,40 @@ enums:
         description: >-
           One study's use of a method: the cells, conditions and treatments
           that study used, as its paper reports them.
+
+  CellSourceEnum:
+    description: >-
+      How the cells of a cellular model were obtained. This is separate from
+      the culture format, which is the model's class: cells from any of these
+      sources can be grown as a 2D culture, a 3D culture, an organoid or on a
+      chip. It is also separate from whose tissue the cells came from and
+      whether that tissue was healthy or diseased. (namo#24)
+    permissible_values:
+      PRIMARY:
+        description: >-
+          Differentiated cells isolated from tissue or blood and cultured
+          without first expanding a stem cell population, with a finite
+          lifespan in culture. Example: primary human hepatocytes.
+      ADULT_STEM_CELL_DERIVED:
+        description: >-
+          Grown from the resident stem or progenitor cells of a tissue.
+          Example: intestinal organoids grown from crypt stem cells.
+      IPSC_DERIVED:
+        description: >-
+          Differentiated from induced pluripotent stem cells.
+      ESC_DERIVED:
+        description: >-
+          Differentiated from embryonic stem cells.
+      PSC_DERIVED:
+        description: >-
+          Differentiated from pluripotent stem cells, where the source does
+          not say whether they were induced or embryonic. Use IPSC_DERIVED or
+          ESC_DERIVED when it does.
+      IMMORTALIZED_CELL_LINE:
+        description: >-
+          A continuous cell line that can be passaged indefinitely, whether it
+          arose from a tumour or was immortalized deliberately. Examples:
+          HepG2, A549, hTERT-immortalized lines.
 
   BiologicalOrganizationLevelEnum:
     permissible_values:

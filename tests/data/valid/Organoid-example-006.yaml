@@ -25,7 +25,9 @@ cell_types:
     name: "microglial cell"
   - id: "CL:0011020"
     name: "neural progenitor cell"
-cell_source: "Human induced pluripotent stem cells from healthy donors and neurodevelopmental disorder patients"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells from healthy donors and neurodevelopmental disorder patients"
 differentiation_method: >-
   Dual SMAD inhibition protocol using Dorsomorphin and SB431542 to promote neural
   induction, followed by 3D aggregation and long-term culture with growth factors

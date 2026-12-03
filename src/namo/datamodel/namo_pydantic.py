@@ -789,6 +789,36 @@ class DescriptionScopeEnum(str, Enum):
     """
 
 
+class CellSourceEnum(str, Enum):
+    """
+    How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is also separate from whose tissue the cells came from and whether that tissue was healthy or diseased. (namo#24)
+    """
+    PRIMARY = "PRIMARY"
+    """
+    Differentiated cells isolated from tissue or blood and cultured without first expanding a stem cell population, with a finite lifespan in culture. Example: primary human hepatocytes.
+    """
+    ADULT_STEM_CELL_DERIVED = "ADULT_STEM_CELL_DERIVED"
+    """
+    Grown from the resident stem or progenitor cells of a tissue. Example: intestinal organoids grown from crypt stem cells.
+    """
+    IPSC_DERIVED = "IPSC_DERIVED"
+    """
+    Differentiated from induced pluripotent stem cells.
+    """
+    ESC_DERIVED = "ESC_DERIVED"
+    """
+    Differentiated from embryonic stem cells.
+    """
+    PSC_DERIVED = "PSC_DERIVED"
+    """
+    Differentiated from pluripotent stem cells, where the source does not say whether they were induced or embryonic. Use IPSC_DERIVED or ESC_DERIVED when it does.
+    """
+    IMMORTALIZED_CELL_LINE = "IMMORTALIZED_CELL_LINE"
+    """
+    A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines.
+    """
+
+
 class BiologicalOrganizationLevelEnum(str, Enum):
     SUBCELLULAR = "SUBCELLULAR"
     """
@@ -1222,14 +1252,16 @@ class CellularSystem(NAMModel):
          'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
                       'reporting guideline for cellular assays. This class has not '
                       'been checked against it.'],
+         'exact_mappings': ['MIACA:cellular_assay'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://miaca.sourceforge.net/']})
+         'see_also': ['https://doi.org/10.5966/sctm.2015-0393']})
 
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1256,11 +1288,12 @@ class TwoDCellCulture(CellularSystem):
     substrate_type: Optional[str] = Field(default=None, description="""Type of culture substrate (e.g., plastic, glass, coated surfaces)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     confluence_level: Optional[float] = Field(default=None, description="""Typical confluence level maintained (0.0-1.0)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     passage_protocol: Optional[str] = Field(default=None, description="""Standard passaging protocol and frequency""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1287,11 +1320,12 @@ class ThreeDCellCulture(CellularSystem):
     three_d_architecture: Optional[ThreeDArchitectureEnum] = Field(default=None, description="""Type of 3D architecture (spheroid, organoid, scaffold-based, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     matrix_composition: Optional[str] = Field(default=None, description="""Composition of extracellular matrix or scaffold material""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     size_range: Optional[str] = Field(default=None, description="""Typical size range of 3D structures""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1318,11 +1352,12 @@ class CoCulture(CellularSystem):
     coculture_configuration: Optional[CocultureConfigurationEnum] = Field(default=None, description="""Configuration of co-culture (direct contact, transwell, conditioned media)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
     cell_ratios: Optional[list[CellRatio]] = Field(default=None, description="""Ratios of different cell types in the co-culture""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
     interaction_mechanisms: Optional[list[str]] = Field(default=None, description="""Mechanisms of cell-cell interaction (paracrine, direct contact, mechanical)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1355,11 +1390,12 @@ class Organoid(ThreeDCellCulture):
     three_d_architecture: Optional[ThreeDArchitectureEnum] = Field(default=None, description="""Type of 3D architecture (spheroid, organoid, scaffold-based, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     matrix_composition: Optional[str] = Field(default=None, description="""Composition of extracellular matrix or scaffold material""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     size_range: Optional[str] = Field(default=None, description="""Typical size range of 3D structures""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1388,11 +1424,12 @@ class CellLineModel(TwoDCellCulture):
     substrate_type: Optional[str] = Field(default=None, description="""Type of culture substrate (e.g., plastic, glass, coated surfaces)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     confluence_level: Optional[float] = Field(default=None, description="""Typical confluence level maintained (0.0-1.0)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     passage_protocol: Optional[str] = Field(default=None, description="""Standard passaging protocol and frequency""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1419,9 +1456,12 @@ class MicrophysiologicalSystem(NAMModel):
                       'dimensions, connections and initial classification of '
                       'microfluidic devices. This class has not been checked against '
                       'it.'],
+         'exact_mappings': ['ISO22916:microfluidic_device'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/74157.html']})
 
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
@@ -1458,7 +1498,8 @@ class OrganOnChip(MicrophysiologicalSystem):
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'OrganOnChip']} })
-    cell_source: Optional[str] = Field(default=None, description="""Source of cells (e.g., primary human cells, iPSC-derived, cell line, patient-derived)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'OrganOnChip']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
@@ -1493,6 +1534,8 @@ class TissueOnChip(MicrophysiologicalSystem):
          'domain_of': ['TissueOnChip']} })
     tissue_architecture: Optional[str] = Field(default=None, description="""Description of tissue-level architecture and organization""", json_schema_extra = { "linkml_meta": {'domain_of': ['TissueOnChip']} })
     barrier_functions: Optional[list[str]] = Field(default=None, description="""Tissue barrier functions modeled (epithelial, endothelial, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TissueOnChip']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })

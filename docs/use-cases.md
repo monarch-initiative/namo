@@ -19,7 +19,7 @@ dataset:
       cell_types:
         - id: "CL:0000182"
           name: "hepatocyte"
-        - id: "CL:0002145" 
+        - id: "CL:0002145"
           name: "hepatic stellate cell"
       models:
         - biological_system_modeled: "liver_toxicity"
@@ -57,20 +57,20 @@ import pandas as pd
 class NAMRecommendationEngine:
     def __init__(self, namo_database):
         self.database = namo_database
-    
+
     def recommend_models(self, disease_context, endpoint_type, complexity_requirement):
         """Find models matching research requirements"""
         candidates = []
-        
+
         for model in self.database.model_systems:
             # Check disease relevance
             if self._matches_disease_context(model, disease_context):
                 # Evaluate concordance scores
                 score = self._calculate_fitness_score(model, endpoint_type)
                 candidates.append((model, score))
-        
+
         return sorted(candidates, key=lambda x: x[1], reverse=True)
-    
+
     def _calculate_fitness_score(self, model, endpoint_type):
         """Calculate model fitness based on concordance metrics"""
         if hasattr(model, 'models') and model.models:
@@ -111,7 +111,7 @@ dataset:
     - "Stanford University"
     - "MIT"
     - "Johns Hopkins"
-  
+
   model_systems:
     - id: "stanford_brain_org_001"
       name: "Alzheimer's Disease Brain Organoid"
@@ -127,7 +127,7 @@ dataset:
           name: "astrocyte"
         - id: "CL:0002063"
           name: "oligodendrocyte precursor cell"
-      
+
       models:
         - biological_system_modeled: "alzheimers_disease"
           structured_concordance:
@@ -135,14 +135,14 @@ dataset:
               methodology: "Single-cell RNA sequencing with Alzheimer's patient tissue comparison"
               data_source: "ROSMAP cohort temporal cortex samples"
               correlation_coefficient: 0.78
-              
+
             phenotype_overlap:
               shared_phenotypes:
                 - id: "HP:0002180"
                   name: "Neurodegeneration"
-                - id: "HP:0000726" 
+                - id: "HP:0000726"
                   name: "Dementia"
-              
+
             cell_type_coverage:
               coverage_percentage: 82.3
               represented_cell_types:
@@ -151,7 +151,7 @@ dataset:
               missing_cell_types:
                 - id: "CL:0000129"
                   name: "microglial cell"
-      
+
       references:
         - id: "doi:10.1038/s41586-2024-xxxxx"
           title: "Modeling Alzheimer's pathology in human brain organoids"
@@ -180,12 +180,12 @@ from namo.datamodel import QSARModel, MLModel
 class NAMAITrainingPipeline:
     def __init__(self, namo_dataset):
         self.dataset = namo_dataset
-        
+
     def extract_features(self):
         """Extract structured features for ML training"""
         features = []
         labels = []
-        
+
         for model in self.dataset.model_systems:
             if isinstance(model, (QSARModel, MLModel)):
                 # Extract performance metrics as features
@@ -196,7 +196,7 @@ class NAMAITrainingPipeline:
                         model.model_performance.specificity,
                         model.model_performance.auc
                     ]
-                    
+
                     # Add concordance metrics if available
                     if hasattr(model, 'models') and model.models:
                         concordance = model.models[0].structured_concordance
@@ -206,29 +206,29 @@ class NAMAITrainingPipeline:
                                 concordance.functional_parity.functional_similarity_score,
                                 concordance.reproducibility.reproducibility_score
                             ])
-                    
+
                     features.append(feature_vector)
-                    
+
                     # Binary label: high-performing model vs. low-performing
                     performance_score = np.mean(feature_vector[:4])  # Average of basic metrics
                     labels.append(1 if performance_score > 0.8 else 0)
-        
+
         return np.array(features), np.array(labels)
-    
+
     def train_performance_predictor(self):
         """Train a model to predict NAM performance"""
         X, y = self.extract_features()
-        
+
         # Train classifier to predict high-performing models
         clf = RandomForestClassifier(n_estimators=100, random_state=42)
         clf.fit(X, y)
-        
+
         # Feature importance analysis
         feature_names = [
             'accuracy', 'sensitivity', 'specificity', 'auc',
             'molecular_similarity', 'functional_parity', 'reproducibility'
         ]
-        
+
         importance_scores = dict(zip(feature_names, clf.feature_importances_))
         return clf, importance_scores
 
@@ -261,36 +261,36 @@ marketplace_catalog:
           type: "OrganOnChip"
           commercial_status: "AVAILABLE"
           pricing_model: "PER_EXPERIMENT"
-          
+
           organ_modeled:
             id: "UBERON:0002048"
             name: "lung"
-            
+
           microfluidic_design:
             architecture_type: "TWO_CHANNEL"
             membrane_type: "POROUS_POLYMER"
             sensors_integrated: ["TEER", "OXYGEN", "PH"]
-            
+
           validated_applications:
             - "respiratory_toxicity_screening"
             - "drug_permeability_testing"
             - "inflammatory_response_modeling"
-            
+
           performance_benchmarks:
             throughput: "96_wells_per_day"
             reproducibility_cv: 0.12
             dynamic_range: "3_orders_magnitude"
-            
+
           regulatory_acceptance:
             - agency: "FDA"
               status: "QUALIFIED_BIOMARKER"
               context_of_use: "pulmonary_toxicity_screening"
-              
+
           support_services:
             - "protocol_development"
             - "data_analysis"
             - "regulatory_consultation"
-            
+
           models:
             - biological_system_modeled: "healthy_lung_physiology"
               structured_concordance:
@@ -323,7 +323,7 @@ A research institute studying systemic drug effects needs to integrate data from
 multi_organ_study:
   study_id: "systemic_cardiotox_2024"
   study_design: "PARALLEL_ORGAN_EXPOSURE"
-  
+
   model_systems:
     - id: "heart_chip_001"
       name: "Cardiac Contractility Chip"
@@ -331,53 +331,53 @@ multi_organ_study:
       organ_modeled:
         id: "UBERON:0000948"
         name: "heart"
-      
+
       endpoints_measured:
         - "beat_rate_variability"
         - "contractile_force"
         - "action_potential_duration"
-        
-    - id: "liver_chip_001" 
+
+    - id: "liver_chip_001"
       name: "Hepatic Metabolism Chip"
       type: "OrganOnChip"
       organ_modeled:
         id: "UBERON:0002107"
         name: "liver"
-        
+
       endpoints_measured:
         - "cytochrome_p450_activity"
         - "albumin_synthesis"
         - "lactate_dehydrogenase_release"
-        
+
     - id: "kidney_chip_001"
-      name: "Renal Clearance Chip" 
+      name: "Renal Clearance Chip"
       type: "OrganOnChip"
       organ_modeled:
         id: "UBERON:0002113"
         name: "kidney"
-        
+
       endpoints_measured:
         - "glomerular_filtration_rate"
         - "tubular_secretion_rate"
         - "creatinine_clearance"
-  
+
   # PBPK model integration
   computational_models:
     - id: "pbpk_integration_001"
       name: "Multi-Organ PBPK Model"
       type: "PBPKModel"
-      
+
       compartments:
         - compartment_type: "HEART"
           volume: 0.33
           blood_flow: 0.24
-        - compartment_type: "LIVER" 
+        - compartment_type: "LIVER"
           volume: 1.8
           blood_flow: 0.25
         - compartment_type: "KIDNEY"
           volume: 0.31
           blood_flow: 0.19
-          
+
       validation_data:
         experimental_chips: ["heart_chip_001", "liver_chip_001", "kidney_chip_001"]
         correlation_coefficients:
@@ -403,13 +403,13 @@ A clinical research organization needs to develop patient-specific models using 
 precision_medicine_cohort:
   study_id: "personalized_cf_treatment_2024"
   patient_cohort_size: 25
-  
+
   model_systems:
     - id: "patient_001_lung_org"
       name: "CF Patient 001 Lung Organoid"
       type: "Organoid"
       patient_derived: true
-      
+
       patient_metadata:
         age_at_sampling: 28
         sex: "female"
@@ -419,47 +419,49 @@ precision_medicine_cohort:
             name: "Recurrent respiratory infections"
           - id: "HP:0006528"
             name: "Chronic airway obstruction"
-            
+
       organ_modeled:
         id: "UBERON:0001004"
         name: "respiratory system"
-        
-      cell_source: "Patient iPSC-derived airway epithelial cells"
-      
+
+      cell_source:
+        - IPSC_DERIVED
+      cell_source_description: "Patient iPSC-derived airway epithelial cells"
+
       models:
         - biological_system_modeled: "patient_001_cf_phenotype"
           structured_concordance:
             molecular_similarity:
               patient_tissue_correlation: 0.89
               methodology: "scRNA-seq comparison with patient bronchial biopsy"
-              
+
             functional_parity:
               functional_assays:
                 - assay_type: "CFTR function (forskolin swelling)"
                   assay_result: 15.2
                   reference_value: 45.8  # healthy control
                   units: "percent_swelling"
-                  
+
                 - assay_type: "Mucus viscosity"
                   assay_result: 8.9
                   reference_value: 3.2   # healthy control
                   units: "cP"
-      
+
       drug_testing_results:
         - compound: "ivacaftor"
           functional_improvement: 0.23
           molecular_markers:
             cftr_surface_expression_fold_change: 1.8
-            
+
         - compound: "lumacaftor_ivacaftor"
           functional_improvement: 0.67
           molecular_markers:
             cftr_surface_expression_fold_change: 3.2
-            
+
       clinical_correlation:
         treatment_response_prediction: "lumacaftor_ivacaftor"
         confidence_score: 0.87
-        
+
       references:
         - id: "clinical_trial:NCT04xxxxxxx"
           title: "Personalized CF Treatment Selection Using Patient Organoids"

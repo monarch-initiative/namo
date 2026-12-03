@@ -19,7 +19,7 @@ First, read the abstract to understand the key elements:
 > "Drug discovery and development requires extensive in vitro testing, where human intestinal organoids have gained attention as an alternative to conventional cell line-based assays. However, the high cost of organoid culture has limited their widespread use..."
 
 **Key extraction points:**
-- **Model type**: Human intestinal organoids 
+- **Model type**: Human intestinal organoids
 - **Application**: Drug cytotoxicity screening
 - **Innovation**: Cost-reduction strategies
 - **Source**: Human induced pluripotent stem cells
@@ -68,7 +68,9 @@ organ_modeled:
 From the paper: *"hiPSOs were generated from human iPS cells using our established differentiation protocol"*
 
 ```yaml
-cell_source: "Human induced pluripotent stem cells differentiated using established protocol"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells differentiated using established protocol"
 differentiation_method: >-
   Multi-step endoderm and intestinal lineage induction from human iPS cells.
   Initial endoderm differentiation followed by intestinal specification
@@ -192,7 +194,9 @@ organ_modeled:
 cell_types:
   - id: "CL:0002563"
     name: "intestinal epithelial cell"
-cell_source: "Human induced pluripotent stem cells"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells"
 differentiation_method: >-
   Multi-step endoderm and intestinal lineage induction from human iPS cells.
   Cost-reduced protocol using L-WRNH conditioned medium and collagen gel matrix.

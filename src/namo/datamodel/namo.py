@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T14:21:41
+# Generation date: 2026-12-11T17:29:31
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -232,8 +232,10 @@ EFO = CurieNamespace('EFO', 'http://www.ebi.ac.uk/efo/EFO_')
 ENVO = CurieNamespace('ENVO', 'http://purl.obolibrary.org/obo/ENVO_')
 HP = CurieNamespace('HP', 'http://purl.obolibrary.org/obo/HP_')
 HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
+ISO22916 = CurieNamespace('ISO22916', 'http://example.org/UNKNOWN/ISO22916/')
 MAMO = CurieNamespace('MAMO', 'http://identifiers.org/mamo/MAMO_')
 MESH = CurieNamespace('MESH', 'http://id.nlm.nih.gov/mesh/')
+MIACA = CurieNamespace('MIACA', 'http://example.org/UNKNOWN/MIACA/')
 MP = CurieNamespace('MP', 'http://purl.obolibrary.org/obo/MP_')
 MMUSDV = CurieNamespace('MmusDv', 'http://purl.obolibrary.org/obo/MmusDv_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')
@@ -701,16 +703,21 @@ class CellularSystem(NAMModel):
     class_model_uri: ClassVar[URIRef] = NAMO.CellularSystem
 
     id: Union[str, CellularSystemId] = None
+    cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
+    cell_source_description: Optional[str] = None
     cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
-    cell_source: Optional[str] = None
     differentiation_method: Optional[str] = None
     culture_conditions: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
+        if not isinstance(self.cell_source, list):
+            self.cell_source = [self.cell_source] if self.cell_source is not None else []
+        self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
 
-        if self.cell_source is not None and not isinstance(self.cell_source, str):
-            self.cell_source = str(self.cell_source)
+        if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
+            self.cell_source_description = str(self.cell_source_description)
+
+        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
         if self.differentiation_method is not None and not isinstance(self.differentiation_method, str):
             self.differentiation_method = str(self.differentiation_method)
@@ -913,12 +920,21 @@ class MicrophysiologicalSystem(NAMModel):
     class_model_uri: ClassVar[URIRef] = NAMO.MicrophysiologicalSystem
 
     id: Union[str, MicrophysiologicalSystemId] = None
+    cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
+    cell_source_description: Optional[str] = None
     microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
     mechanical_forces: Optional[Union[dict, "MechanicalStimulation"]] = None
     perfusion_system: Optional[str] = None
     sensor_integration: Optional[Union[Union[str, "IntegratedSensorEnum"], list[Union[str, "IntegratedSensorEnum"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if not isinstance(self.cell_source, list):
+            self.cell_source = [self.cell_source] if self.cell_source is not None else []
+        self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
+
+        if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
+            self.cell_source_description = str(self.cell_source_description)
+
         if self.microfluidic_design is not None and not isinstance(self.microfluidic_design, MicrofluidicDesign):
             self.microfluidic_design = MicrofluidicDesign(**as_dict(self.microfluidic_design))
 
@@ -952,7 +968,6 @@ class OrganOnChip(MicrophysiologicalSystem):
     id: Union[str, OrganOnChipId] = None
     organ_modeled: Optional[Union[dict, "GrossAnatomicalStructure"]] = None
     cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
-    cell_source: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -964,9 +979,6 @@ class OrganOnChip(MicrophysiologicalSystem):
             self.organ_modeled = GrossAnatomicalStructure(**as_dict(self.organ_modeled))
 
         self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
-
-        if self.cell_source is not None and not isinstance(self.cell_source, str):
-            self.cell_source = str(self.cell_source)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -3280,6 +3292,36 @@ class DescriptionScopeEnum(EnumDefinitionImpl):
         description="What a model system record describes: a method in general, or one study's use of it.",
     )
 
+class CellSourceEnum(EnumDefinitionImpl):
+    """
+    How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's
+    class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is
+    also separate from whose tissue the cells came from and whether that tissue was healthy or diseased. (namo#24)
+    """
+    PRIMARY = PermissibleValue(
+        text="PRIMARY",
+        description="""Differentiated cells isolated from tissue or blood and cultured without first expanding a stem cell population, with a finite lifespan in culture. Example: primary human hepatocytes.""")
+    ADULT_STEM_CELL_DERIVED = PermissibleValue(
+        text="ADULT_STEM_CELL_DERIVED",
+        description="""Grown from the resident stem or progenitor cells of a tissue. Example: intestinal organoids grown from crypt stem cells.""")
+    IPSC_DERIVED = PermissibleValue(
+        text="IPSC_DERIVED",
+        description="Differentiated from induced pluripotent stem cells.")
+    ESC_DERIVED = PermissibleValue(
+        text="ESC_DERIVED",
+        description="Differentiated from embryonic stem cells.")
+    PSC_DERIVED = PermissibleValue(
+        text="PSC_DERIVED",
+        description="""Differentiated from pluripotent stem cells, where the source does not say whether they were induced or embryonic. Use IPSC_DERIVED or ESC_DERIVED when it does.""")
+    IMMORTALIZED_CELL_LINE = PermissibleValue(
+        text="IMMORTALIZED_CELL_LINE",
+        description="""A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines.""")
+
+    _defn = EnumDefinition(
+        name="CellSourceEnum",
+        description="""How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is also separate from whose tissue the cells came from and whether that tissue was healthy or diseased. (namo#24)""",
+    )
+
 class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
 
     SUBCELLULAR = PermissibleValue(
@@ -3610,6 +3652,12 @@ slots.description = Slot(uri=SCHEMA.description, name="description", curie=SCHEM
 slots.type = Slot(uri=NAMO.type, name="type", curie=NAMO.curie('type'),
                    model_uri=NAMO.type, domain=None, range=Optional[str])
 
+slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.curie('cell_source'),
+                   model_uri=NAMO.cell_source, domain=None, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])
+
+slots.cell_source_description = Slot(uri=NAMO.cell_source_description, name="cell_source_description", curie=NAMO.curie('cell_source_description'),
+                   model_uri=NAMO.cell_source_description, domain=None, range=Optional[str])
+
 slots.dataset__model_systems = Slot(uri=NAMO.model_systems, name="dataset__model_systems", curie=NAMO.curie('model_systems'),
                    model_uri=NAMO.dataset__model_systems, domain=None, range=Optional[Union[dict[Union[str, ModelSystemId], Union[dict, ModelSystem]], list[Union[dict, ModelSystem]]]])
 
@@ -3673,9 +3721,6 @@ slots.nAMModel__complexity_level = Slot(uri=NAMO.complexity_level, name="nAMMode
 slots.cellularSystem__cell_types = Slot(uri=NAMO.cell_types, name="cellularSystem__cell_types", curie=NAMO.curie('cell_types'),
                    model_uri=NAMO.cellularSystem__cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
 
-slots.cellularSystem__cell_source = Slot(uri=NAMO.cell_source, name="cellularSystem__cell_source", curie=NAMO.curie('cell_source'),
-                   model_uri=NAMO.cellularSystem__cell_source, domain=None, range=Optional[str])
-
 slots.cellularSystem__differentiation_method = Slot(uri=NAMO.differentiation_method, name="cellularSystem__differentiation_method", curie=NAMO.curie('differentiation_method'),
                    model_uri=NAMO.cellularSystem__differentiation_method, domain=None, range=Optional[str])
 
@@ -3738,9 +3783,6 @@ slots.organOnChip__organ_modeled = Slot(uri=NAMO.organ_modeled, name="organOnChi
 
 slots.organOnChip__cell_types = Slot(uri=NAMO.cell_types, name="organOnChip__cell_types", curie=NAMO.curie('cell_types'),
                    model_uri=NAMO.organOnChip__cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
-
-slots.organOnChip__cell_source = Slot(uri=NAMO.cell_source, name="organOnChip__cell_source", curie=NAMO.curie('cell_source'),
-                   model_uri=NAMO.organOnChip__cell_source, domain=None, range=Optional[str])
 
 slots.tissueOnChip__anatomical_structure_modeled = Slot(uri=NAMO.anatomical_structure_modeled, name="tissueOnChip__anatomical_structure_modeled", curie=NAMO.curie('anatomical_structure_modeled'),
                    model_uri=NAMO.tissueOnChip__anatomical_structure_modeled, domain=None, range=Optional[Union[dict, GrossAnatomicalStructure]])

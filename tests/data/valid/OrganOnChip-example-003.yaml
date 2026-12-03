@@ -1,13 +1,13 @@
 id: "organonchip:003"
 name: "Smoking COPD Airway-on-Chip"
 description: >-
-  A smoking airway-on-chip model for chronic obstructive pulmonary disease (COPD) 
-  research. Contains living human small-airway epithelium from healthy or COPD donors 
-  cultured at air-liquid interface, coupled to a mechanical respirator that breathes 
-  whole cigarette smoke in and out. The model demonstrates COPD-specific pathological 
-  changes including ciliary dysfunction, micropathologies, and distinct molecular 
-  signatures matching those seen in COPD patient airways. Also captures inflammatory 
-  cytokine release and tissue-level damage responses under smoke exposure, providing 
+  A smoking airway-on-chip model for chronic obstructive pulmonary disease (COPD)
+  research. Contains living human small-airway epithelium from healthy or COPD donors
+  cultured at air-liquid interface, coupled to a mechanical respirator that breathes
+  whole cigarette smoke in and out. The model demonstrates COPD-specific pathological
+  changes including ciliary dysfunction, micropathologies, and distinct molecular
+  signatures matching those seen in COPD patient airways. Also captures inflammatory
+  cytokine release and tissue-level damage responses under smoke exposure, providing
   molecular, cellular, and tissue-level analysis capabilities.
 type: "OrganOnChip"
 organ_modeled:
@@ -22,7 +22,9 @@ cell_types:
     name: "respiratory tract goblet cell"
   - id: "CL:0019018"
     name: "blood vessel smooth muscle cell"
-cell_source: "Primary human small airway epithelial cells from healthy or COPD donors"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human small airway epithelial cells from healthy or COPD donors"
 microfluidic_design:
   id: "microfluidic:003"
   name: "Smoking COPD Airway Chip Design"
