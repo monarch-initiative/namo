@@ -23,7 +23,9 @@ cell_types:
     name: "Kupffer cell"
   - id: "CL:0002293"
     name: "epithelial cell of thymus"
-cell_source: "Primary human hepatocytes, hepatic stellate cells, and Kupffer cells from healthy donors"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human hepatocytes, hepatic stellate cells, and Kupffer cells from healthy donors"
 references:
   - id: "doi:10.1080/17452759.2024.2384662"
     title: "Recent advances in 3D bioprinting of tissues and organs for transplantation and drug screening"

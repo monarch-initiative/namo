@@ -73,8 +73,9 @@ skip = [
 # nam / nams (New Approach Methodology; codespell -> name / names)
 # namo (this project: New Approach Methodology Ontology)
 # Scientific terms that codespell misidentifies:
+# nestin (neural progenitor marker protein; written NESTIN in an example)
 # villin (intestinal epithelial marker protein)
 # Author surnames in example references:
 # bothe (Anne-Katrin Bothe)
-ignore-words-list = "bothe,linke,nam,namo,nams,villin"
+ignore-words-list = "bothe,linke,nam,namo,nams,nestin,villin"
 quiet-level = 3

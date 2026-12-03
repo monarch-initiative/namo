@@ -23,7 +23,9 @@ cell_types:
     name: "fibroblast of cardiac tissue"
   - id: "CL:0000071"
     name: "blood vessel endothelial cell"
-cell_source: "Human induced pluripotent stem cells (iPSCs) from healthy donors and cardiac disease patients"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells (iPSCs) from healthy donors and cardiac disease patients"
 differentiation_method: >-
   Cardiac differentiation protocol using temporal modulation of Wnt signaling
   with CHIR99021 and IWP2, followed by metabolic selection with lactate medium

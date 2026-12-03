@@ -28,7 +28,9 @@ model_systems:
       - id: "CL:1001516"  # intestinal enteroendocrine cell
         name: "intestinal enteroendocrine cell"
 
-    cell_source: >-
+    cell_source:
+      - ADULT_STEM_CELL_DERIVED
+    cell_source_description: >-
       Human donor-derived intestinal organoids generated from tissue biopsy.
       Organoids contain mixed epithelial cell types and are expanded through
       multiple passages, then dissociated and seeded as polarized epithelial

@@ -9,7 +9,9 @@ type: "CellLineModel"
 cell_types:
   - id: "CL:0000182"
     name: "hepatocyte"
-cell_source: "Immortalized human hepatocellular carcinoma cell line (ATCC HB-8065)"
+cell_source:
+  - IMMORTALIZED_CELL_LINE
+cell_source_description: "Immortalized human hepatocellular carcinoma cell line (ATCC HB-8065)"
 culture_conditions: "DMEM + 10% FBS, 37°C, 5% CO2, sub-confluent passage every 2-3 days"
 passage_range: "5-25 passages recommended for experimental use"
 authentication_method: "STR profiling and mycoplasma testing performed quarterly"

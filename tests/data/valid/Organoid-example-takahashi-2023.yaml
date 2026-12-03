@@ -20,7 +20,9 @@ cell_types:
     name: "epithelial cell"
   - id: "CL:0000584"
     name: "enterocyte"
-cell_source: "Human induced pluripotent stem cells differentiated using established protocol"
+cell_source:
+  - IPSC_DERIVED
+cell_source_description: "Human induced pluripotent stem cells differentiated using established protocol"
 differentiation_method: >-
   Multi-step endoderm and intestinal lineage induction from human iPS cells.
   Initial endoderm differentiation followed by intestinal specification

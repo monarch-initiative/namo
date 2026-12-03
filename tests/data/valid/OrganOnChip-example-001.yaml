@@ -1,11 +1,11 @@
 id: "organonchip:001"
 name: "CF Airway-on-Chip"
 description: >-
-  A microfluidic airway-on-chip model of cystic fibrosis using primary human CF 
-  bronchial epithelial cells cultured at air-liquid interface, interfaced with 
-  microvascular endothelium. This chip faithfully reproduces hallmarks of CF airways 
-  including excess mucus accumulation, increased ciliary beat frequency, and 
-  hyperinflammatory responses with elevated IL-8 secretion leading to robust 
+  A microfluidic airway-on-chip model of cystic fibrosis using primary human CF
+  bronchial epithelial cells cultured at air-liquid interface, interfaced with
+  microvascular endothelium. This chip faithfully reproduces hallmarks of CF airways
+  including excess mucus accumulation, increased ciliary beat frequency, and
+  hyperinflammatory responses with elevated IL-8 secretion leading to robust
   neutrophil adhesion and transmigration.
 type: "OrganOnChip"
 organ_modeled:
@@ -18,7 +18,9 @@ cell_types:
     name: "endothelial cell of vascular tree"
   - id: "CL:0000775"
     name: "neutrophil"
-cell_source: "Primary human CF bronchial epithelial cells (CFTR ΔF508 mutation)"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human CF bronchial epithelial cells (CFTR ΔF508 mutation)"
 microfluidic_design:
   id: "microfluidic:001"
   name: "CF Airway Chip Design"
