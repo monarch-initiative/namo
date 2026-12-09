@@ -466,8 +466,12 @@ classes:
         description: >-
           The organ or tissue being modeled
         bindings:
+          # AnatomicalStructureEnum, not OrganEnum: an organoid may model a
+          # tissue or a vessel rather than an organ, as this slot's description
+          # has always said. See namo#39. Whether this enum should expand over
+          # part_of, which also admits cell types, is open in namo#30.
           - binds_value_of: id
-            range: OrganEnum
+            range: AnatomicalStructureEnum
             obligation_level: REQUIRED
       culture_system:
         description: >-
@@ -541,8 +545,11 @@ classes:
         description: >-
           The organ or anatomical structure being modeled (e.g., lung, airway, alveolus)
         bindings:
+          # AnatomicalStructureEnum, not OrganEnum, to match this slot's own
+          # description and TissueOnChip.anatomical_structure_modeled. See
+          # namo#39, and namo#30 for the open part_of question.
           - binds_value_of: id
-            range: OrganEnum
+            range: AnatomicalStructureEnum
             obligation_level: REQUIRED
       cell_types:
         range: Cell
