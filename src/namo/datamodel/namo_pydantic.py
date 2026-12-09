@@ -1349,7 +1349,7 @@ class Organoid(ThreeDCellCulture):
 
     organ_modeled: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The organ or tissue being modeled""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
-                       'range': 'OrganEnum'}],
+                       'range': 'AnatomicalStructureEnum'}],
          'domain_of': ['Organoid', 'OrganOnChip']} })
     culture_system: Optional[str] = Field(default=None, description="""Culture system used (e.g., Matrigel dome, suspension culture, air-liquid interface)""", json_schema_extra = { "linkml_meta": {'domain_of': ['Organoid']} })
     three_d_architecture: Optional[ThreeDArchitectureEnum] = Field(default=None, description="""Type of 3D architecture (spheroid, organoid, scaffold-based, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
@@ -1452,7 +1452,7 @@ class OrganOnChip(MicrophysiologicalSystem):
 
     organ_modeled: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The organ or anatomical structure being modeled (e.g., lung, airway, alveolus)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
-                       'range': 'OrganEnum'}],
+                       'range': 'AnatomicalStructureEnum'}],
          'domain_of': ['Organoid', 'OrganOnChip']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the organ-on-chip model""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
