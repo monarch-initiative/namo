@@ -1423,13 +1423,22 @@ class CellLineModel(TwoDCellCulture):
                                                        'A model that combines a line '
                                                        'with cells from another source '
                                                        'is a CoCulture. The schema '
-                                                       'does not enforce this: '
-                                                       'restricting the range here, by '
-                                                       'equals_string_in or by a '
-                                                       'narrower enum, breaks '
-                                                       'gen-project or the generated '
-                                                       'Python dataclasses. '
-                                                       'tests/test_cell_source.py '
+                                                       'does not enforce this yet. '
+                                                       'Narrowing the range here to a '
+                                                       'one-value enum would, but in '
+                                                       'LinkML 1.12.1 the generated '
+                                                       'Python dataclass then fails to '
+                                                       'load any CellLineModel '
+                                                       '(linkml/linkml#3497, fixed on '
+                                                       "LinkML's main branch and not "
+                                                       'yet released). Add the '
+                                                       'narrower range once NAMO uses '
+                                                       'a LinkML release with that '
+                                                       'fix. equals_string_in is not '
+                                                       'an option: gen-project refuses '
+                                                       'it on an enum range '
+                                                       '(linkml/linkml#3453). Until '
+                                                       'then tests/test_cell_source.py '
                                                        'checks the examples.',
                                         'name': 'cell_source'}}})
 
@@ -1438,7 +1447,7 @@ class CellLineModel(TwoDCellCulture):
     substrate_type: Optional[str] = Field(default=None, description="""Type of culture substrate (e.g., plastic, glass, coated surfaces)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     confluence_level: Optional[float] = Field(default=None, description="""Typical confluence level maintained (0.0-1.0)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     passage_protocol: Optional[str] = Field(default=None, description="""Standard passaging protocol and frequency""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
-    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""For a cell line model this is always IMMORTALIZED_CELL_LINE. A model that combines a line with cells from another source is a CoCulture. The schema does not enforce this: restricting the range here, by equals_string_in or by a narrower enum, breaks gen-project or the generated Python dataclasses. tests/test_cell_source.py checks the examples.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""For a cell line model this is always IMMORTALIZED_CELL_LINE. A model that combines a line with cells from another source is a CoCulture. The schema does not enforce this yet. Narrowing the range here to a one-value enum would, but in LinkML 1.12.1 the generated Python dataclass then fails to load any CellLineModel (linkml/linkml#3497, fixed on LinkML's main branch and not yet released). Add the narrower range once NAMO uses a LinkML release with that fix. equals_string_in is not an option: gen-project refuses it on an enum range (linkml/linkml#3453). Until then tests/test_cell_source.py checks the examples.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
