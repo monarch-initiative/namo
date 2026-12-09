@@ -484,6 +484,15 @@ classes:
     description: >-
       A model system based on immortalized cell lines that can be maintained
       in culture indefinitely. Examples: HepG2, A549, Caco-2, etc.
+    slot_usage:
+      cell_source:
+        description: >-
+          For a cell line model this is always IMMORTALIZED_CELL_LINE. A model
+          that combines a line with cells from another source is a CoCulture.
+          The schema does not enforce this: restricting the range here, by
+          equals_string_in or by a narrower enum, breaks gen-project or the
+          generated Python dataclasses. tests/test_cell_source.py checks the
+          examples.
     attributes:
       passage_range:
         description: >-
@@ -1868,7 +1877,9 @@ slots:
       the model combines cells obtained in different ways, such as a cell line
       co-cultured with primary cells. This says nothing about the donor or the
       state of the tissue; put that, and any other detail, in
-      cell_source_description. (namo#24)
+      cell_source_description. IPSC_DERIVED and ESC_DERIVED are children of
+      PSC_DERIVED, so a query for pluripotent-derived models asks for
+      PSC_DERIVED and its descendants. (namo#24)
   cell_source_description:
     description: >-
       Free-text detail on where the cells came from that cell_source does not
@@ -2255,17 +2266,19 @@ enums:
         description: >-
           Grown from the resident stem or progenitor cells of a tissue.
           Example: intestinal organoids grown from crypt stem cells.
+      PSC_DERIVED:
+        description: >-
+          Differentiated from pluripotent stem cells. IPSC_DERIVED and
+          ESC_DERIVED are its children; use this value itself only when the
+          source does not say whether the cells were induced or embryonic.
       IPSC_DERIVED:
+        is_a: PSC_DERIVED
         description: >-
           Differentiated from induced pluripotent stem cells.
       ESC_DERIVED:
+        is_a: PSC_DERIVED
         description: >-
           Differentiated from embryonic stem cells.
-      PSC_DERIVED:
-        description: >-
-          Differentiated from pluripotent stem cells, where the source does
-          not say whether they were induced or embryonic. Use IPSC_DERIVED or
-          ESC_DERIVED when it does.
       IMMORTALIZED_CELL_LINE:
         description: >-
           A continuous cell line that can be passaged indefinitely, whether it

@@ -6,6 +6,9 @@ description: >-
   The model features physiological peristalsis-like motion, mucus production, and
   intestinal barrier function for drug permeability and inflammation studies.
 type: "TissueOnChip"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human intestinal epithelial cells and immune cells"
 biological_organization_level: "TISSUE"
 spatial_context: "3D intestinal villus-like architecture with apical-basal polarity and tight junctions"
 complexity_level: "HIGH"

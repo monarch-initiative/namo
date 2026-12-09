@@ -1,0 +1,22 @@
+# Cells from two sources in one model: cell_source lists both.
+id: "coculture:003"
+name: "iPSC-Derived Neuron and Primary Astrocyte Co-Culture"
+description: >-
+  A two-dimensional co-culture of human iPSC-derived neurons plated on primary
+  human astrocytes. The astrocytes support neuronal maturation and synapse
+  formation, which the neurons reach slowly or not at all when cultured alone.
+type: "CoCulture"
+biological_organization_level: "CELLULAR_NEIGHBORHOOD"
+complexity_level: "MODERATE"
+coculture_configuration: "DIRECT_CONTACT"
+cell_types:
+  - id: "CL:0000540"
+    name: "neuron"
+  - id: "CL:0000127"
+    name: "astrocyte"
+cell_source:
+  - IPSC_DERIVED
+  - PRIMARY
+cell_source_description: >-
+  Neurons differentiated from human induced pluripotent stem cells; astrocytes
+  are primary human cells.

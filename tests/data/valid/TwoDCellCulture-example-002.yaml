@@ -1,0 +1,16 @@
+# An embryonic stem cell source. ESC_DERIVED is a child of PSC_DERIVED, so a
+# query for pluripotent-derived models finds this record.
+id: "twodcellculture:002"
+name: "Human ESC-Derived Cardiomyocyte Monolayer"
+description: >-
+  A two-dimensional monolayer of cardiomyocytes differentiated from human
+  embryonic stem cells, used to assess drug effects on beating and
+  electrophysiology.
+type: "TwoDCellCulture"
+biological_organization_level: "CELLULAR"
+cell_types:
+  - id: "CL:0000746"
+    name: "cardiac muscle cell"
+cell_source:
+  - ESC_DERIVED
+cell_source_description: "Human embryonic stem cells"

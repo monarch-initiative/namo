@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T17:29:31
+# Generation date: 2026-12-11T17:30:44
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -889,6 +889,7 @@ class CellLineModel(TwoDCellCulture):
     id: Union[str, CellLineModelId] = None
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
+    cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -901,6 +902,10 @@ class CellLineModel(TwoDCellCulture):
 
         if self.authentication_method is not None and not isinstance(self.authentication_method, str):
             self.authentication_method = str(self.authentication_method)
+
+        if not isinstance(self.cell_source, list):
+            self.cell_source = [self.cell_source] if self.cell_source is not None else []
+        self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -3304,15 +3309,15 @@ class CellSourceEnum(EnumDefinitionImpl):
     ADULT_STEM_CELL_DERIVED = PermissibleValue(
         text="ADULT_STEM_CELL_DERIVED",
         description="""Grown from the resident stem or progenitor cells of a tissue. Example: intestinal organoids grown from crypt stem cells.""")
+    PSC_DERIVED = PermissibleValue(
+        text="PSC_DERIVED",
+        description="""Differentiated from pluripotent stem cells. IPSC_DERIVED and ESC_DERIVED are its children; use this value itself only when the source does not say whether the cells were induced or embryonic.""")
     IPSC_DERIVED = PermissibleValue(
         text="IPSC_DERIVED",
         description="Differentiated from induced pluripotent stem cells.")
     ESC_DERIVED = PermissibleValue(
         text="ESC_DERIVED",
         description="Differentiated from embryonic stem cells.")
-    PSC_DERIVED = PermissibleValue(
-        text="PSC_DERIVED",
-        description="""Differentiated from pluripotent stem cells, where the source does not say whether they were induced or embryonic. Use IPSC_DERIVED or ESC_DERIVED when it does.""")
     IMMORTALIZED_CELL_LINE = PermissibleValue(
         text="IMMORTALIZED_CELL_LINE",
         description="""A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines.""")
@@ -4296,3 +4301,6 @@ slots.quantityValue__has_numeric_value = Slot(uri=BIOLINK.has_numeric_value, nam
 
 slots.quantityValue__has_unit = Slot(uri=BIOLINK.has_unit, name="quantityValue__has_unit", curie=BIOLINK.curie('has_unit'),
                    model_uri=NAMO.quantityValue__has_unit, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.CellLineModel_cell_source = Slot(uri=NAMO.cell_source, name="CellLineModel_cell_source", curie=NAMO.curie('cell_source'),
+                   model_uri=NAMO.CellLineModel_cell_source, domain=CellLineModel, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])

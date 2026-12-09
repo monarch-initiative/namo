@@ -7,6 +7,9 @@ description: >-
   real-time monitoring capabilities for cosmetics safety testing and dermatotoxicity
   assessment without animal testing.
 type: "TissueOnChip"
+cell_source:
+  - PRIMARY
+cell_source_description: "Primary human keratinocytes, fibroblasts and melanocytes"
 biological_organization_level: "TISSUE"
 spatial_context: "3D skin architecture with epidermis, dermis, and air-liquid interface"
 complexity_level: "HIGH"
