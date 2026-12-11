@@ -892,6 +892,9 @@ classes:
         and excretion of a substance across body compartments is a PBPKModel;
         one that represents a metabolic network at genome scale is a
         MetabolicModel.
+    see_also:
+      - https://doi.org/10.15252/msb.20199110  # SBML Level 3
+      - https://doi.org/10.1038/nbt1156  # MIRIAM
     narrow_mappings:
       - MAMO:0000046  # ordinary differential equation model
       - MAMO:0000047  # stochastic differential equation model
@@ -907,6 +910,9 @@ classes:
     comments:
       - >-
         Corresponds to BOOLEAN_NETWORK in DisMech's ComputationalModelTypeEnum.
+    see_also:
+      - https://doi.org/10.1186/1752-0509-7-135  # SBML-qual
+      - https://doi.org/10.1093/bioinformatics/btv013  # CoLoMoTo
     close_mappings:
       - MAMO:0000030  # logical model
     narrow_mappings:
@@ -923,6 +929,8 @@ classes:
     comments:
       - >-
         Corresponds to AGENT_BASED in DisMech's ComputationalModelTypeEnum.
+    see_also:
+      - https://doi.org/10.18564/jasss.4259  # ODD protocol, second update
     exact_mappings:
       - MAMO:0000024  # agent-based model
   BiomechanicalModel:
@@ -941,6 +949,8 @@ classes:
         Its outputs are mechanical, so a claim that the model predicts a
         cellular or tissue injury rests on a threshold or correlation linking
         that mechanical quantity to the injury.
+    see_also:
+      - https://doi.org/10.1016/j.jbiomech.2011.11.038  # finite element reporting in biomechanics
     related_mappings:
       - MAMO:0000034  # finite element spatial model
   # ------------------------------------------

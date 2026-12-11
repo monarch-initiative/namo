@@ -1834,7 +1834,9 @@ class KineticModel(InSilicoModel):
                       'compartments is a PBPKModel; one that represents a metabolic '
                       'network at genome scale is a MetabolicModel.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'narrow_mappings': ['MAMO:0000046', 'MAMO:0000047']})
+         'narrow_mappings': ['MAMO:0000046', 'MAMO:0000047'],
+         'see_also': ['https://doi.org/10.15252/msb.20199110',
+                      'https://doi.org/10.1038/nbt1156']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -1863,7 +1865,9 @@ class LogicalModel(InSilicoModel):
          'comments': ["Corresponds to BOOLEAN_NETWORK in DisMech's "
                       'ComputationalModelTypeEnum.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'narrow_mappings': ['MAMO:0000053']})
+         'narrow_mappings': ['MAMO:0000053'],
+         'see_also': ['https://doi.org/10.1186/1752-0509-7-135',
+                      'https://doi.org/10.1093/bioinformatics/btv013']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -1891,7 +1895,8 @@ class AgentBasedModel(InSilicoModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to AGENT_BASED in DisMech's "
                       'ComputationalModelTypeEnum.'],
          'exact_mappings': ['MAMO:0000024'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.18564/jasss.4259']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -1922,7 +1927,8 @@ class BiomechanicalModel(InSilicoModel):
                       'a cellular or tissue injury rests on a threshold or correlation '
                       'linking that mechanical quantity to the injury.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'related_mappings': ['MAMO:0000034']})
+         'related_mappings': ['MAMO:0000034'],
+         'see_also': ['https://doi.org/10.1016/j.jbiomech.2011.11.038']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })

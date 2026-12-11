@@ -112,6 +112,46 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
     - Existing scheme elements should be reused where appropriate, rather than making duplicative elements
     - More specific classes can be created by refinining classes using inheritance (`is_a`)
 
+### Recording where a definition comes from
+
+What a NAM is, and what its kinds are called, is still changing. When a
+definition has an outside origin, record it so a later reader can tell whether
+it still matches current usage. Not every element needs one. LinkML's
+metamodel has a field for each case, so NAMO adds no slots of its own:
+
+| To record | Use | Example |
+|---|---|---|
+| The resource the `description` was taken from | `source` (one value) | None yet |
+| A standard the element itself follows | `conforms_to` | None yet |
+| Related reading, such as a reporting guideline or exchange format for models of this kind | `see_also` | The SBML-qual and CoLoMoTo papers on `LogicalModel` |
+| Another definition of the same thing, from a primary source | `alt_descriptions`, keyed by where it came from | None yet |
+| Another community's name for it | `structured_aliases`, each with its `source` and a `predicate` (exact, narrow, broad or related synonym) | None yet |
+| A term in another vocabulary | `exact_`, `close_`, `narrow_`, `broad_` or `related_mappings` | `MAMO:0000024` on `AgentBasedModel` |
+| A retired element | `deprecated`, with `deprecated_element_has_exact_replacement` or `deprecated_element_has_possible_replacement` | None yet |
+
+- **Use primary sources.** A definition recorded in `source` or
+  `alt_descriptions` comes from a primary source: the publication or standard
+  that defines the term. Not another knowledge base or schema, such as
+  DisMech, even one that NAMO is crosswalked with.
+- **Name a dated version.** Point `source` and the `alt_descriptions` keys at a
+  specific version of the resource, not its latest one: a versioned DOI, a
+  dated edition of a standard or a release IRI. That link records *when*.
+  When NAMO changed its own wording is in the git history, so NAMO does not use
+  `last_updated_on`.
+- **Write `source` only when the definition is actually drawn from it.** A
+  standard that is relevant, but not where the wording came from, goes in
+  `see_also`. Do not write that an element "conforms to" or is "aligned with" a
+  standard unless someone has checked it against the standard.
+- **Map only to real term IDs.** A mapping needs a term from a vocabulary that
+  publishes IDs, under a prefix the [Bioregistry](https://bioregistry.io/)
+  knows. Standards such as ISO documents and reporting guidelines do not issue
+  term IDs, so link them in `see_also`. Do not make up a prefix for them:
+  `tests/test_prefixes.py` fails on any prefix the Bioregistry does not know.
+- **Not everything reaches the OWL output.** `gen-owl` writes `source`,
+  `see_also`, the mappings and `comments`. It writes `conforms_to` as a plain
+  string. It leaves out `alt_descriptions`, `structured_aliases`, `deprecated`
+  and the replacement fields. All of them appear in the generated docs.
+
 [about-branches]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
 [about-issues]: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
 [about-pulls]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
