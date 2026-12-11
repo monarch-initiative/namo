@@ -100,7 +100,8 @@ validate-terms:
   failed=0
   uv run linkml-term-validator validate-schema \
     --config conf/oak_config.yaml --cache-dir cache {{source_schema_path}} || failed=1
-  # linkml-term-validator does not check source_nodes, so this does
+  # linkml-term-validator does not check source_nodes, so this does, until
+  # https://github.com/linkml/linkml-term-validator/issues/86 is fixed
   uv run python scripts/check_source_nodes.py \
     {{source_schema_path}} conf/oak_config.yaml cache || failed=1
   for cls in $(ls tests/data/valid/*.yaml | xargs -n1 basename | cut -d- -f1 | sort -u); do
