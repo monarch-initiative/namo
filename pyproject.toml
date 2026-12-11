@@ -29,6 +29,7 @@ dev = [
     "linkml-reference-validator>=0.5.1",
     "linkml-term-validator>=0.4.5",
     "pre-commit>=4.6.2",
+    "prefixmaps>=0.2.6",
 ]
 
 # See https://hatch.pypa.io/latest/config/build/#file-selection for how to
