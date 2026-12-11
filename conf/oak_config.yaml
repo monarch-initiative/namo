@@ -22,6 +22,9 @@ ontology_adapters:
   HP: "sqlite:obo:hp"
   MP: "sqlite:obo:mp"
   OBI: "sqlite:obo:obi"
+  # COB's core terms, such as COB:0000110 (material processing), which replaced
+  # OBI:0000094; OBI imports them, so they are looked up in OBI.
+  COB: "sqlite:obo:obi"
   # Used only in the `meaning` of static enum values
   CHEBI: "sqlite:obo:chebi"
   NCIT: "sqlite:obo:ncit"
