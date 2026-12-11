@@ -2063,6 +2063,7 @@ dev = [
     { name = "numpy" },
     { name = "oaklib" },
     { name = "pre-commit" },
+    { name = "prefixmaps" },
     { name = "pydantic" },
 ]
 
@@ -2081,6 +2082,7 @@ dev = [
     { name = "numpy", specifier = ">=2.0.2" },
     { name = "oaklib" },
     { name = "pre-commit", specifier = ">=4.6.2" },
+    { name = "prefixmaps", specifier = ">=0.2.6" },
     { name = "pydantic", specifier = ">2.11.7" },
 ]
 

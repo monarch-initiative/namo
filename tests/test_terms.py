@@ -7,6 +7,7 @@ looked up.
 """
 
 import glob
+import importlib.util
 import os
 from functools import cache
 from pathlib import Path
@@ -80,6 +81,37 @@ def test_schema_meaning(key):
     """The value's `meaning` is a term whose label is the value's name or title."""
     problems = schema_issues().get(key, [])
     assert not problems, "\n".join(f"{p.message}: {p.actual_label!r}" for p in problems)
+
+
+def load_check_source_nodes():
+    spec = importlib.util.spec_from_file_location(
+        "check_source_nodes", REPO / "scripts" / "check_source_nodes.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def schema_source_nodes():
+    for enum_name, node in load_check_source_nodes().source_nodes(str(SCHEMA)):
+        yield pytest.param(node, id=f"{enum_name}.{node}")
+
+
+@pytest.mark.parametrize("node", schema_source_nodes())
+def test_schema_source_node(node):
+    """Each dynamic enum's source node exists and is not obsolete.
+
+    scripts/check_source_nodes.py (in `just validate-terms`) asks the ontology
+    whether a node is obsolete. Offline, the cached label is all there is, so
+    this relies on the OBO convention that an obsolete term's label starts with
+    "obsolete".
+    """
+    from linkml_term_validator.utils.oak_utils import OntologyAccess
+
+    access = OntologyAccess(cache_dir=CACHE, oak_config_path=OAK_CONFIG, offline=True)
+    label = access.get_label(node)
+    assert label is not None, f"{node} is not in cache/; run `just validate-terms`"
+    assert not label.lower().startswith("obsolete"), f"{node} is obsolete: {label!r}"
 
 
 # ------------------------------------------------------------------- data
