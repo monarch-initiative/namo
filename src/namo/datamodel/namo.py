@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T08:17:00
+# Generation date: 2026-12-11T13:46:20
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -221,31 +221,24 @@ metamodel_version = "1.11.0"
 version = None
 
 # Namespaces
-ARRIVE = CurieNamespace('ARRIVE', 'https://doi.org/10.1371/journal.pbio.3000410#')
-ASTM = CurieNamespace('ASTM', 'https://www.astm.org/standards/')
 BAO = CurieNamespace('BAO', 'http://www.bioassayontology.org/bao#BAO_')
 BFO = CurieNamespace('BFO', 'http://purl.obolibrary.org/obo/BFO_')
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
 CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
+COB = CurieNamespace('COB', 'http://purl.obolibrary.org/obo/COB_')
 ECTO = CurieNamespace('ECTO', 'http://purl.obolibrary.org/obo/ECTO_')
 EDAM = CurieNamespace('EDAM', 'http://edamontology.org/')
 EFO = CurieNamespace('EFO', 'http://www.ebi.ac.uk/efo/EFO_')
 ENVO = CurieNamespace('ENVO', 'http://purl.obolibrary.org/obo/ENVO_')
-GIVREST = CurieNamespace('GIVReST', 'https://doi.org/10.14573/altex.2501011#')
 HP = CurieNamespace('HP', 'http://purl.obolibrary.org/obo/HP_')
 HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
-ISO10991 = CurieNamespace('ISO10991', 'https://www.iso.org/standard/82146.html#')
-ISO22916 = CurieNamespace('ISO22916', 'https://www.iso.org/standard/74157.html#')
 MAMO = CurieNamespace('MAMO', 'http://identifiers.org/mamo/MAMO_')
 MESH = CurieNamespace('MESH', 'http://id.nlm.nih.gov/mesh/')
-MIACA = CurieNamespace('MIACA', 'https://doi.org/10.5966/sctm.2015-0393#')
-MISPHEROID = CurieNamespace('MISpheroID', 'https://doi.org/10.3390/jdb10010007#')
 MP = CurieNamespace('MP', 'http://purl.obolibrary.org/obo/MP_')
 MMUSDV = CurieNamespace('MmusDv', 'http://purl.obolibrary.org/obo/MmusDv_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')
 NCIT = CurieNamespace('NCIT', 'http://purl.obolibrary.org/obo/NCIT_')
 OBI = CurieNamespace('OBI', 'http://purl.obolibrary.org/obo/OBI_')
-OECD = CurieNamespace('OECD', 'https://www.oecd.org/chemicalsafety/testing/')
 PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
 STATO = CurieNamespace('STATO', 'http://purl.obolibrary.org/obo/STATO_')
 UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
@@ -698,7 +691,7 @@ class NAMModel(ModelSystem):
 class CellularSystem(NAMModel):
     """
     Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems,
-    and co-cultures. Conforms to MIACA (Minimal Information About a Cellular Assay) standards.
+    and co-cultures.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -910,8 +903,7 @@ class CellLineModel(TwoDCellCulture):
 class MicrophysiologicalSystem(NAMModel):
     """
     Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate
-    tissue-level physiology and dynamics. Conforms to ISO 22916:2022 interoperability requirements for dimensions,
-    connections, and device classification.
+    tissue-level physiology and dynamics.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -948,7 +940,7 @@ class MicrophysiologicalSystem(NAMModel):
 class OrganOnChip(MicrophysiologicalSystem):
     """
     A model system that simulates the physiological functions of an organ using a microfluidic device. Examples:
-    Airway-on-chip, ... Aligned with ISO 10991:2023 microfluidics terminology.
+    Airway-on-chip, ...
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -984,7 +976,6 @@ class OrganOnChip(MicrophysiologicalSystem):
 class TissueOnChip(MicrophysiologicalSystem):
     """
     Tissue-level microphysiological systems that model specific tissue functions and multi-cellular interactions.
-    Aligned with ISO 10991:2023 microfluidics terminology.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1744,7 +1735,7 @@ class CrossValidation(YAMLRoot):
 class MicrofluidicDesign(NamedThing):
     """
     Detailed specification of a microfluidic device design including its architecture, materials, dimensions, and
-    functional features. Terms aligned with ISO 10991:2023 Microfluidics Vocabulary standard.
+    functional features.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1828,8 +1819,7 @@ class MicrofluidicDesign(NamedThing):
 @dataclass(repr=False)
 class ChannelDimensions(YAMLRoot):
     """
-    Dimensions of a microfluidic channel according to ISO 10991:2023 definitions for microchannel geometry and
-    dimensions
+    Dimensions of a microfluidic channel
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -2992,7 +2982,7 @@ class PredictionOutcomeEnum(EnumDefinitionImpl):
 
 class MicrofluidicArchitectureEnum(EnumDefinitionImpl):
     """
-    Architecture types for microfluidic devices as defined in ISO 10991:2023
+    Architecture types for microfluidic devices
     """
     SINGLE_CHANNEL = PermissibleValue(
         text="SINGLE_CHANNEL",
@@ -3015,13 +3005,12 @@ class MicrofluidicArchitectureEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="MicrofluidicArchitectureEnum",
-        description="Architecture types for microfluidic devices as defined in ISO 10991:2023",
+        description="Architecture types for microfluidic devices",
     )
 
 class ChannelConfigurationEnum(EnumDefinitionImpl):
     """
-    Channel configurations for microfluidic devices aligned with ISO 22916:2022 interoperability requirements for
-    dimensions and connections
+    Channel configurations for microfluidic devices
     """
     PARALLEL = PermissibleValue(
         text="PARALLEL",
@@ -3047,7 +3036,7 @@ class ChannelConfigurationEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="ChannelConfigurationEnum",
-        description="""Channel configurations for microfluidic devices aligned with ISO 22916:2022 interoperability requirements for dimensions and connections""",
+        description="Channel configurations for microfluidic devices",
     )
 
 class MembraneTypeEnum(EnumDefinitionImpl):
@@ -3176,7 +3165,7 @@ class SurfaceCoatingEnum(EnumDefinitionImpl):
 
 class FlowControlMethodEnum(EnumDefinitionImpl):
     """
-    Flow control methods for microfluidic devices as defined in ISO 10991:2023
+    Flow control methods for microfluidic devices
     """
     SYRINGE_PUMP = PermissibleValue(
         text="SYRINGE_PUMP",
@@ -3205,7 +3194,7 @@ class FlowControlMethodEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="FlowControlMethodEnum",
-        description="Flow control methods for microfluidic devices as defined in ISO 10991:2023",
+        description="Flow control methods for microfluidic devices",
     )
 
 class IntegratedSensorEnum(EnumDefinitionImpl):

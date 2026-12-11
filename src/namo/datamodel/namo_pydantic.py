@@ -311,11 +311,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
      'imports': ['linkml:types'],
      'license': 'BSD-3-Clause',
      'name': 'namo',
-     'prefixes': {'ARRIVE': {'prefix_prefix': 'ARRIVE',
-                             'prefix_reference': 'https://doi.org/10.1371/journal.pbio.3000410#'},
-                  'ASTM': {'prefix_prefix': 'ASTM',
-                           'prefix_reference': 'https://www.astm.org/standards/'},
-                  'BAO': {'prefix_prefix': 'BAO',
+     'prefixes': {'BAO': {'prefix_prefix': 'BAO',
                           'prefix_reference': 'http://www.bioassayontology.org/bao#BAO_'},
                   'BFO': {'prefix_prefix': 'BFO',
                           'prefix_reference': 'http://purl.obolibrary.org/obo/BFO_'},
@@ -323,6 +319,8 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                             'prefix_reference': 'http://purl.obolibrary.org/obo/CHEBI_'},
                   'CL': {'prefix_prefix': 'CL',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/CL_'},
+                  'COB': {'prefix_prefix': 'COB',
+                          'prefix_reference': 'http://purl.obolibrary.org/obo/COB_'},
                   'ECTO': {'prefix_prefix': 'ECTO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/ECTO_'},
                   'EDAM': {'prefix_prefix': 'EDAM',
@@ -331,24 +329,14 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                           'prefix_reference': 'http://www.ebi.ac.uk/efo/EFO_'},
                   'ENVO': {'prefix_prefix': 'ENVO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/ENVO_'},
-                  'GIVReST': {'prefix_prefix': 'GIVReST',
-                              'prefix_reference': 'https://doi.org/10.14573/altex.2501011#'},
                   'HP': {'prefix_prefix': 'HP',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/HP_'},
                   'HsapDv': {'prefix_prefix': 'HsapDv',
                              'prefix_reference': 'http://purl.obolibrary.org/obo/HsapDv_'},
-                  'ISO10991': {'prefix_prefix': 'ISO10991',
-                               'prefix_reference': 'https://www.iso.org/standard/82146.html#'},
-                  'ISO22916': {'prefix_prefix': 'ISO22916',
-                               'prefix_reference': 'https://www.iso.org/standard/74157.html#'},
                   'MAMO': {'prefix_prefix': 'MAMO',
                            'prefix_reference': 'http://identifiers.org/mamo/MAMO_'},
                   'MESH': {'prefix_prefix': 'MESH',
                            'prefix_reference': 'http://id.nlm.nih.gov/mesh/'},
-                  'MIACA': {'prefix_prefix': 'MIACA',
-                            'prefix_reference': 'https://doi.org/10.5966/sctm.2015-0393#'},
-                  'MISpheroID': {'prefix_prefix': 'MISpheroID',
-                                 'prefix_reference': 'https://doi.org/10.3390/jdb10010007#'},
                   'MP': {'prefix_prefix': 'MP',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/MP_'},
                   'MmusDv': {'prefix_prefix': 'MmusDv',
@@ -359,8 +347,6 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/NCIT_'},
                   'OBI': {'prefix_prefix': 'OBI',
                           'prefix_reference': 'http://purl.obolibrary.org/obo/OBI_'},
-                  'OECD': {'prefix_prefix': 'OECD',
-                           'prefix_reference': 'https://www.oecd.org/chemicalsafety/testing/'},
                   'PATO': {'prefix_prefix': 'PATO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/PATO_'},
                   'STATO': {'prefix_prefix': 'STATO',
@@ -483,7 +469,7 @@ class PredictionOutcomeEnum(str, Enum):
 
 class MicrofluidicArchitectureEnum(str, Enum):
     """
-    Architecture types for microfluidic devices as defined in ISO 10991:2023
+    Architecture types for microfluidic devices
     """
     SINGLE_CHANNEL = "SINGLE_CHANNEL"
     """
@@ -513,7 +499,7 @@ class MicrofluidicArchitectureEnum(str, Enum):
 
 class ChannelConfigurationEnum(str, Enum):
     """
-    Channel configurations for microfluidic devices aligned with ISO 22916:2022 interoperability requirements for dimensions and connections
+    Channel configurations for microfluidic devices
     """
     PARALLEL = "PARALLEL"
     """
@@ -679,7 +665,7 @@ class SurfaceCoatingEnum(str, Enum):
 
 class FlowControlMethodEnum(str, Enum):
     """
-    Flow control methods for microfluidic devices as defined in ISO 10991:2023
+    Flow control methods for microfluidic devices
     """
     SYRINGE_PUMP = "SYRINGE_PUMP"
     """
@@ -1147,9 +1133,8 @@ class Study(NamedThing):
     """
     A study is a structured investigation or analysis, often involving the collection and interpretation of data, to answer specific research questions or test hypotheses.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['OECD:OHT210_study', 'ARRIVE:in_vivo_experiment'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://www.oecd.org/chemicalsafety/testing/',
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html',
                       'https://doi.org/10.1371/journal.pbio.3000410']})
 
     context_of_use: Optional[str] = Field(default=None, description="""What decision will this inform? Care? Policy? Drug approval?""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
@@ -1180,8 +1165,7 @@ class ModelSystem(NamedThing):
 
 
 class AnimalModel(ModelSystem):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['ARRIVE:animal_model'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://doi.org/10.1371/journal.pbio.3000410']})
 
     species: OrganismTaxon = Field(default=..., description="""The species of the animal used in the model system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
@@ -1212,9 +1196,8 @@ class NAMModel(ModelSystem):
     A New Approach Methodology (NAM) model, which is a type of model system that does not involve the use of animals.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'exact_mappings': ['GIVReST:in_vitro_model', 'OECD:new_approach_methodology'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.14573/altex.2501011']})
+         'see_also': ['https://doi.org/10.14573/altex.2507041']})
 
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1233,12 +1216,14 @@ class NAMModel(ModelSystem):
 
 class CellularSystem(NAMModel):
     """
-    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures. Conforms to MIACA (Minimal Information About a Cellular Assay) standards.
+    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'exact_mappings': ['MIACA:cellular_assay'],
+         'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
+                      'reporting guideline for cellular assays. This class has not '
+                      'been checked against it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.5966/sctm.2015-0393']})
+         'see_also': ['https://miaca.sourceforge.net/']})
 
     cell_types: Optional[list[Cell]] = Field(default=None, description="""Cell types present in the cellular system""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
@@ -1359,9 +1344,8 @@ class Organoid(ThreeDCellCulture):
     """
     A 3D cell culture system that self-organizes to recapitulate key structural and functional aspects of an organ or tissue
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['MISpheroID:organoid', 'MISpheroID:spheroid'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.3390/jdb10010007']})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.1038/s41592-021-01291-4']})
 
     organ_modeled: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The organ or tissue being modeled""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
@@ -1428,10 +1412,13 @@ class CellLineModel(TwoDCellCulture):
 
 class MicrophysiologicalSystem(NAMModel):
     """
-    Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate tissue-level physiology and dynamics. Conforms to ISO 22916:2022 interoperability requirements for dimensions, connections, and device classification.
+    Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate tissue-level physiology and dynamics.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'exact_mappings': ['ISO22916:microfluidic_device'],
+         'comments': ['ISO 22916:2022 sets interoperability requirements for the '
+                      'dimensions, connections and initial classification of '
+                      'microfluidic devices. This class has not been checked against '
+                      'it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/74157.html']})
 
@@ -1456,9 +1443,10 @@ class MicrophysiologicalSystem(NAMModel):
 
 class OrganOnChip(MicrophysiologicalSystem):
     """
-    A model system that simulates the physiological functions of an organ using a microfluidic device. Examples: Airway-on-chip, ... Aligned with ISO 10991:2023 microfluidics terminology.
+    A model system that simulates the physiological functions of an organ using a microfluidic device. Examples: Airway-on-chip, ...
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['ISO10991:organ_on_chip'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['ISO 10991:2023 is the ISO vocabulary for microfluidics. This '
+                      'class has not been checked against it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/82146.html']})
 
@@ -1492,9 +1480,10 @@ class OrganOnChip(MicrophysiologicalSystem):
 
 class TissueOnChip(MicrophysiologicalSystem):
     """
-    Tissue-level microphysiological systems that model specific tissue functions and multi-cellular interactions. Aligned with ISO 10991:2023 microfluidics terminology.
+    Tissue-level microphysiological systems that model specific tissue functions and multi-cellular interactions.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['ISO10991:tissue_on_chip'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['ISO 10991:2023 is the ISO vocabulary for microfluidics. This '
+                      'class has not been checked against it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/82146.html']})
 
@@ -2051,9 +2040,10 @@ class CrossValidation(ConfiguredBaseModel):
 
 class MicrofluidicDesign(NamedThing):
     """
-    Detailed specification of a microfluidic device design including its architecture, materials, dimensions, and functional features. Terms aligned with ISO 10991:2023 Microfluidics Vocabulary standard.
+    Detailed specification of a microfluidic device design including its architecture, materials, dimensions, and functional features.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['ISO10991:microfluidic_device'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['ISO 10991:2023 is the ISO vocabulary for microfluidics. The '
+                      'terms here have not been checked against it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/82146.html']})
 
@@ -2079,9 +2069,11 @@ class MicrofluidicDesign(NamedThing):
 
 class ChannelDimensions(ConfiguredBaseModel):
     """
-    Dimensions of a microfluidic channel according to ISO 10991:2023 definitions for microchannel geometry and dimensions
+    Dimensions of a microfluidic channel
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['ISO10991:microchannel'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['ISO 10991:2023 is the ISO vocabulary for microfluidics, '
+                      'including microchannels. These dimensions have not been checked '
+                      'against it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/82146.html']})
 

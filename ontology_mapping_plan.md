@@ -46,7 +46,7 @@ These enums have clear, well-established ontology mappings and should be convert
 
 #### OrganEnum → UBERON
 - **Current status**: Already configured with `reachable_from`
-- **Source**: UBERON:0001062 (anatomical entity)
+- **Source**: UBERON:0000062 (organ)
 - **Action**: ✓ Already implemented correctly
 
 #### StudyDesignEnum → OBI
@@ -61,7 +61,7 @@ These enums have clear, well-established ontology mappings and should be convert
 
 #### SampleProcessingEnum → OBI
 - **Current status**: Already configured with `reachable_from`
-- **Source**: OBI:0000094 (material processing)
+- **Source**: COB:0000110 (material processing), which replaced the obsolete OBI:0000094
 - **Action**: ✓ Already implemented correctly
 
 ### Category 2: Moderate Ontology Candidates (Medium Priority)
@@ -73,7 +73,7 @@ These enums have some ontological support but may require more complex mappings:
 - **Secondary**: EDAM, NCIT for specific algorithms
 - **Mapping strategy**: Use OBI:0002587 (machine learning) as base, expand with specific algorithm terms
 - **Recommended terms**:
-  - Random Forest → OBI:0002846 (random forest algorithm) [if exists]
+  - Random Forest → STATO:0000549 (random forest procedure)
   - Neural Network → NCIT:C176231 subset
   - Support Vector Machine → Use EDAM or create mapping
 
@@ -91,14 +91,14 @@ These enums have some ontological support but may require more complex mappings:
   - TRANSCRIPTOMIC → EDAM:topic_3308 (transcriptomics)
   - PROTEOMIC → EDAM:topic_0121 (proteomics)
 
-#### PBPKCompartmentEnum → Multiple Sources
+#### PBPKCompartmentEnum → UBERON
 - **Primary**: UBERON for anatomical compartments
-- **Secondary**: CHEBI for chemical compartments (plasma, blood)
-- **Strategy**: Create composite enum with anatomy + chemistry terms
+- **Secondary**: none needed: blood and plasma are UBERON terms too
+- **Strategy**: Use UBERON terms for every compartment
 - **Examples**:
   - LIVER → UBERON:0002107
   - KIDNEY → UBERON:0002113
-  - PLASMA → CHEBI:60425
+  - PLASMA → UBERON:0001969 (blood plasma)
 
 ### Category 3: Technical/Domain-Specific Enums (Lower Priority)
 
@@ -212,10 +212,10 @@ enums:
           source_nodes:
             - UBERON:0000062  # organ
       - reachable_from:
-          source_ontology: obo:chebi
+          source_ontology: obo:uberon
           source_nodes:
-            - CHEBI:60425  # blood plasma
-            - CHEBI:3435   # blood
+            - UBERON:0001969  # blood plasma
+            - UBERON:0000178  # blood
 ```
 
 ### Backward Compatibility
