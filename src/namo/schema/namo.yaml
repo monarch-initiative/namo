@@ -373,9 +373,7 @@ classes:
         guideline for cellular assays. This class has not been checked against it.
     abstract: true
     see_also:
-      - https://doi.org/10.5966/sctm.2015-0393
-    exact_mappings:
-      - MIACA:cellular_assay
+      - https://miaca.sourceforge.net/
     slots:
       - cell_source
       - cell_source_description
@@ -522,8 +520,6 @@ classes:
     abstract: true
     see_also:
       - https://www.iso.org/standard/74157.html
-    exact_mappings:
-      - ISO22916:microfluidic_device
     slots:
       - cell_source
       - cell_source_description

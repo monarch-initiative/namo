@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T17:31:14
+# Generation date: 2026-12-11T17:41:55
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -232,10 +232,8 @@ EFO = CurieNamespace('EFO', 'http://www.ebi.ac.uk/efo/EFO_')
 ENVO = CurieNamespace('ENVO', 'http://purl.obolibrary.org/obo/ENVO_')
 HP = CurieNamespace('HP', 'http://purl.obolibrary.org/obo/HP_')
 HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
-ISO22916 = CurieNamespace('ISO22916', 'http://example.org/UNKNOWN/ISO22916/')
 MAMO = CurieNamespace('MAMO', 'http://identifiers.org/mamo/MAMO_')
 MESH = CurieNamespace('MESH', 'http://id.nlm.nih.gov/mesh/')
-MIACA = CurieNamespace('MIACA', 'http://example.org/UNKNOWN/MIACA/')
 MP = CurieNamespace('MP', 'http://purl.obolibrary.org/obo/MP_')
 MMUSDV = CurieNamespace('MmusDv', 'http://purl.obolibrary.org/obo/MmusDv_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')

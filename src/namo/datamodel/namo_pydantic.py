@@ -1252,9 +1252,8 @@ class CellularSystem(NAMModel):
          'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
                       'reporting guideline for cellular assays. This class has not '
                       'been checked against it.'],
-         'exact_mappings': ['MIACA:cellular_assay'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.5966/sctm.2015-0393']})
+         'see_also': ['https://miaca.sourceforge.net/']})
 
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells of the model were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, or taken from an immortalized line. Give more than one value when the model combines cells obtained in different ways, such as a cell line co-cultured with primary cells. This says nothing about the donor or the state of the tissue; put that, and any other detail, in cell_source_description. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, so a query for pluripotent-derived models asks for PSC_DERIVED and its descendants. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source does not hold: the donor or patient, the tissue and whether it was healthy or diseased, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1479,7 +1478,6 @@ class MicrophysiologicalSystem(NAMModel):
                       'dimensions, connections and initial classification of '
                       'microfluidic devices. This class has not been checked against '
                       'it.'],
-         'exact_mappings': ['ISO22916:microfluidic_device'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/74157.html']})
 
