@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T13:46:20
+# Generation date: 2026-12-11T14:21:41
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
