@@ -40,6 +40,50 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      # The test suite runs here, before the review, so the review can
+      # read its result. The review's approval counts toward main's required
+      # review, and without these steps it approved from the diff alone:
+      # the review has no tool that can run `just test`, and it is not
+      # given one, so that it cannot run arbitrary commands.
+      # The install steps are the same as in main.yaml.
+
+      # https://github.com/astral-sh/setup-uv
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install just
+        run: uv tool install rust-just
+
+      - name: Install project
+        run: uv sync --dev
+
+      # A failing suite does not fail this step: the review still runs, and
+      # is told the result. `just test` regenerates the Python datamodels,
+      # so what it changed is recorded (a difference other than the
+      # generation date means the committed datamodels are out of step with
+      # the schema) and the committed files are then restored for the
+      # review to read.
+      - name: Run the test suite
+        id: tests
+        run: |
+          mkdir -p .review-context
+          set +e
+          just test > .review-context/just-test.log 2>&1
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          git diff --stat -I 'Generation date' \
+            > .review-context/generated-drift.txt
+          git restore .
+          echo "just test exit code: $code"
+          tail -n 60 .review-context/just-test.log
+          echo "Tracked files that just test changed:"
+          cat .review-context/generated-drift.txt
+
       # https://github.com/anthropics/claude-code-action
       - name: Review the pull request
         uses: anthropics/claude-code-action@v1.0.275
@@ -69,6 +113,18 @@ jobs:
                duplicate existing ones.
             3. Generated files that are out of step with the schema
                change in the same PR.
+
+            `just test` has already been run on this pull request's
+            head, in this checkout. Its exit code was
+            ${{ steps.tests.outputs.exit_code }} (0 means every test
+            passed). Its full output is in .review-context/just-test.log.
+            .review-context/generated-drift.txt lists the tracked files
+            the run changed, other than generation dates; if it is not
+            empty, the committed generated files are out of step with the
+            schema. Read both files. Do not say the tests were not run.
+            If the exit code is not 0, or the drift file is not empty,
+            report it as a problem, quoting the failing test or the
+            changed file, and do not approve.
 
             Report only problems you can point to in the diff, each with
             the concrete input or case that goes wrong. Skip style
