@@ -76,7 +76,6 @@ skip = [
 # Scientific terms that codespell misidentifies:
 # nestin (neural progenitor marker protein; written NESTIN in an example)
 # villin (intestinal epithelial marker protein)
-# Author surnames in example references:
-# bothe (Anne-Katrin Bothe)
-ignore-words-list = "bothe,linke,nam,namo,nams,nestin,villin"
+# infarction (tissue death from loss of blood supply; codespell -> infraction)
+ignore-words-list = "infarction,linke,nam,namo,nams,nestin,villin"
 quiet-level = 3
