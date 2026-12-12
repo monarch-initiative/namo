@@ -185,6 +185,6 @@ MIACA complements:
 ## Related NAMO Classes
 
 - [CellularSystem](../elements/CellularSystem.md)
-- [CellLineModel](../elements/CellLineModel.md)
+- [TwoDCellCulture](../elements/TwoDCellCulture.md)
 - [Study](../elements/Study.md)
 - [QualityMetrics](../elements/QualityMetrics.md)

@@ -1,0 +1,7 @@
+# Invalid: CellLineModel is no longer a class. A model built on a cell line is
+# its culture format's class with cell_source IMMORTALIZED_CELL_LINE.
+id: "namo:example/cell-line-model-removed-class"
+name: "A record still typed as the removed class"
+type: "CellLineModel"
+cell_source:
+  - IMMORTALIZED_CELL_LINE

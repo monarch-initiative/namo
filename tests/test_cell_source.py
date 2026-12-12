@@ -23,21 +23,15 @@ def view() -> SchemaView:
     return SchemaView(str(SCHEMA))
 
 
-cell_line_models: set = set()
-
-
 @cache
 def sources_by_id() -> dict:
     """The cell_source values of every example record that gives any, by id."""
     found = {}
-    cell_line_models.clear()
 
     def walk(node):
         if isinstance(node, dict):
             if "cell_source" in node:
                 found[node["id"]] = frozenset(node["cell_source"])
-                if node.get("type") == "CellLineModel":
-                    cell_line_models.add(node["id"])
             for value in node.values():
                 walk(value)
         elif isinstance(node, list):
@@ -73,7 +67,7 @@ def test_primary_models_are_found_in_every_format():
         "organonchip:001",
         "tissueonchip:002",
     } <= primary
-    assert "cellline:001" not in primary
+    assert "twodcellculture:003" not in primary
 
 
 def test_pluripotent_query_finds_ipsc_and_esc_models():
@@ -89,9 +83,8 @@ def test_a_model_with_two_sources_answers_both_queries():
     assert "coculture:003" in with_source(*pluripotent())
 
 
-def test_a_cell_line_model_has_only_the_immortalized_source():
-    """The schema cannot enforce this (see CellLineModel's slot_usage), so the examples are checked here."""
-    sources = sources_by_id()
-    assert cell_line_models
-    for model in cell_line_models:
-        assert sources[model] == {"IMMORTALIZED_CELL_LINE"}, model
+def test_cell_line_models_are_found_in_2d_and_3d():
+    """There is no cell line class: the format is the class and the line is the cell_source."""
+    lines = with_source("IMMORTALIZED_CELL_LINE")
+    assert {"twodcellculture:003", "threedcellculture:003"} <= lines
+    assert "CellLineModel" not in view().all_classes()

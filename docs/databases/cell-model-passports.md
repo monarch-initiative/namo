@@ -24,8 +24,8 @@ Organoid:
   is_a: ThreeDCellCulture
   # For cancer organoids
 
-CellLineModel:
-  is_a: TwoDCellCulture
+TwoDCellCulture:
+  cell_source: [IMMORTALIZED_CELL_LINE]
   # For immortalized cancer cell lines
 
 # Note: PDX models would require AnimalModel class extension
@@ -162,6 +162,5 @@ CMP models are valuable for:
 ## Related NAMO Classes
 
 - [Organoid](../elements/Organoid.md)
-- [CellLineModel](../elements/CellLineModel.md)
 - [ThreeDCellCulture](../elements/ThreeDCellCulture.md)
 - [TwoDCellCulture](../elements/TwoDCellCulture.md)

@@ -393,6 +393,8 @@ classes:
     slots:
       - cell_source
       - cell_source_description
+      - passage_range
+      - authentication_method
     attributes:
       cell_types:
         range: Cell
@@ -493,32 +495,6 @@ classes:
         description: >-
           Culture system used (e.g., Matrigel dome, suspension culture, air-liquid interface)
 
-  CellLineModel:
-    is_a: TwoDCellCulture  # Most cell lines are 2D, can be overridden
-    description: >-
-      A model system based on immortalized cell lines that can be maintained
-      in culture indefinitely. Examples: HepG2, A549, Caco-2, etc.
-    slot_usage:
-      cell_source:
-        description: >-
-          For a cell line model this is always IMMORTALIZED_CELL_LINE. A model
-          that combines a line with cells from another source is a CoCulture.
-          The schema does not enforce this yet. Narrowing the range here to a
-          one-value enum would, but in LinkML 1.12.1 the generated Python
-          dataclass then fails to load any CellLineModel (linkml/linkml#3497,
-          fixed on LinkML's main branch and not yet released). Add the
-          narrower range once NAMO uses a LinkML release with that fix.
-          equals_string_in is not an option: gen-project refuses it on an
-          enum range (linkml/linkml#3453). Until then
-          tests/test_cell_source.py checks the examples.
-    attributes:
-      passage_range:
-        description: >-
-          Recommended passage number range for experimental use
-      authentication_method:
-        description: >-
-          Method used for cell line authentication (e.g., STR profiling, mycoplasma testing)
-
   # ==========================================
   # MICROPHYSIOLOGICAL SYSTEMS - Category 2
   # ==========================================
@@ -539,6 +515,8 @@ classes:
     slots:
       - cell_source
       - cell_source_description
+      - passage_range
+      - authentication_method
     attributes:
       microfluidic_design:
         range: MicrofluidicDesign
@@ -2123,7 +2101,9 @@ slots:
       the model combines cells obtained in different ways, such as a cell line
       co-cultured with primary cells. This says nothing about the donor or the
       state of the tissue; put that, and any other detail, in
-      cell_source_description. IPSC_DERIVED and ESC_DERIVED are children of
+      cell_source_description. A model built on a cell line is its culture
+      format's class with IMMORTALIZED_CELL_LINE here; there is no separate
+      cell line class. IPSC_DERIVED and ESC_DERIVED are children of
       PSC_DERIVED, so a query for pluripotent-derived models asks for
       PSC_DERIVED and its descendants. (namo#24)
   cell_source_description:
@@ -2131,6 +2111,17 @@ slots:
       Free-text detail on where the cells came from that cell_source does not
       hold: the donor or patient, the tissue and whether it was healthy or
       diseased, the supplier, a genotype.
+  passage_range:
+    description: >-
+      Recommended passage number range for experimental use. A fact about
+      the cells, whatever format they are grown in: it applies to a cell
+      line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)
+  authentication_method:
+    description: >-
+      Method used to authenticate the cells (e.g., STR profiling, mycoplasma
+      testing). Like passage_range, it applies in any culture format.
+      (namo#32)
+
 
 enums:
 

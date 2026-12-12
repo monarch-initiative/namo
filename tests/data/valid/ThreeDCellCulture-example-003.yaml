@@ -1,0 +1,20 @@
+# A cell line grown in 3D. passage_range and authentication_method are facts
+# about the line, so they are recorded here just as on the monolayer in
+# TwoDCellCulture-example-003.yaml (namo#32).
+id: "threedcellculture:003"
+name: "HepG2 Spheroid"
+description: >-
+  Scaffold-free spheroids formed from the HepG2 human hepatocellular carcinoma
+  cell line in ultra-low-attachment plates, used for repeated-dose
+  hepatotoxicity screening.
+type: "ThreeDCellCulture"
+biological_organization_level: "CELLULAR"
+three_d_architecture: "SPHEROID"
+cell_types:
+  - id: "CL:0000182"
+    name: "hepatocyte"
+cell_source:
+  - IMMORTALIZED_CELL_LINE
+cell_source_description: "HepG2 human hepatocellular carcinoma cell line"
+passage_range: "5-25 passages recommended for experimental use"
+authentication_method: "STR profiling and mycoplasma testing"

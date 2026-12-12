@@ -1,11 +1,11 @@
-id: "cellline:001"
+id: "twodcellculture:003"
 name: "HepG2 Hepatotoxicity Model"
 description: >-
   HepG2 human hepatocellular carcinoma cell line used as an in vitro model
   for drug-induced liver injury (DILI) screening and hepatotoxicity assessment.
   While not recapitulating all aspects of primary hepatocytes, it provides
   a standardized, reproducible platform for initial toxicity screening.
-type: "CellLineModel"
+type: "TwoDCellCulture"
 cell_types:
   - id: "CL:0000182"
     name: "hepatocyte"

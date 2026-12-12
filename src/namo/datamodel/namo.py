@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T20:32:13
+# Generation date: 2026-12-11T20:58:48
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -309,10 +309,6 @@ class CoCultureId(CellularSystemId):
 
 
 class OrganoidId(ThreeDCellCultureId):
-    pass
-
-
-class CellLineModelId(TwoDCellCultureId):
     pass
 
 
@@ -735,6 +731,8 @@ class CellularSystem(NAMModel):
     id: Union[str, CellularSystemId] = None
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
+    passage_range: Optional[str] = None
+    authentication_method: Optional[str] = None
     cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
     differentiation_method: Optional[str] = None
     culture_conditions: Optional[str] = None
@@ -746,6 +744,12 @@ class CellularSystem(NAMModel):
 
         if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
             self.cell_source_description = str(self.cell_source_description)
+
+        if self.passage_range is not None and not isinstance(self.passage_range, str):
+            self.passage_range = str(self.passage_range)
+
+        if self.authentication_method is not None and not isinstance(self.authentication_method, str):
+            self.authentication_method = str(self.authentication_method)
 
         self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
@@ -904,44 +908,6 @@ class Organoid(ThreeDCellCulture):
 
 
 @dataclass(repr=False)
-class CellLineModel(TwoDCellCulture):
-    """
-    A model system based on immortalized cell lines that can be maintained in culture indefinitely. Examples: HepG2,
-    A549, Caco-2, etc.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = NAMO["CellLineModel"]
-    class_class_curie: ClassVar[str] = "namo:CellLineModel"
-    class_name: ClassVar[str] = "CellLineModel"
-    class_model_uri: ClassVar[URIRef] = NAMO.CellLineModel
-
-    id: Union[str, CellLineModelId] = None
-    passage_range: Optional[str] = None
-    authentication_method: Optional[str] = None
-    cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, CellLineModelId):
-            self.id = CellLineModelId(self.id)
-
-        if self.passage_range is not None and not isinstance(self.passage_range, str):
-            self.passage_range = str(self.passage_range)
-
-        if self.authentication_method is not None and not isinstance(self.authentication_method, str):
-            self.authentication_method = str(self.authentication_method)
-
-        if not isinstance(self.cell_source, list):
-            self.cell_source = [self.cell_source] if self.cell_source is not None else []
-        self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
-
-        super().__post_init__(**kwargs)
-        self.type = str(self.class_name)
-
-
-@dataclass(repr=False)
 class MicrophysiologicalSystem(NAMModel):
     """
     Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate
@@ -957,6 +923,8 @@ class MicrophysiologicalSystem(NAMModel):
     id: Union[str, MicrophysiologicalSystemId] = None
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
+    passage_range: Optional[str] = None
+    authentication_method: Optional[str] = None
     microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
     mechanical_forces: Optional[Union[dict, "MechanicalStimulation"]] = None
     perfusion_system: Optional[str] = None
@@ -969,6 +937,12 @@ class MicrophysiologicalSystem(NAMModel):
 
         if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
             self.cell_source_description = str(self.cell_source_description)
+
+        if self.passage_range is not None and not isinstance(self.passage_range, str):
+            self.passage_range = str(self.passage_range)
+
+        if self.authentication_method is not None and not isinstance(self.authentication_method, str):
+            self.authentication_method = str(self.authentication_method)
 
         if self.microfluidic_design is not None and not isinstance(self.microfluidic_design, MicrofluidicDesign):
             self.microfluidic_design = MicrofluidicDesign(**as_dict(self.microfluidic_design))
@@ -3814,6 +3788,12 @@ slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.cu
 slots.cell_source_description = Slot(uri=NAMO.cell_source_description, name="cell_source_description", curie=NAMO.curie('cell_source_description'),
                    model_uri=NAMO.cell_source_description, domain=None, range=Optional[str])
 
+slots.passage_range = Slot(uri=NAMO.passage_range, name="passage_range", curie=NAMO.curie('passage_range'),
+                   model_uri=NAMO.passage_range, domain=None, range=Optional[str])
+
+slots.authentication_method = Slot(uri=NAMO.authentication_method, name="authentication_method", curie=NAMO.curie('authentication_method'),
+                   model_uri=NAMO.authentication_method, domain=None, range=Optional[str])
+
 slots.dataset__model_systems = Slot(uri=NAMO.model_systems, name="dataset__model_systems", curie=NAMO.curie('model_systems'),
                    model_uri=NAMO.dataset__model_systems, domain=None, range=Optional[Union[dict[Union[str, ModelSystemId], Union[dict, ModelSystem]], list[Union[dict, ModelSystem]]]])
 
@@ -3915,12 +3895,6 @@ slots.organoid__organ_modeled = Slot(uri=NAMO.organ_modeled, name="organoid__org
 
 slots.organoid__culture_system = Slot(uri=NAMO.culture_system, name="organoid__culture_system", curie=NAMO.curie('culture_system'),
                    model_uri=NAMO.organoid__culture_system, domain=None, range=Optional[str])
-
-slots.cellLineModel__passage_range = Slot(uri=NAMO.passage_range, name="cellLineModel__passage_range", curie=NAMO.curie('passage_range'),
-                   model_uri=NAMO.cellLineModel__passage_range, domain=None, range=Optional[str])
-
-slots.cellLineModel__authentication_method = Slot(uri=NAMO.authentication_method, name="cellLineModel__authentication_method", curie=NAMO.curie('authentication_method'),
-                   model_uri=NAMO.cellLineModel__authentication_method, domain=None, range=Optional[str])
 
 slots.microphysiologicalSystem__microfluidic_design = Slot(uri=NAMO.microfluidic_design, name="microphysiologicalSystem__microfluidic_design", curie=NAMO.curie('microfluidic_design'),
                    model_uri=NAMO.microphysiologicalSystem__microfluidic_design, domain=None, range=Optional[Union[dict, MicrofluidicDesign]])
@@ -4452,6 +4426,3 @@ slots.quantityValue__has_numeric_value = Slot(uri=BIOLINK.has_numeric_value, nam
 
 slots.quantityValue__has_unit = Slot(uri=BIOLINK.has_unit, name="quantityValue__has_unit", curie=BIOLINK.curie('has_unit'),
                    model_uri=NAMO.quantityValue__has_unit, domain=None, range=Optional[Union[str, URIorCURIE]])
-
-slots.CellLineModel_cell_source = Slot(uri=NAMO.cell_source, name="CellLineModel_cell_source", curie=NAMO.curie('cell_source'),
-                   model_uri=NAMO.CellLineModel_cell_source, domain=CellLineModel, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])
