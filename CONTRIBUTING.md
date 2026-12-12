@@ -124,10 +124,10 @@ metamodel has a field for each case, so NAMO adds no slots of its own:
 | The resource the `description` was taken from | `source` (one value) | None yet |
 | A standard the element itself follows | `conforms_to` | None yet |
 | Related reading, such as a reporting guideline or exchange format for models of this kind | `see_also` | The SBML-qual and CoLoMoTo papers on `LogicalModel` |
-| Another definition of the same thing, from a primary source | `alt_descriptions`, keyed by where it came from | None yet |
-| Another community's name for it | `structured_aliases`, each with its `source` and a `predicate` (exact, narrow, broad or related synonym) | None yet |
+| Another definition of the same thing, from a primary source | `alt_descriptions`, keyed by where it came from | The definition from 10.1093/eurheartj/ehaa159 on `DigitalTwin` |
+| Another community's name for it | `structured_aliases`, each with its `source` and a `predicate` (exact, narrow, broad or related synonym) | "individual-based model" on `AgentBasedModel`; "physiologically based kinetic model" on `PBPKModel` |
 | A term in another vocabulary | `exact_`, `close_`, `narrow_`, `broad_` or `related_mappings` | `MAMO:0000024` on `AgentBasedModel` |
-| A retired element | `deprecated`, with `deprecated_element_has_exact_replacement` or `deprecated_element_has_possible_replacement` | None yet |
+| A retired element | `deprecated`, with `deprecated_element_has_exact_replacement` or `deprecated_element_has_possible_replacement` | `POPULATION` in `DigitalTwinScopeEnum`, which has no replacement |
 
 - **Use primary sources.** A definition recorded in `source` or
   `alt_descriptions` comes from a primary source: the publication or standard
