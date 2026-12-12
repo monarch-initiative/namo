@@ -63,21 +63,29 @@ description: |
     built from its three-dimensional structure, including homology modelling, molecular docking,
     and molecular dynamics simulations.
 
-  - **[PBPK Models](PBPKModel.md)**: Physiologically-based pharmacokinetic models that simulate
-    drug absorption, distribution, metabolism, and excretion using mathematical representations
-    of biological processes.
+  - **[PBPK Models](PBPKModel.md)**: Physiologically based pharmacokinetic models whose
+    compartments are organs or tissues and whose parameters come from physiology, used to
+    simulate the absorption, distribution, metabolism and excretion of a drug or any other
+    chemical.
 
-  - **[Digital Twins](DigitalTwin.md)**: Integrated computational models that combine multiple
-    data sources and modeling approaches to create personalized, real-time simulations of
-    biological systems.
+  - **[Compartmental PK Models](CompartmentalPKModel.md)**: Pharmacokinetic or toxicokinetic
+    models of one or a few compartments that are not organs, with rate constants fitted to
+    measured concentration time courses.
 
-  - **[Metabolic Models](MetabolicModel.md)**: Systems biology models of cellular metabolism,
-    including flux balance analysis and constraint-based approaches for
-    understanding metabolic perturbations.
+  - **[Digital Twins](DigitalTwin.md)**: Models of one individual, such as one patient, built
+    or updated from that individual's own data. Continuous or real-time updating is common
+    but not required.
+
+  - **[Metabolic Models](MetabolicModel.md)**: Constraint-based models of metabolism, usually
+    at genome scale, that predict steady-state fluxes, for example by flux balance analysis.
 
   - **[Kinetic Models](KineticModel.md)**: Mechanistic models whose state variables change
     over time by rate equations, usually ordinary differential equations, such as models of
     hormone feedback, cardiac action potentials or viral dynamics.
+
+  - **[Rule-Based Models](RuleBasedModel.md)**: Kinetic models of biochemical reaction networks
+    written as rules over molecular sites rather than as a list of reactions, usually in
+    BioNetGen language or Kappa.
 
   - **[Logical Models](LogicalModel.md)**: Boolean and other discrete network models in which
     each component is updated by logical rules over its regulators, often derived from
@@ -87,8 +95,16 @@ description: |
     agents, each following its own rules, from whose interactions tissue-level behaviour
     emerges.
 
-  - **[Biomechanical Models](BiomechanicalModel.md)**: Continuum-mechanics models, usually
-    finite element models, of how a tissue or organ deforms under load.
+  - **[Biomechanical Models](BiomechanicalModel.md)**: Models of how a tissue, organ, body
+    region or whole body deforms, carries load or moves, including finite element continuum
+    models and multibody musculoskeletal models.
+
+  - **[Computational Fluid Dynamics Models](ComputationalFluidDynamicsModel.md)**: Models of
+    fluid flow in the body, such as blood flow or airflow, solved on a mesh of the anatomy.
+
+  - **[Bayesian Network Models](BayesianNetworkModel.md)**: Probabilistic models over a directed
+    acyclic graph of conditional dependencies, used in toxicology to combine evidence from
+    several assays or key events into the probability of an outcome.
 
   ### Technical Specifications
 
