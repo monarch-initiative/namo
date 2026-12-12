@@ -1055,10 +1055,6 @@ classes:
           The biomechanical model of a biological structure aims at describing
           its mechanical behavior, as the deformation of the structure when
           mechanical loads act on the structure itself
-      https://doi.org/10.1371/journal.pcbi.1006223:
-        description: >-
-          We define a Model to be a codified description of the form (topology)
-          and function (dynamics) of a biomechanical system
     see_also:
       - https://doi.org/10.1016/j.jbiomech.2011.11.038  # finite element reporting in biomechanics
       - https://doi.org/10.1371/journal.pcbi.1006223  # OpenSim

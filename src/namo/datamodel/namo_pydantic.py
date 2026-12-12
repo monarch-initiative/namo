@@ -2210,28 +2210,7 @@ class BiomechanicalModel(InSilicoModel):
     """
     A model of the mechanical behaviour of a tissue, organ, body region or whole body: how it deforms, carries load or moves when forces act on it. Includes continuum models, usually solved by the finite element method on a mesh of the anatomy, and multibody musculoskeletal models of rigid segments driven by muscles. Its outputs are mechanical quantities such as stress, strain, joint forces or motion. Examples: a three-dimensional computational model of the human head that predicts where brain tissue strain is highest during an impact; a musculoskeletal model that simulates walking.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1371/journal.pcbi.1006223': {'description': 'We '
-                                                                                              'define '
-                                                                                              'a '
-                                                                                              'Model '
-                                                                                              'to '
-                                                                                              'be '
-                                                                                              'a '
-                                                                                              'codified '
-                                                                                              'description '
-                                                                                              'of '
-                                                                                              'the '
-                                                                                              'form '
-                                                                                              '(topology) '
-                                                                                              'and '
-                                                                                              'function '
-                                                                                              '(dynamics) '
-                                                                                              'of '
-                                                                                              'a '
-                                                                                              'biomechanical '
-                                                                                              'system',
-                                                                               'source': 'https://doi.org/10.1371/journal.pcbi.1006223'},
-                              'https://doi.org/10.3390/bioengineering7020048': {'description': 'The '
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.3390/bioengineering7020048': {'description': 'The '
                                                                                                'biomechanical '
                                                                                                'model '
                                                                                                'of '
