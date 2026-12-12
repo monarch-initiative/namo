@@ -1,0 +1,10 @@
+# Invalid: QUALITATIVE is not a value of QAOPTypeEnum. A qualitative AOP is not
+# a quantitative one, and the nearest kind that does exist,
+# SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE, is a qualitative AOP extended with
+# empirical data rather than the pathway description itself. An AOP with no
+# quantification is AOP-Wiki content, not a NAMO model record.
+id: "namo:example/quantitativeaopmodel-qualitative-type"
+name: "Quantitative AOP model typed as qualitative"
+type: "QuantitativeAOPModel"
+aop: "aop:25"
+qaop_type: "QUALITATIVE"

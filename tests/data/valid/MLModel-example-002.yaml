@@ -1,0 +1,112 @@
+# SARA-ICE, the Skin Allergy Risk Assessment - Integrated Chemical Environment
+# defined approach. It is here to show that `data_sources` is not specific to
+# quantitative AOPs: SARA-ICE is not one -- its authors call it a defined
+# approach, and whether a defined approach gets its own NAMO class is
+# monarch-initiative/namo#70 -- but its inputs are named test methods, chosen
+# per assessment, and the slot holds them on an MLModel just as it holds a
+# quantitative AOP's sources on a QuantitativeAOPModel.
+#
+# Two gaps it runs into, beyond the ones #82 is about:
+#   - MLAlgorithmEnum has no value for a Bayesian hierarchical model, so
+#     `ml_algorithm` is left empty rather than forced into NAIVE_BAYES. The
+#     model is not a Bayesian network either, so #91's BayesianNetworkModel is
+#     not its class.
+#   - The output is a distribution over a human dose whose uncertainty depends
+#     on which inputs were supplied, and nothing in NAMO holds that; it is
+#     described in `prediction_scope` instead.
+#
+# Written from the open-access full text. Each input method has its own record
+# in the NAMs registry, which is what `source_model` would hold; here they are
+# named with `source_name` alone, as a NAMO dataset with no record for them
+# would have to.
+id: "mlmodel:sara-ice"
+name: "SARA-ICE defined approach for skin sensitization"
+description: >-
+  A Bayesian statistical model that estimates the ED01, "an estimate of the
+  human predictive patch test (HPPT) dermal dose at which there is 1 % chance
+  of inducing sensitization", from any available combination of in chemico, in
+  vitro and in vivo skin sensitization test method data, together with
+  probabilities of the GHS subcategories 1A, 1B and not classified. Parameters
+  were estimated from a database of 434 chemicals and more than 4000 studies,
+  combining human, murine and in vitro reference data. Built by NICEATM with
+  Unilever on the skin sensitization adverse outcome pathway, it is the first
+  defined approach to derive a point of departure for risk assessment rather
+  than a hazard classification.
+type: "MLModel"
+description_scope: "METHOD"
+biological_organization_level: "SYSTEM"
+complexity_level: "HIGH"
+computational_method: >-
+  Bayesian hierarchical model, fitted to historical test data, giving a
+  posterior distribution for the ED01 of a chemical and probability mass for
+  each GHS subcategory
+software_platform: >-
+  A locally executable program, to be housed in the Integrated Chemical
+  Environment (ICE) platform
+data_sources:
+  - source_name: "DPRA (direct peptide reactivity assay)"
+    role: "PREDICTION_INPUT"
+    endpoints_measured: ["cysteine peptide depletion", "lysine peptide depletion"]
+  - source_name: "kDPRA (kinetic DPRA)"
+    role: "PREDICTION_INPUT"
+    endpoints_measured: ["log kmax"]
+  - source_name: "KeratinoSens"
+    role: "PREDICTION_INPUT"
+    endpoints_measured: ["EC1.5", "IC50"]
+  - source_name: "h-CLAT (human cell line activation test)"
+    role: "PREDICTION_INPUT"
+    endpoints_measured: ["CD54 EC200", "CD86 EC150", "CV75"]
+  - source_name: "U-SENS"
+    role: "PREDICTION_INPUT"
+    endpoints_measured: ["CD86 EC150", "cytotoxicity concentration"]
+  - source_name: "HRIPT (human repeat insult patch test)"
+    role: "PREDICTION_INPUT"
+    species:
+      id: "NCBITaxon:9606"
+      name: "Homo sapiens"
+    endpoints_measured: ["dose per unit area at which sensitization was induced"]
+  - source_name: "HMT (human maximization test)"
+    role: "PREDICTION_INPUT"
+    species:
+      id: "NCBITaxon:9606"
+      name: "Homo sapiens"
+    endpoints_measured: ["dose per unit area at which sensitization was induced"]
+  - source_name: "LLNA (murine local lymph node assay)"
+    role: "PREDICTION_INPUT"
+    species:
+      id: "NCBITaxon:10090"
+      name: "Mus musculus"
+    endpoints_measured: ["EC3"]
+  - source_name: >-
+      the SARA-ICE database: 434 chemicals and more than 4000 studies,
+      combining the data of Reynolds et al. 2022 with LLNA and in vitro
+      reference data from the Integrated Chemical Environment and curated
+      human reference data
+    role: "MODEL_BUILDING"
+prediction_scope: >-
+  A point of departure for human skin sensitization risk assessment, as a
+  posterior distribution rather than a point: the ED01 with a credible
+  interval, probabilities of GHS 1A, 1B and not classified obtained by placing
+  that distribution against the 500 and 60,000 ug cm-2 dose thresholds, and a
+  prediction uncertainty that depends on which test methods were supplied as
+  input. The set of inputs is therefore part of the result, not metadata about
+  it, which is why each one is a data_sources entry.
+validation_datasets:
+  - "SARA-ICE database of 434 chemicals and more than 4000 studies"
+  - "Benchmark points of departure used to evaluate model performance"
+  - "Isothiazolinone case study, six chemicals, three of them held out of parameter estimation"
+references:
+  - id: "PMID:39803375"
+    title: "The skin allergy risk assessment-integrated chemical environment (SARA-ICE) defined approach to derive points of departure for skin sensitization"
+    authors:
+      - "Reinke EN"
+      - "Reynolds J"
+      - "Gilmour N"
+      - "Reynolds G"
+      - "Strickland J"
+      - "Germolec D"
+      - "Allen DG"
+      - "Maxwell G"
+      - "Kleinstreuer NC"
+    journal: "Current Research in Toxicology"
+    year: 2024

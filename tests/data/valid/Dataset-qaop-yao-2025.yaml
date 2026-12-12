@@ -1,0 +1,292 @@
+# A quantitative AOP as an assembly, from Yao et al. 2025 (PMID:40359424): a
+# zebrafish qAOP on AOPWiki AOP 25, aromatase inhibition leading to
+# reproductive dysfunction, and its extension to fathead minnow.
+#
+# What this example is for (monarch-initiative/namo#82):
+#   - the in vivo zebrafish exposure that produced the measurements, as an
+#     ordinary AnimalModel record that the in silico records point at;
+#   - one QuantitativeKERModel per quantified link, each naming that system and
+#     the endpoints measured in it through `data_sources`;
+#   - two QuantitativeAOPModel records that share two of those links and differ
+#     in the third, which is what a cross-species extension does and why a
+#     quantitative key event relationship is a record of its own.
+#
+# The paper is subscription-only, so this is written from the abstract. It names
+# the key events the model spans -- aromatase CYP19, vitellogenin,
+# steroidogenesis, reproduction -- but neither the function fitted to each link
+# nor the software, so `response_relationship`, `response_relationship_type` and
+# `implemented_by` are left empty rather than guessed. The AOP-Wiki identifiers
+# were matched to those names by the curator; the abstract cites AOP 25 as a
+# whole and no individual relationship.
+#
+# The same three systems are NAM records in monarch-initiative/nams-registry#147,
+# where the two quantitative AOPs carry no `model.type` pending this change.
+model_systems:
+  - id: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+    name: "Zebrafish 21-day aromatase-inhibitor reproduction assay"
+    description: >-
+      A 21-day in vivo exposure of female and male zebrafish to an aromatase
+      inhibitor at environmentally relevant concentrations, read out along the
+      cascade of AOP 25: aromatase CYP19, vitellogenin, steroidogenesis and
+      reproduction. Propiconazole supplied the data the quantitative AOP was
+      built on and tebuconazole the independent chemical it was challenged
+      with.
+    type: "AnimalModel"
+    description_scope: "USE"
+    species:
+      id: "NCBITaxon:7955"
+      name: "Danio rerio"
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qker:aromatase-inhibition-to-steroidogenesis-zebrafish"
+    name: "Aromatase inhibition to reduced 17beta-estradiol synthesis, quantified in zebrafish"
+    description: >-
+      The first link of AOP 25 as quantified in zebrafish: inhibition of
+      aromatase against the reduction in 17beta-estradiol synthesis, from the
+      21-day propiconazole exposure in which aromatase CYP19 and
+      steroidogenesis were both affected significantly. The abstract does not
+      give the function fitted to this link.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "aromatase CYP19"
+      key_event: "aop.events:36"
+    downstream_key_event:
+      name: "steroidogenesis"
+      key_event: "aop.events:3"
+    key_event_relationship: "aop.relationships:45"
+    data_sources:
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "newly generated laboratory data from propiconazole (PRO)"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["aromatase CYP19", "steroidogenesis"]
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["propiconazole"]
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "tebuconazole (TEB) challenge"
+        role: "EVALUATION"
+        endpoints_measured: ["aromatase CYP19", "steroidogenesis"]
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["tebuconazole"]
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qker:steroidogenesis-to-vitellogenin-zebrafish"
+    name: "Reduced 17beta-estradiol to reduced vitellogenin synthesis, quantified in zebrafish"
+    description: >-
+      The link from circulating 17beta-estradiol to vitellogenin synthesis in
+      the liver, quantified in zebrafish from the same exposure. The abstract
+      reports that female and male zebrafish differ in how the AOP is
+      established, so the link is recorded for females, the sex in which
+      vitellogenin synthesis is the pathway's route to reproductive failure.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "steroidogenesis"
+      key_event: "aop.events:219"
+    downstream_key_event:
+      name: "vitellogenin"
+      key_event: "aop.events:285"
+    key_event_relationship: "aop.relationships:252"
+    data_sources:
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "newly generated laboratory data from propiconazole (PRO)"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["steroidogenesis", "vitellogenin"]
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        population_stratum: "female"
+        substances_tested: ["propiconazole"]
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qker:vitellogenin-to-fecundity-zebrafish"
+    name: "Reduced vitellogenin to reduced fecundity, quantified in zebrafish"
+    description: >-
+      The link from vitellogenin accumulation in the oocytes to cumulative
+      fecundity and spawning, quantified in zebrafish from the same exposure,
+      in which reproduction decreased significantly.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "vitellogenin"
+      key_event: "aop.events:309"
+    downstream_key_event:
+      name: "reproduction of zebrafish"
+      key_event: "aop.events:78"
+    key_event_relationship: "aop.relationships:337"
+    data_sources:
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "newly generated laboratory data from propiconazole (PRO)"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["vitellogenin", "reproduction"]
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["propiconazole"]
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qker:vitellogenin-to-fecundity-fathead-minnow"
+    name: "Reduced vitellogenin to reduced fecundity, in fathead minnow"
+    description: >-
+      The same link as qker:vitellogenin-to-fecundity-zebrafish, in the
+      fathead minnow the zebrafish model was extended to. The paper treats
+      fathead minnow as a demonstrative case of a published quantitative AOP
+      for AOP 25 in that species, so this link belongs to that earlier model.
+      The abstract does not say which of its parameters were re-fitted to
+      fathead minnow data and which were carried across from zebrafish, and
+      the data_sources entry records that its source system has no record
+      here: `source_name` without `source_model`.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "vitellogenin"
+      key_event: "aop.events:309"
+    downstream_key_event:
+      name: "reproduction"
+      key_event: "aop.events:78"
+    key_event_relationship: "aop.relationships:337"
+    data_sources:
+      - source_name: >-
+          the published qAOP model in fathead minnow Pimephales promelas
+          (AOPWiki, AOP no. 25), whose own data sources this paper does not
+          name
+        role: "MODEL_BUILDING"
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qaop:aromatase-reproductive-dysfunction-zebrafish"
+    name: "Zebrafish quantitative AOP for aromatase inhibition leading to reproductive dysfunction (AOP 25)"
+    description: >-
+      A quantitative adverse outcome pathway in zebrafish for the
+      OECD-endorsed AOP linking aromatase inhibition to reproductive
+      dysfunction, so that points of departure can be estimated along the
+      cascade and the reproductive outcome predicted from early key events
+      rather than measured. It was built on 21-day propiconazole exposure data
+      and challenged with tebuconazole. Every link traces to that one in vivo
+      system, which is why this record and its quantitative key event
+      relationships name the same source.
+    type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
+    aop: "aop:25"
+    qaop_type: "MECHANISTIC"
+    quantitative_kers:
+      - "qker:aromatase-inhibition-to-steroidogenesis-zebrafish"
+      - "qker:steroidogenesis-to-vitellogenin-zebrafish"
+      - "qker:vitellogenin-to-fecundity-zebrafish"
+    prediction_species:
+      - id: "NCBITaxon:7955"
+        name: "Danio rerio"
+    data_sources:
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "newly generated laboratory data from propiconazole (PRO)"
+        role: "MODEL_BUILDING"
+        endpoints_measured:
+          - "aromatase CYP19"
+          - "vitellogenin"
+          - "steroidogenesis"
+          - "reproduction"
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["propiconazole"]
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "tebuconazole (TEB) challenge"
+        role: "EVALUATION"
+        endpoints_measured:
+          - "aromatase CYP19"
+          - "vitellogenin"
+          - "steroidogenesis"
+          - "reproduction"
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["tebuconazole"]
+    prediction_scope: >-
+      Points of departure along the aromatase-inhibition cascade and the
+      reproductive outcome, for aromatase inhibitors. Its performance is
+      demonstrated over two chemicals, and the abstract does not say whether
+      the model carries sex-specific parameters, although it reports that the
+      sexes differ in how the AOP is established.
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025
+
+  - id: "qaop:aromatase-reproductive-dysfunction-fathead-minnow"
+    name: "Fathead minnow quantitative AOP for aromatase inhibition leading to reproductive dysfunction (AOP 25)"
+    description: >-
+      The cross-species arm: the zebrafish quantitative AOP expanded and
+      applied to prediction in fathead minnow, as a demonstrative case of the
+      published model for AOP 25 in that species. It keeps the two upstream
+      links quantified in zebrafish and takes the vitellogenin-to-fecundity
+      link from the fathead minnow model. That difference is what a
+      cross-species extension turns on, and it is why prediction_species is
+      recorded separately from the species of each data source.
+    type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
+    aop: "aop:25"
+    qaop_type: "MECHANISTIC"
+    quantitative_kers:
+      - "qker:aromatase-inhibition-to-steroidogenesis-zebrafish"
+      - "qker:steroidogenesis-to-vitellogenin-zebrafish"
+      - "qker:vitellogenin-to-fecundity-fathead-minnow"
+    prediction_species:
+      - id: "NCBITaxon:90988"
+        name: "Pimephales promelas"
+    data_sources:
+      - source_model: "animalmodel:zebrafish-aromatase-21-day-reproduction"
+        source_name: "newly generated laboratory data from propiconazole (PRO)"
+        role: "MODEL_BUILDING"
+        endpoints_measured:
+          - "aromatase CYP19"
+          - "vitellogenin"
+          - "steroidogenesis"
+        species:
+          id: "NCBITaxon:7955"
+          name: "Danio rerio"
+        substances_tested: ["propiconazole"]
+    prediction_scope: >-
+      Aromatase-inhibitor-mediated reproductive dysfunction in fathead minnow,
+      predicted from a model parameterised largely in another fish species.
+      The abstract reports no fathead minnow exposure of its own, so the
+      cross-species predictions are not shown there to have been checked
+      against measurements in that species.
+    references:
+      - id: "PMID:40359424"
+        title: "Development and Cross-Validation of a Zebrafish Quantitative Adverse Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive Dysfunction"
+        authors: ["Yao W", "Liu X", "Liu H", "Song Y"]
+        journal: "Environmental Science & Technology"
+        year: 2025

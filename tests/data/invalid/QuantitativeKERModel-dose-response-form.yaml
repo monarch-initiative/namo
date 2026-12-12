@@ -1,0 +1,16 @@
+# Invalid: DOSE_RESPONSE is not a value of ResponseRelationshipTypeEnum, by
+# design. A quantitative key event relationship relates the downstream key
+# event to the upstream one, with the stressor's dose not a variable in it. A
+# curve of either key event against dose is a dose-response relationship, which
+# is a different claim and belongs to the study that measured it, not to this
+# model.
+id: "namo:example/quantitativekermodel-dose-response-form"
+name: "Quantitative KER given a dose-response form"
+type: "QuantitativeKERModel"
+upstream_key_event:
+  name: "aromatase CYP19"
+  key_event: "aop.events:36"
+downstream_key_event:
+  name: "steroidogenesis"
+  key_event: "aop.events:3"
+response_relationship_type: "DOSE_RESPONSE"
