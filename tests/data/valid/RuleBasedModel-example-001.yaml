@@ -1,0 +1,37 @@
+# A rule-based model, added with the RuleBasedModel class
+# (monarch-initiative/namo#87). The paper calls it "a chemical-kinetics model
+# for TCR signaling in a single cell", "formulated using a rule-based
+# approach".
+id: "rulebasedmodel:001"
+name: "Rule-based model of early T-cell receptor signalling"
+description: >-
+  A rule-based model of the first seconds of T-cell receptor (TCR) signalling
+  after TCR/CD28 co-stimulation, built to interpret quantitative
+  phosphoproteomic time courses of Jurkat T cells. It follows the
+  phosphorylation of individual sites on key TCR signalling proteins. It
+  pointed to regulatory mechanisms missing from the known network, and its
+  predictions of unexpected roles for the phosphatase PTPN6 (SHP-1) and of
+  shortcut recruitment of the actin regulator WAS were tested experimentally.
+type: "RuleBasedModel"
+biological_organization_level: "CELLULAR"
+spatial_context: >-
+  Signalling network of a single cell; no spatial structure is represented.
+complexity_level: "HIGH"
+computational_method: "Rule-based chemical kinetics"
+prediction_scope: >-
+  Time courses of site-specific phosphorylation of TCR signalling proteins in
+  the first seconds to minutes after stimulation, and the effect of removing a
+  regulatory interaction.
+references:
+  - id: "PMID:25147952"
+    title: "Phosphorylation site dynamics of early T-cell receptor signaling."
+    authors:
+      - "Chylek LA"
+      - "Akimov V"
+      - "Dengjel J"
+      - "Rigbolt KT"
+      - "Hu B"
+      - "Hlavacek WS"
+      - "Blagoev B"
+    journal: "PLoS One"
+    year: 2014

@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T17:41:55
+# Generation date: 2026-12-11T19:19:58
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -369,6 +369,22 @@ class AgentBasedModelId(InSilicoModelId):
 
 
 class BiomechanicalModelId(InSilicoModelId):
+    pass
+
+
+class RuleBasedModelId(KineticModelId):
+    pass
+
+
+class BayesianNetworkModelId(InSilicoModelId):
+    pass
+
+
+class ComputationalFluidDynamicsModelId(InSilicoModelId):
+    pass
+
+
+class CompartmentalPKModelId(InSilicoModelId):
     pass
 
 
@@ -1309,8 +1325,10 @@ class MolecularModel(InSilicoModel):
 @dataclass(repr=False)
 class PBPKModel(InSilicoModel):
     """
-    Physiologically Based Pharmacokinetic models that simulate drug absorption, distribution, metabolism, and
-    excretion.
+    A physiologically based pharmacokinetic model: a model, usually a system of ordinary differential equations, whose
+    compartments correspond to organs or tissues of the body and whose parameters come from known physiology, used to
+    simulate the absorption, distribution, metabolism and excretion of a substance. The substance may be a drug or any
+    other chemical, such as an industrial chemical, pesticide or cosmetic ingredient.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1350,7 +1368,9 @@ class PBPKModel(InSilicoModel):
 @dataclass(repr=False)
 class DigitalTwin(InSilicoModel):
     """
-    Computational replicas of biological systems for real-time prediction and personalized modeling.
+    A computational model of one individual, such as one patient, that is built or updated from that individual's own
+    data, so that it represents that individual rather than a typical member of a population. It may combine
+    mechanistic and statistical models. Continuous or real-time updating is common but not required.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1518,10 +1538,12 @@ class AgentBasedModel(InSilicoModel):
 @dataclass(repr=False)
 class BiomechanicalModel(InSilicoModel):
     """
-    A continuum-mechanics model of how a tissue, organ or body region deforms or carries load, usually solved by the
-    finite element method on a mesh of the anatomy. Its outputs are mechanical quantities such as stress, strain and
-    strain rate. Example: a three-dimensional computational model of the human head that predicts where brain tissue
-    strain is highest during an impact.
+    A model of the mechanical behaviour of a tissue, organ, body region or whole body: how it deforms, carries load or
+    moves when forces act on it. Includes continuum models, usually solved by the finite element method on a mesh of
+    the anatomy, and multibody musculoskeletal models of rigid segments driven by muscles. Its outputs are mechanical
+    quantities such as stress, strain, joint forces or motion. Examples: a three-dimensional computational model of
+    the human head that predicts where brain tissue strain is highest during an impact; a musculoskeletal model that
+    simulates walking.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1543,9 +1565,124 @@ class BiomechanicalModel(InSilicoModel):
 
 
 @dataclass(repr=False)
+class RuleBasedModel(KineticModel):
+    """
+    A kinetic model of a biochemical reaction network written as rules rather than as a list of reactions. Each rule
+    describes a class of interactions or modifications involving sites on molecules, so the species and reactions the
+    rules imply need not be enumerated by hand. It can be simulated deterministically or stochastically, with or
+    without first generating the full reaction network. Usually written in BioNetGen language or Kappa. Example: a
+    model of early T-cell receptor signalling that follows the phosphorylation of individual sites.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["RuleBasedModel"]
+    class_class_curie: ClassVar[str] = "namo:RuleBasedModel"
+    class_name: ClassVar[str] = "RuleBasedModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.RuleBasedModel
+
+    id: Union[str, RuleBasedModelId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, RuleBasedModelId):
+            self.id = RuleBasedModelId(self.id)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class BayesianNetworkModel(InSilicoModel):
+    """
+    A probabilistic model whose nodes are random variables and whose directed edges are conditional dependencies
+    between them, forming a directed acyclic graph; each node holds a probability distribution conditional on the
+    nodes that point to it. In toxicology it is used to combine evidence from several assays, or several key events,
+    into a probability for an outcome. Example: a Bayesian network that predicts skin sensitisation potency from in
+    chemico and in vitro assays.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["BayesianNetworkModel"]
+    class_class_curie: ClassVar[str] = "namo:BayesianNetworkModel"
+    class_name: ClassVar[str] = "BayesianNetworkModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.BayesianNetworkModel
+
+    id: Union[str, BayesianNetworkModelId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, BayesianNetworkModelId):
+            self.id = BayesianNetworkModelId(self.id)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class ComputationalFluidDynamicsModel(InSilicoModel):
+    """
+    A model of fluid flow in or through part of the body, such as blood flow in the heart and vessels or airflow in
+    the respiratory tract, solved numerically from the equations of fluid mechanics on a mesh of the anatomy. It may
+    be coupled to models of transport, uptake or tissue mechanics, for example to predict where an inhaled chemical is
+    absorbed. Its outputs include velocity, pressure, wall shear stress and the dose delivered to each site. Example:
+    models of the airways of the rat, monkey and human that predict regional uptake of an inhaled vapour.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["ComputationalFluidDynamicsModel"]
+    class_class_curie: ClassVar[str] = "namo:ComputationalFluidDynamicsModel"
+    class_name: ClassVar[str] = "ComputationalFluidDynamicsModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.ComputationalFluidDynamicsModel
+
+    id: Union[str, ComputationalFluidDynamicsModelId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ComputationalFluidDynamicsModelId):
+            self.id = ComputationalFluidDynamicsModelId(self.id)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class CompartmentalPKModel(InSilicoModel):
+    """
+    A pharmacokinetic or toxicokinetic model that represents an organism as one or a few compartments, whose amounts
+    or concentrations change at rates set by uptake and elimination rate constants fitted to measured concentration
+    time courses. Its compartments are not organs or tissues and its parameters are not taken from physiology. Used
+    for drugs and other chemicals in humans and laboratory animals, and for chemicals in wildlife in ecotoxicology.
+    Example: a one-compartment model of metal uptake and elimination in ground beetles exposed through food.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["CompartmentalPKModel"]
+    class_class_curie: ClassVar[str] = "namo:CompartmentalPKModel"
+    class_name: ClassVar[str] = "CompartmentalPKModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.CompartmentalPKModel
+
+    id: Union[str, CompartmentalPKModelId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, CompartmentalPKModelId):
+            self.id = CompartmentalPKModelId(self.id)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
 class MetabolicModel(InSilicoModel):
     """
-    A model that simulates the metabolic processes of an organism or system. Examples: Virtual Physiological Human, ...
+    A model of the metabolism of a cell, tissue, organism or microbial community. Includes genome-scale and other
+    constraint-based models, which predict steady-state flux distributions from the stoichiometry of a metabolic
+    network and constraints such as mass balances and flux bounds, for example by flux balance analysis. Example: a
+    genome-scale model of cancer cell metabolism used to find drug targets.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

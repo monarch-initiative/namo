@@ -1140,7 +1140,7 @@ class CrossValidationMethodEnum(str, Enum):
 class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,MetabolicModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid,CellLineModel]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+    model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid,CellLineModel]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
 
@@ -1746,7 +1746,71 @@ class QSARModel(InSilicoModel):
     """
     Quantitative Structure-Activity Relationship models that predict chemical/biological activity from molecular structure.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1039/d0cs00098a': {'description': 'QSAR '
+                                                                                    'models '
+                                                                                    'are '
+                                                                                    'developed '
+                                                                                    'by '
+                                                                                    'establishing '
+                                                                                    'empirical, '
+                                                                                    'linear '
+                                                                                    'or '
+                                                                                    'non-linear '
+                                                                                    'relationships '
+                                                                                    'between '
+                                                                                    'values '
+                                                                                    'of '
+                                                                                    'chemical '
+                                                                                    'descriptors '
+                                                                                    'computed '
+                                                                                    'from '
+                                                                                    'molecular '
+                                                                                    'structure '
+                                                                                    'and '
+                                                                                    'experimentally '
+                                                                                    'measured '
+                                                                                    'properties '
+                                                                                    'or '
+                                                                                    'bioactivities '
+                                                                                    'of '
+                                                                                    'those '
+                                                                                    'molecules, '
+                                                                                    'followed '
+                                                                                    'by '
+                                                                                    'application '
+                                                                                    'of '
+                                                                                    'these '
+                                                                                    'models '
+                                                                                    'to '
+                                                                                    'predict '
+                                                                                    'or '
+                                                                                    'design '
+                                                                                    'novel '
+                                                                                    'chemicals '
+                                                                                    'with '
+                                                                                    'desired '
+                                                                                    'properties.',
+                                                                     'source': 'https://doi.org/10.1039/d0cs00098a'},
+                              'https://doi.org/10.14573/altex.1710141': {'description': 'The '
+                                                                                        'term '
+                                                                                        '“quantitative '
+                                                                                        'structure '
+                                                                                        'activity '
+                                                                                        'relationship” '
+                                                                                        '(QSAR) '
+                                                                                        'is '
+                                                                                        'used '
+                                                                                        'to '
+                                                                                        'describe '
+                                                                                        'quantitative '
+                                                                                        'relationships '
+                                                                                        'between '
+                                                                                        'chemical '
+                                                                                        'structures '
+                                                                                        'and '
+                                                                                        'properties.',
+                                                                         'source': 'https://doi.org/10.14573/altex.1710141'}},
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     molecular_descriptors: Optional[list[str]] = Field(default=None, description="""Types of molecular descriptors used (topological, electronic, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['QSARModel']} })
     activity_endpoint: Optional[str] = Field(default=None, description="""Biological activity or property being predicted""", json_schema_extra = { "linkml_meta": {'domain_of': ['QSARModel']} })
@@ -1802,9 +1866,57 @@ class MolecularModel(InSilicoModel):
 
 class PBPKModel(InSilicoModel):
     """
-    Physiologically Based Pharmacokinetic models that simulate drug absorption, distribution, metabolism, and excretion.
+    A physiologically based pharmacokinetic model: a model, usually a system of ordinary differential equations, whose compartments correspond to organs or tissues of the body and whose parameters come from known physiology, used to simulate the absorption, distribution, metabolism and excretion of a substance. The substance may be a drug or any other chemical, such as an industrial chemical, pesticide or cosmetic ingredient.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1038/psp.2013.41': {'description': 'PBPK '
+                                                                                     'models '
+                                                                                     'are '
+                                                                                     'constructed '
+                                                                                     'using '
+                                                                                     'a '
+                                                                                     'series '
+                                                                                     'of '
+                                                                                     'differential '
+                                                                                     'equations '
+                                                                                     'that '
+                                                                                     'are '
+                                                                                     'parameterized '
+                                                                                     'with '
+                                                                                     'known '
+                                                                                     'physiological '
+                                                                                     'variables '
+                                                                                     'and '
+                                                                                     'represent '
+                                                                                     'a '
+                                                                                     'quantitative '
+                                                                                     'mechanistic '
+                                                                                     'framework '
+                                                                                     'by '
+                                                                                     'which '
+                                                                                     'the '
+                                                                                     'absorption, '
+                                                                                     'distribution, '
+                                                                                     'metabolism, '
+                                                                                     'and '
+                                                                                     'excretion '
+                                                                                     '(ADME) '
+                                                                                     'of '
+                                                                                     'new '
+                                                                                     'drugs '
+                                                                                     'can '
+                                                                                     'be '
+                                                                                     'described.',
+                                                                      'source': 'https://doi.org/10.1038/psp.2013.41'}},
+         'comments': ['A model whose compartments are not anatomical, chosen to fit a '
+                      'concentration time course, is a CompartmentalPKModel. Whether '
+                      'both are kinds of KineticModel is monarch-initiative/namo#69.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'structured_aliases': [{'literal_form': 'physiologically based kinetic model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'},
+                                {'literal_form': 'PBK model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'}]})
 
     compartments: Optional[list[PBPKCompartment]] = Field(default=None, description="""Physiological compartments included in the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['PBPKModel']} })
     species_modeled: Optional[OrganismTaxon] = Field(default=None, description="""Species for which the model is designed""", json_schema_extra = { "linkml_meta": {'domain_of': ['PBPKModel']} })
@@ -1831,9 +1943,45 @@ class PBPKModel(InSilicoModel):
 
 class DigitalTwin(InSilicoModel):
     """
-    Computational replicas of biological systems for real-time prediction and personalized modeling.
+    A computational model of one individual, such as one patient, that is built or updated from that individual's own data, so that it represents that individual rather than a typical member of a population. It may combine mechanistic and statistical models. Continuous or real-time updating is common but not required.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1093/eurheartj/ehaa159': {'description': 'In '
+                                                                                           'health '
+                                                                                           'care, '
+                                                                                           'the '
+                                                                                           '‘digital '
+                                                                                           'twin’ '
+                                                                                           'denotes '
+                                                                                           'the '
+                                                                                           'vision '
+                                                                                           'of '
+                                                                                           'a '
+                                                                                           'comprehensive, '
+                                                                                           'virtual '
+                                                                                           'tool '
+                                                                                           'that '
+                                                                                           'integrates '
+                                                                                           'coherently '
+                                                                                           'and '
+                                                                                           'dynamically '
+                                                                                           'the '
+                                                                                           'clinical '
+                                                                                           'data '
+                                                                                           'acquired '
+                                                                                           'over '
+                                                                                           'time '
+                                                                                           'for '
+                                                                                           'an '
+                                                                                           'individual '
+                                                                                           'using '
+                                                                                           'mechanistic '
+                                                                                           'and '
+                                                                                           'statistical '
+                                                                                           'models.',
+                                                                            'source': 'https://doi.org/10.1093/eurheartj/ehaa159'}},
+         'comments': ['twin_scope still offers POPULATION, which this definition '
+                      'excludes.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     twin_scope: Optional[DigitalTwinScopeEnum] = Field(default=None, description="""Scope of digital twin (organ, patient, population)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     real_time_data_sources: Optional[list[str]] = Field(default=None, description="""Sources of real-time data for model updating""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
@@ -1892,7 +2040,45 @@ class KineticModel(InSilicoModel):
     """
     A mechanistic model whose state variables, such as concentrations, cell counts or membrane potentials, change over time according to rate equations. Usually a system of ordinary differential equations, but stochastic kinetic formulations are included. Examples: a model of calcium homeostasis and bone remodelling, a human ventricular action potential model, a within-host viral dynamics model.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to KINETIC in DisMech's ComputationalModelTypeEnum.",
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1126/sciadv.aeb3022': {'description': 'In '
+                                                                                        'contrast, '
+                                                                                        'kinetic '
+                                                                                        'models '
+                                                                                        'are '
+                                                                                        'based '
+                                                                                        'on '
+                                                                                        'differential '
+                                                                                        'equations '
+                                                                                        'where '
+                                                                                        'the '
+                                                                                        'metabolite '
+                                                                                        'concentrations '
+                                                                                        'are '
+                                                                                        'the '
+                                                                                        'state '
+                                                                                        'variables, '
+                                                                                        'whose '
+                                                                                        'dynamics '
+                                                                                        'are '
+                                                                                        'governed '
+                                                                                        'by '
+                                                                                        'kinetic '
+                                                                                        'rate '
+                                                                                        'laws '
+                                                                                        'describing '
+                                                                                        'the '
+                                                                                        'metabolic '
+                                                                                        'fluxes '
+                                                                                        'as '
+                                                                                        'functions '
+                                                                                        'of '
+                                                                                        'the '
+                                                                                        'metabolite '
+                                                                                        '(and '
+                                                                                        'enzyme) '
+                                                                                        'concentrations',
+                                                                         'source': 'https://doi.org/10.1126/sciadv.aeb3022'}},
+         'comments': ["Corresponds to KINETIC in DisMech's ComputationalModelTypeEnum.",
                       'A kinetic model that simulates the absorption, distribution, '
                       'metabolism and excretion of a substance across body '
                       'compartments is a PBPKModel; one that represents a metabolic '
@@ -1925,7 +2111,37 @@ class LogicalModel(InSilicoModel):
     """
     A network model in which each component takes one of a small number of discrete activity levels, and is updated by logical rules over the levels of its regulators. Boolean models, where each component is on or off, are the commonest kind; multi-valued and probabilistic Boolean models are included. Often derived from a molecular interaction map and exchanged as SBML-qual.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['MAMO:0000030'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.3389/fgene.2016.00094': {'description': 'Briefly, '
+                                                                                          'in '
+                                                                                          'a '
+                                                                                          'logical '
+                                                                                          'model, '
+                                                                                          'each '
+                                                                                          'component '
+                                                                                          'is '
+                                                                                          'associated '
+                                                                                          'with '
+                                                                                          'a '
+                                                                                          'discrete '
+                                                                                          'variable, '
+                                                                                          'which '
+                                                                                          'is '
+                                                                                          'a '
+                                                                                          'logical '
+                                                                                          '(often '
+                                                                                          'Boolean '
+                                                                                          'i.e., '
+                                                                                          'binary) '
+                                                                                          'abstraction '
+                                                                                          'of '
+                                                                                          'its '
+                                                                                          'level '
+                                                                                          'of '
+                                                                                          'activity '
+                                                                                          '(or '
+                                                                                          'concentration).',
+                                                                           'source': 'https://doi.org/10.3389/fgene.2016.00094'}},
+         'close_mappings': ['MAMO:0000030'],
          'comments': ["Corresponds to BOOLEAN_NETWORK in DisMech's "
                       'ComputationalModelTypeEnum.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
@@ -1956,11 +2172,56 @@ class AgentBasedModel(InSilicoModel):
     """
     A model that simulates individual agents, usually cells, each following its own rules for behaviours such as division, migration, death and signalling, so that tissue-level behaviour emerges from their interactions. Often spatial and stochastic. Examples: a model of skeletal muscle regeneration after injury, a model of tumour cells and immune cells in a tumour microenvironment.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to AGENT_BASED in DisMech's "
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.12703/P6-39': {'description': 'Individual-based '
+                                                                                'models '
+                                                                                'simulate '
+                                                                                'populations '
+                                                                                'and '
+                                                                                'communities '
+                                                                                'by '
+                                                                                'following '
+                                                                                'individuals '
+                                                                                'and '
+                                                                                'their '
+                                                                                'properties.',
+                                                                 'source': 'https://doi.org/10.12703/P6-39'},
+                              'https://doi.org/10.1371/journal.pcbi.1014801': {'description': 'Agent-based '
+                                                                                              'models '
+                                                                                              '(ABMs) '
+                                                                                              'are '
+                                                                                              'a '
+                                                                                              'bottom-up '
+                                                                                              'computational '
+                                                                                              'framework '
+                                                                                              'for '
+                                                                                              'investigating '
+                                                                                              'the '
+                                                                                              'emergent '
+                                                                                              'behavior '
+                                                                                              'of '
+                                                                                              'cell '
+                                                                                              'populations '
+                                                                                              'that '
+                                                                                              'can '
+                                                                                              'arise '
+                                                                                              'from '
+                                                                                              'rules '
+                                                                                              'defining '
+                                                                                              'the '
+                                                                                              'interactions '
+                                                                                              'between '
+                                                                                              'individual '
+                                                                                              'neighboring '
+                                                                                              'cells',
+                                                                               'source': 'https://doi.org/10.1371/journal.pcbi.1014801'}},
+         'comments': ["Corresponds to AGENT_BASED in DisMech's "
                       'ComputationalModelTypeEnum.'],
          'exact_mappings': ['MAMO:0000024'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.18564/jasss.4259']})
+         'see_also': ['https://doi.org/10.18564/jasss.4259'],
+         'structured_aliases': [{'literal_form': 'individual-based model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.18564/jasss.4259'}]})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -1983,16 +2244,68 @@ class AgentBasedModel(InSilicoModel):
 
 class BiomechanicalModel(InSilicoModel):
     """
-    A continuum-mechanics model of how a tissue, organ or body region deforms or carries load, usually solved by the finite element method on a mesh of the anatomy. Its outputs are mechanical quantities such as stress, strain and strain rate. Example: a three-dimensional computational model of the human head that predicts where brain tissue strain is highest during an impact.
+    A model of the mechanical behaviour of a tissue, organ, body region or whole body: how it deforms, carries load or moves when forces act on it. Includes continuum models, usually solved by the finite element method on a mesh of the anatomy, and multibody musculoskeletal models of rigid segments driven by muscles. Its outputs are mechanical quantities such as stress, strain, joint forces or motion. Examples: a three-dimensional computational model of the human head that predicts where brain tissue strain is highest during an impact; a musculoskeletal model that simulates walking.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to BIOMECHANICAL in DisMech's "
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1371/journal.pcbi.1006223': {'description': 'We '
+                                                                                              'define '
+                                                                                              'a '
+                                                                                              'Model '
+                                                                                              'to '
+                                                                                              'be '
+                                                                                              'a '
+                                                                                              'codified '
+                                                                                              'description '
+                                                                                              'of '
+                                                                                              'the '
+                                                                                              'form '
+                                                                                              '(topology) '
+                                                                                              'and '
+                                                                                              'function '
+                                                                                              '(dynamics) '
+                                                                                              'of '
+                                                                                              'a '
+                                                                                              'biomechanical '
+                                                                                              'system',
+                                                                               'source': 'https://doi.org/10.1371/journal.pcbi.1006223'},
+                              'https://doi.org/10.3390/bioengineering7020048': {'description': 'The '
+                                                                                               'biomechanical '
+                                                                                               'model '
+                                                                                               'of '
+                                                                                               'a '
+                                                                                               'biological '
+                                                                                               'structure '
+                                                                                               'aims '
+                                                                                               'at '
+                                                                                               'describing '
+                                                                                               'its '
+                                                                                               'mechanical '
+                                                                                               'behavior, '
+                                                                                               'as '
+                                                                                               'the '
+                                                                                               'deformation '
+                                                                                               'of '
+                                                                                               'the '
+                                                                                               'structure '
+                                                                                               'when '
+                                                                                               'mechanical '
+                                                                                               'loads '
+                                                                                               'act '
+                                                                                               'on '
+                                                                                               'the '
+                                                                                               'structure '
+                                                                                               'itself',
+                                                                                'source': 'https://doi.org/10.3390/bioengineering7020048'}},
+         'comments': ["Corresponds to BIOMECHANICAL in DisMech's "
                       'ComputationalModelTypeEnum.',
                       'Its outputs are mechanical, so a claim that the model predicts '
                       'a cellular or tissue injury rests on a threshold or correlation '
-                      'linking that mechanical quantity to the injury.'],
+                      'linking that mechanical quantity to the injury.',
+                      'A model of fluid flow in the body, such as blood flow or '
+                      'airflow, is a ComputationalFluidDynamicsModel.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'related_mappings': ['MAMO:0000034'],
-         'see_also': ['https://doi.org/10.1016/j.jbiomech.2011.11.038']})
+         'see_also': ['https://doi.org/10.1016/j.jbiomech.2011.11.038',
+                      'https://doi.org/10.1371/journal.pcbi.1006223']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -2013,11 +2326,215 @@ class BiomechanicalModel(InSilicoModel):
     type: Literal["BiomechanicalModel"] = Field(default="BiomechanicalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
+class RuleBasedModel(KineticModel):
+    """
+    A kinetic model of a biochemical reaction network written as rules rather than as a list of reactions. Each rule describes a class of interactions or modifications involving sites on molecules, so the species and reactions the rules imply need not be enumerated by hand. It can be simulated deterministically or stochastically, with or without first generating the full reaction network. Usually written in BioNetGen language or Kappa. Example: a model of early T-cell receptor signalling that follows the phosphorylation of individual sites.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1002/wsbm.1245': {'description': 'A '
+                                                                                   'rule-based '
+                                                                                   'model '
+                                                                                   'comprises '
+                                                                                   'a '
+                                                                                   'set '
+                                                                                   'of '
+                                                                                   'rules, '
+                                                                                   'which '
+                                                                                   'can '
+                                                                                   'be '
+                                                                                   'processed '
+                                                                                   'by '
+                                                                                   'general-purpose '
+                                                                                   'simulation '
+                                                                                   'and '
+                                                                                   'analysis '
+                                                                                   'tools '
+                                                                                   'to '
+                                                                                   'achieve '
+                                                                                   'different '
+                                                                                   'objectives '
+                                                                                   '(e.g., '
+                                                                                   'to '
+                                                                                   'perform '
+                                                                                   'either '
+                                                                                   'a '
+                                                                                   'deterministic '
+                                                                                   'or '
+                                                                                   'stochastic '
+                                                                                   'simulation).',
+                                                                    'source': 'https://doi.org/10.1002/wsbm.1245'},
+                              'https://doi.org/10.1186/2191-0855-1-45': {'description': 'In '
+                                                                                        'rule-based '
+                                                                                        'formalisms '
+                                                                                        'the '
+                                                                                        'species '
+                                                                                        'are '
+                                                                                        'defined '
+                                                                                        'in '
+                                                                                        'a '
+                                                                                        'structured '
+                                                                                        'manner '
+                                                                                        'and '
+                                                                                        'support '
+                                                                                        'multiple '
+                                                                                        'states. '
+                                                                                        'The '
+                                                                                        'reaction '
+                                                                                        'rules '
+                                                                                        'are '
+                                                                                        'defined '
+                                                                                        'as '
+                                                                                        'transformations '
+                                                                                        'of '
+                                                                                        'classes '
+                                                                                        'of '
+                                                                                        'species, '
+                                                                                        'avoiding '
+                                                                                        'the '
+                                                                                        'need '
+                                                                                        'for '
+                                                                                        'specifying '
+                                                                                        'one '
+                                                                                        'reaction '
+                                                                                        'per '
+                                                                                        'each '
+                                                                                        'possible '
+                                                                                        'state '
+                                                                                        'of '
+                                                                                        'a '
+                                                                                        'species.',
+                                                                         'source': 'https://doi.org/10.1186/2191-0855-1-45'}},
+         'comments': ['Not a rule-based expert system, which applies decision rules to '
+                      'chemical structures; those are monarch-initiative/namo#70.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.1093/bioinformatics/btw469']})
+
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["RuleBasedModel"] = Field(default="RuleBasedModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class BayesianNetworkModel(InSilicoModel):
+    """
+    A probabilistic model whose nodes are random variables and whose directed edges are conditional dependencies between them, forming a directed acyclic graph; each node holds a probability distribution conditional on the nodes that point to it. In toxicology it is used to combine evidence from several assays, or several key events, into a probability for an outcome. Example: a Bayesian network that predicts skin sensitisation potency from in chemico and in vitro assays.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1007/s00204-020-02774-7': {'description': 'Bayesian '
+                                                                                            'networks '
+                                                                                            'use '
+                                                                                            'a '
+                                                                                            'directed '
+                                                                                            'acyclic '
+                                                                                            'graph '
+                                                                                            '(DAG) '
+                                                                                            'to '
+                                                                                            'represent '
+                                                                                            'conditional '
+                                                                                            'probability '
+                                                                                            'relationships.',
+                                                                             'source': 'https://doi.org/10.1007/s00204-020-02774-7'}},
+         'comments': ['A Bayesian network can be the model inside an integrated '
+                      'testing strategy or a defined approach, which are '
+                      'monarch-initiative/namo#70, or one form of a quantitative '
+                      'adverse outcome pathway, which is monarch-initiative/namo#82.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["BayesianNetworkModel"] = Field(default="BayesianNetworkModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class ComputationalFluidDynamicsModel(InSilicoModel):
+    """
+    A model of fluid flow in or through part of the body, such as blood flow in the heart and vessels or airflow in the respiratory tract, solved numerically from the equations of fluid mechanics on a mesh of the anatomy. It may be coupled to models of transport, uptake or tissue mechanics, for example to predict where an inhaled chemical is absorbed. Its outputs include velocity, pressure, wall shear stress and the dose delivered to each site. Example: models of the airways of the rat, monkey and human that predict regional uptake of an inhaled vapour.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A model of how tissue deforms or carries load is a '
+                      'BiomechanicalModel.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.1136/heartjnl-2015-308044']})
+
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["ComputationalFluidDynamicsModel"] = Field(default="ComputationalFluidDynamicsModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class CompartmentalPKModel(InSilicoModel):
+    """
+    A pharmacokinetic or toxicokinetic model that represents an organism as one or a few compartments, whose amounts or concentrations change at rates set by uptake and elimination rate constants fitted to measured concentration time courses. Its compartments are not organs or tissues and its parameters are not taken from physiology. Used for drugs and other chemicals in humans and laboratory animals, and for chemicals in wildlife in ecotoxicology. Example: a one-compartment model of metal uptake and elimination in ground beetles exposed through food.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A model whose compartments are organs or tissues, parameterised '
+                      'from physiology, is a PBPKModel. Whether both are kinds of '
+                      'KineticModel is monarch-initiative/namo#69.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["CompartmentalPKModel"] = Field(default="CompartmentalPKModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
 class MetabolicModel(InSilicoModel):
     """
-    A model that simulates the metabolic processes of an organism or system. Examples: Virtual Physiological Human, ...
+    A model of the metabolism of a cell, tissue, organism or microbial community. Includes genome-scale and other constraint-based models, which predict steady-state flux distributions from the stoichiometry of a metabolic network and constraints such as mass balances and flux bounds, for example by flux balance analysis. Example: a genome-scale model of cancer cell metabolism used to find drug targets.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A kinetic model of a metabolic pathway, which follows '
+                      'metabolite concentrations over time, is also a KineticModel; '
+                      'record it as whichever the study uses it as.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.1186/s13059-019-1730-3']})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
@@ -2618,6 +3135,10 @@ KineticModel.model_rebuild()
 LogicalModel.model_rebuild()
 AgentBasedModel.model_rebuild()
 BiomechanicalModel.model_rebuild()
+RuleBasedModel.model_rebuild()
+BayesianNetworkModel.model_rebuild()
+ComputationalFluidDynamicsModel.model_rebuild()
+CompartmentalPKModel.model_rebuild()
 MetabolicModel.model_rebuild()
 CellRatio.model_rebuild()
 ModelPerformance.model_rebuild()

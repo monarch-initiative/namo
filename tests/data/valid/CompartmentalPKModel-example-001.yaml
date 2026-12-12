@@ -1,0 +1,33 @@
+# A one-compartment toxicokinetic model, added with the CompartmentalPKModel
+# class (monarch-initiative/namo#87). An ecotoxicological case: the organism
+# is a ground beetle, and the chemical a metal taken up from food.
+id: "compartmentalpkmodel:001"
+name: "One-compartment toxicokinetic models of metals in carabid beetles"
+description: >-
+  Exact solutions of one-compartment differential-equation models of metal
+  toxicokinetics in terrestrial invertebrates, one for the classic two-stage
+  pattern of an uptake phase followed by a decontamination phase and one for
+  more complex three-stage patterns. Assimilation and elimination rates may
+  change between stages. Applied to two published case studies of carabid
+  beetles exposed to metals through food, and compared with the models first
+  used to analyse those data.
+type: "CompartmentalPKModel"
+biological_organization_level: "SYSTEM"
+spatial_context: >-
+  The whole animal as one compartment; no anatomy is represented.
+complexity_level: "LOW"
+computational_method: "One-compartment first-order toxicokinetic model"
+prediction_scope: >-
+  Body metal concentration over time during uptake and decontamination, and
+  the assimilation and elimination rate constants fitted to it.
+references:
+  - id: "PMID:25268739"
+    title: >-
+      Toxicokinetics of metals in terrestrial invertebrates: making things
+      straight with the one-compartment principle.
+    authors:
+      - "Skip B"
+      - "Bednarska AJ"
+      - "Laskowski R"
+    journal: "PLoS One"
+    year: 2014

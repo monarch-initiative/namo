@@ -1,0 +1,47 @@
+# A computational fluid dynamics model, added with the
+# ComputationalFluidDynamicsModel class (monarch-initiative/namo#87). It is
+# coupled to a physiologically based pharmacokinetic model for tissue uptake.
+id: "computationalfluiddynamicsmodel:001"
+name: "Rat, monkey and human airway CFD/PBPK models of acrolein dosimetry"
+description: >-
+  Computational fluid dynamics (CFD) models of the respiratory tracts of the
+  rat, monkey and human, built from imaging and extending from the nose or
+  mouth into the lung, with 1272, 2172 and 135 pulmonary airways
+  respectively. A CFD/physiologically based pharmacokinetic model previously
+  developed for acrolein was adapted to them to predict site-specific uptake
+  of the inhaled vapour under steady-state inhalation, so that species
+  differences in anatomy, physiology and breathing could be compared.
+type: "ComputationalFluidDynamicsModel"
+biological_organization_level: "SYSTEM"
+spatial_context: >-
+  Three-dimensional airway geometry from the nose or mouth to the
+  tracheobronchial airways, reconstructed from imaging of each species.
+complexity_level: "HIGH"
+computational_method: "Computational fluid dynamics coupled to a PBPK model"
+prediction_scope: >-
+  Airflow and regional acrolein uptake along the airways under nasal and oral
+  breathing, and nasal extraction efficiency, compared across rat, monkey and
+  human.
+references:
+  - id: "PMID:22584687"
+    title: >-
+      Comparative computational modeling of airflows and vapor dosimetry in
+      the respiratory tracts of rat, monkey, and human.
+    authors:
+      - "Corley RA"
+      - "Kabilan S"
+      - "Kuprat AP"
+      - "Carson JP"
+      - "Minard KR"
+      - "Jacob RE"
+      - "Timchalk C"
+      - "Glenny R"
+      - "Pipavath S"
+      - "Cox T"
+      - "Wallis CD"
+      - "Larson RF"
+      - "Fanucchi MV"
+      - "Postlethwait EM"
+      - "Einstein DR"
+    journal: "Toxicol Sci"
+    year: 2012

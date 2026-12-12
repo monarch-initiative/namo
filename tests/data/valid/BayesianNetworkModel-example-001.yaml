@@ -1,0 +1,42 @@
+# A Bayesian network, added with the BayesianNetworkModel class
+# (monarch-initiative/namo#87). It is also an integrated testing strategy,
+# which is monarch-initiative/namo#70: the model is the network, and the
+# testing strategy is one use of it.
+id: "bayesiannetworkmodel:001"
+name: "Bayesian network integrated testing strategy (ITS-3) for skin sensitisation potency"
+description: >-
+  A Bayesian network that predicts the skin sensitisation potency of a
+  chemical, as measured in the mouse local lymph node assay (LLNA), from
+  three validated non-animal assays representing the first three key events
+  of the adverse outcome pathway for skin sensitisation (DPRA, KeratinoSens
+  and h-CLAT), with corrections for bioavailability in vivo and in vitro and
+  for each assay's applicability domain. Its prediction is a probability
+  distribution over four potency classes, converted to Bayes factors to
+  express uncertainty. Built and tested on 207 chemicals with full in vivo
+  and in vitro data.
+type: "BayesianNetworkModel"
+biological_organization_level: "ORGAN"
+spatial_context: >-
+  Skin sensitisation as a whole-organism outcome, inferred from in chemico and
+  in vitro key event assays; no spatial structure is represented.
+complexity_level: "MODERATE"
+computational_method: "Bayesian network"
+prediction_scope: >-
+  LLNA skin sensitisation hazard (two classes), GHS potency category (three
+  classes) and potency (four classes). On an external test set of 60
+  chemicals the reported accuracies were 100%, 96% and 89%.
+references:
+  - id: "PMID:26612363"
+    title: >-
+      Bayesian integrated testing strategy (ITS) for skin sensitization potency
+      assessment: a decision support system for quantitative weight of evidence
+      and adaptive testing strategy.
+    authors:
+      - "Jaworska JS"
+      - "Natsch A"
+      - "Ryan C"
+      - "Strickland J"
+      - "Ashikaga T"
+      - "Miyazawa M"
+    journal: "Arch Toxicol"
+    year: 2015
