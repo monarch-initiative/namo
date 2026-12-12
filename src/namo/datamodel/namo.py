@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T20:58:48
+# Generation date: 2026-12-11T22:14:06
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -106,6 +106,14 @@
 #   - **[Bayesian Network Models](BayesianNetworkModel.md)**: Probabilistic models over a directed
 #     acyclic graph of conditional dependencies, used in toxicology to combine evidence from
 #     several assays or key events into the probability of an outcome.
+#
+#   - **[Quantitative Key Event Relationship Models](QuantitativeKERModel.md)**: The quantified
+#     link between two key events of an adverse outcome pathway, as a response-response function
+#     or a conditional probability matrix, naming the model systems it was quantified from.
+#
+#   - **[Quantitative AOP Models](QuantitativeAOPModel.md)**: An assembly of those links, and of
+#     the models that implement them, covering an adverse outcome pathway from its molecular
+#     initiating event to its adverse outcome.
 #
 #   ### Technical Specifications
 #
@@ -260,6 +268,9 @@ STATO = CurieNamespace('STATO', 'http://purl.obolibrary.org/obo/STATO_')
 UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
 UPHENO = CurieNamespace('UPHENO', 'http://purl.obolibrary.org/obo/UPHENO_')
+AOP = CurieNamespace('aop', 'https://aopwiki.org/aops/')
+AOP_EVENTS = CurieNamespace('aop_events', 'https://aopwiki.org/events/')
+AOP_RELATIONSHIPS = CurieNamespace('aop_relationships', 'https://aopwiki.org/relationships/')
 BIOLINK = CurieNamespace('biolink', 'https://w3id.org/biolink/')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 EXAMPLE = CurieNamespace('example', 'https://example.org/')
@@ -401,6 +412,14 @@ class CompartmentalPKModelId(InSilicoModelId):
 
 
 class MetabolicModelId(InSilicoModelId):
+    pass
+
+
+class QuantitativeKERModelId(InSilicoModelId):
+    pass
+
+
+class QuantitativeAOPModelId(InSilicoModelId):
     pass
 
 
@@ -1204,6 +1223,7 @@ class InSilicoModel(NAMModel):
     computational_method: Optional[str] = None
     software_platform: Optional[str] = None
     validation_datasets: Optional[Union[str, list[str]]] = empty_list()
+    data_sources: Optional[Union[Union[dict, "ModelDataSource"], list[Union[dict, "ModelDataSource"]]]] = empty_list()
     prediction_scope: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -1216,6 +1236,10 @@ class InSilicoModel(NAMModel):
         if not isinstance(self.validation_datasets, list):
             self.validation_datasets = [self.validation_datasets] if self.validation_datasets is not None else []
         self.validation_datasets = [v if isinstance(v, str) else str(v) for v in self.validation_datasets]
+
+        if not isinstance(self.data_sources, list):
+            self.data_sources = [self.data_sources] if self.data_sources is not None else []
+        self.data_sources = [v if isinstance(v, ModelDataSource) else ModelDataSource(**as_dict(v)) for v in self.data_sources]
 
         if self.prediction_scope is not None and not isinstance(self.prediction_scope, str):
             self.prediction_scope = str(self.prediction_scope)
@@ -1694,6 +1718,110 @@ class MetabolicModel(InSilicoModel):
 
 
 @dataclass(repr=False)
+class QuantitativeKERModel(InSilicoModel):
+    """
+    The quantified relationship between one pair of key events of an adverse outcome pathway: a function that gives
+    the state of the downstream key event from the state of the upstream one, as a response-response function or a
+    conditional probability matrix. The stressor's dose is not a variable in it. Its data_sources name the model
+    systems the measurements came from. A simple fitted function is held by this record itself; where the link is
+    carried by a larger model, such as a system of rate equations or a Bayesian network, implemented_by points at that
+    model's record and the mathematics stays there. Example: a linear regression relating plasma vitellogenin to
+    cumulative fecundity in fathead minnow.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["QuantitativeKERModel"]
+    class_class_curie: ClassVar[str] = "namo:QuantitativeKERModel"
+    class_name: ClassVar[str] = "QuantitativeKERModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.QuantitativeKERModel
+
+    id: Union[str, QuantitativeKERModelId] = None
+    upstream_key_event: Optional[Union[dict, "KeyEventReference"]] = None
+    downstream_key_event: Optional[Union[dict, "KeyEventReference"]] = None
+    key_event_relationship: Optional[Union[str, URIorCURIE]] = None
+    response_relationship_type: Optional[Union[str, "ResponseRelationshipTypeEnum"]] = None
+    response_relationship: Optional[str] = None
+    implemented_by: Optional[Union[str, InSilicoModelId]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, QuantitativeKERModelId):
+            self.id = QuantitativeKERModelId(self.id)
+
+        if self.upstream_key_event is not None and not isinstance(self.upstream_key_event, KeyEventReference):
+            self.upstream_key_event = KeyEventReference(**as_dict(self.upstream_key_event))
+
+        if self.downstream_key_event is not None and not isinstance(self.downstream_key_event, KeyEventReference):
+            self.downstream_key_event = KeyEventReference(**as_dict(self.downstream_key_event))
+
+        if self.key_event_relationship is not None and not isinstance(self.key_event_relationship, URIorCURIE):
+            self.key_event_relationship = URIorCURIE(self.key_event_relationship)
+
+        if self.response_relationship_type is not None and not isinstance(self.response_relationship_type, ResponseRelationshipTypeEnum):
+            self.response_relationship_type = ResponseRelationshipTypeEnum(self.response_relationship_type)
+
+        if self.response_relationship is not None and not isinstance(self.response_relationship, str):
+            self.response_relationship = str(self.response_relationship)
+
+        if self.implemented_by is not None and not isinstance(self.implemented_by, InSilicoModelId):
+            self.implemented_by = InSilicoModelId(self.implemented_by)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class QuantitativeAOPModel(InSilicoModel):
+    """
+    A quantitative adverse outcome pathway (qAOP): an assembly of quantitative key event relationships, and of the
+    models that implement them, covering an adverse outcome pathway so that a later key event or the adverse outcome
+    can be predicted from an earlier one and points of departure estimated along the way. What distinguishes it is not
+    its mathematics, which may be regression, a Bayesian network or a system of rate equations, but that its parts
+    align with the key events an AOP defines, and that each part traces to the model systems whose measurements
+    quantified it.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["QuantitativeAOPModel"]
+    class_class_curie: ClassVar[str] = "namo:QuantitativeAOPModel"
+    class_name: ClassVar[str] = "QuantitativeAOPModel"
+    class_model_uri: ClassVar[URIRef] = NAMO.QuantitativeAOPModel
+
+    id: Union[str, QuantitativeAOPModelId] = None
+    aop: Optional[Union[str, URIorCURIE]] = None
+    qaop_type: Optional[Union[str, "QAOPTypeEnum"]] = None
+    quantitative_kers: Optional[Union[Union[str, QuantitativeKERModelId], list[Union[str, QuantitativeKERModelId]]]] = empty_list()
+    component_models: Optional[Union[Union[str, InSilicoModelId], list[Union[str, InSilicoModelId]]]] = empty_list()
+    prediction_species: Optional[Union[dict[Union[str, OrganismTaxonId], Union[dict, "OrganismTaxon"]], list[Union[dict, "OrganismTaxon"]]]] = empty_dict()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, QuantitativeAOPModelId):
+            self.id = QuantitativeAOPModelId(self.id)
+
+        if self.aop is not None and not isinstance(self.aop, URIorCURIE):
+            self.aop = URIorCURIE(self.aop)
+
+        if self.qaop_type is not None and not isinstance(self.qaop_type, QAOPTypeEnum):
+            self.qaop_type = QAOPTypeEnum(self.qaop_type)
+
+        if not isinstance(self.quantitative_kers, list):
+            self.quantitative_kers = [self.quantitative_kers] if self.quantitative_kers is not None else []
+        self.quantitative_kers = [v if isinstance(v, QuantitativeKERModelId) else QuantitativeKERModelId(v) for v in self.quantitative_kers]
+
+        if not isinstance(self.component_models, list):
+            self.component_models = [self.component_models] if self.component_models is not None else []
+        self.component_models = [v if isinstance(v, InSilicoModelId) else InSilicoModelId(v) for v in self.component_models]
+
+        self._normalize_inlined_as_list(slot_name="prediction_species", slot_type=OrganismTaxon, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
 class CellRatio(YAMLRoot):
     """
     Ratio specification for different cell types in co-culture systems.
@@ -1718,6 +1846,83 @@ class CellRatio(YAMLRoot):
 
         if self.ratio_type is not None and not isinstance(self.ratio_type, RatioTypeEnum):
             self.ratio_type = RatioTypeEnum(self.ratio_type)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ModelDataSource(YAMLRoot):
+    """
+    One source of the data behind an in silico model: a model system, what was measured in it, and what the in silico
+    model used those data for. A model system that plays two roles, such as one that supplied both the data a model
+    was fitted to and the data it was then tested against, gets one entry for each.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["ModelDataSource"]
+    class_class_curie: ClassVar[str] = "namo:ModelDataSource"
+    class_name: ClassVar[str] = "ModelDataSource"
+    class_model_uri: ClassVar[URIRef] = NAMO.ModelDataSource
+
+    source_model: Optional[Union[str, ModelSystemId]] = None
+    source_name: Optional[str] = None
+    role: Optional[Union[str, "DataSourceRoleEnum"]] = None
+    endpoints_measured: Optional[Union[str, list[str]]] = empty_list()
+    species: Optional[Union[dict, "OrganismTaxon"]] = None
+    population_stratum: Optional[str] = None
+    substances_tested: Optional[Union[str, list[str]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.source_model is not None and not isinstance(self.source_model, ModelSystemId):
+            self.source_model = ModelSystemId(self.source_model)
+
+        if self.source_name is not None and not isinstance(self.source_name, str):
+            self.source_name = str(self.source_name)
+
+        if self.role is not None and not isinstance(self.role, DataSourceRoleEnum):
+            self.role = DataSourceRoleEnum(self.role)
+
+        if not isinstance(self.endpoints_measured, list):
+            self.endpoints_measured = [self.endpoints_measured] if self.endpoints_measured is not None else []
+        self.endpoints_measured = [v if isinstance(v, str) else str(v) for v in self.endpoints_measured]
+
+        if self.species is not None and not isinstance(self.species, OrganismTaxon):
+            self.species = OrganismTaxon(**as_dict(self.species))
+
+        if self.population_stratum is not None and not isinstance(self.population_stratum, str):
+            self.population_stratum = str(self.population_stratum)
+
+        if not isinstance(self.substances_tested, list):
+            self.substances_tested = [self.substances_tested] if self.substances_tested is not None else []
+        self.substances_tested = [v if isinstance(v, str) else str(v) for v in self.substances_tested]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class KeyEventReference(YAMLRoot):
+    """
+    A key event of an adverse outcome pathway, as a source names it, with its AOP-Wiki id where the source's event can
+    be matched to one.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["KeyEventReference"]
+    class_class_curie: ClassVar[str] = "namo:KeyEventReference"
+    class_name: ClassVar[str] = "KeyEventReference"
+    class_model_uri: ClassVar[URIRef] = NAMO.KeyEventReference
+
+    name: str = None
+    key_event: Optional[Union[str, URIorCURIE]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self.key_event is not None and not isinstance(self.key_event, URIorCURIE):
+            self.key_event = URIorCURIE(self.key_event)
 
         super().__post_init__(**kwargs)
 
@@ -3766,6 +3971,78 @@ class CrossValidationMethodEnum(EnumDefinitionImpl):
         name="CrossValidationMethodEnum",
     )
 
+class DataSourceRoleEnum(EnumDefinitionImpl):
+    """
+    What an in silico model used the data from a source for.
+    """
+    MODEL_BUILDING = PermissibleValue(
+        text="MODEL_BUILDING",
+        description="The model was trained, fitted or parameterised on these data.")
+    EVALUATION = PermissibleValue(
+        text="EVALUATION",
+        description="The finished model was tested against these data, which it was not built on.")
+    PREDICTION_INPUT = PermissibleValue(
+        text="PREDICTION_INPUT",
+        description="The model takes data of this kind as input each time it makes a prediction.")
+
+    _defn = EnumDefinition(
+        name="DataSourceRoleEnum",
+        description="What an in silico model used the data from a source for.",
+    )
+
+class ResponseRelationshipTypeEnum(EnumDefinitionImpl):
+    """
+    The form of a quantified relationship between two key events. The function relates the two key events to each
+    other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship.
+    The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema
+    (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which
+    that enum has no value for.
+    """
+    LINEAR = PermissibleValue(
+        text="LINEAR",
+        description="""The downstream key event changes in direct proportion to the upstream key event across the range studied.""")
+    EXPONENTIAL = PermissibleValue(
+        text="EXPONENTIAL",
+        description="""The downstream key event changes by a constant factor for each unit of change in the upstream key event.""")
+    SIGMOIDAL = PermissibleValue(
+        text="SIGMOIDAL",
+        description="""The downstream key event changes little at low levels of change in the upstream key event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.""")
+    THRESHOLD = PermissibleValue(
+        text="THRESHOLD",
+        description="""The downstream key event does not change until the change in the upstream key event exceeds a threshold.""")
+    CONDITIONAL_PROBABILITY_MATRIX = PermissibleValue(
+        text="CONDITIONAL_PROBABILITY_MATRIX",
+        description="""The relationship is a table of the probability of each state of the downstream key event given each state of the upstream one, rather than a continuous function.""")
+    OTHER = PermissibleValue(
+        text="OTHER",
+        description="""A form not listed here, such as a non-monotonic relationship, described in response_relationship.""")
+
+    _defn = EnumDefinition(
+        name="ResponseRelationshipTypeEnum",
+        description="""The form of a quantified relationship between two key events. The function relates the two key events to each other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship. The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which that enum has no value for.""",
+    )
+
+class QAOPTypeEnum(EnumDefinitionImpl):
+    """
+    Which of the three kinds of quantitative AOP a model is, as Spinu et al. 2020 found them in the literature
+    (doi:10.1007/s00204-020-02774-7). The first is not a mathematical model; the second and third are, and differ in
+    the modelling approach.
+    """
+    SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE = PermissibleValue(
+        text="SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE",
+        description="""A qualitative AOP extended with empirical data: quantitative weighting and numerical assessment of the lines of evidence, to rank confidence in each key event relationship for further quantification. It computes no prediction.""")
+    PROBABILISTIC = PermissibleValue(
+        text="PROBABILISTIC",
+        description="""A model that gives the probability of each state of a key event given the states of those upstream, typically a Bayesian network.""")
+    MECHANISTIC = PermissibleValue(
+        text="MECHANISTIC",
+        description="""A model of the biology of the pathway, typically a system of rate equations or a set of fitted response-response functions.""")
+
+    _defn = EnumDefinition(
+        name="QAOPTypeEnum",
+        description="""Which of the three kinds of quantitative AOP a model is, as Spinu et al. 2020 found them in the literature (doi:10.1007/s00204-020-02774-7). The first is not a mathematical model; the second and third are, and differ in the modelling approach.""",
+    )
+
 # Slots
 class slots:
     pass
@@ -3944,6 +4221,9 @@ slots.inSilicoModel__software_platform = Slot(uri=NAMO.software_platform, name="
 slots.inSilicoModel__validation_datasets = Slot(uri=NAMO.validation_datasets, name="inSilicoModel__validation_datasets", curie=NAMO.curie('validation_datasets'),
                    model_uri=NAMO.inSilicoModel__validation_datasets, domain=None, range=Optional[Union[str, list[str]]])
 
+slots.inSilicoModel__data_sources = Slot(uri=NAMO.data_sources, name="inSilicoModel__data_sources", curie=NAMO.curie('data_sources'),
+                   model_uri=NAMO.inSilicoModel__data_sources, domain=None, range=Optional[Union[Union[dict, ModelDataSource], list[Union[dict, ModelDataSource]]]])
+
 slots.inSilicoModel__prediction_scope = Slot(uri=NAMO.prediction_scope, name="inSilicoModel__prediction_scope", curie=NAMO.curie('prediction_scope'),
                    model_uri=NAMO.inSilicoModel__prediction_scope, domain=None, range=Optional[str])
 
@@ -4010,6 +4290,39 @@ slots.mLModel__model_interpretability = Slot(uri=NAMO.model_interpretability, na
 slots.mLModel__cross_validation = Slot(uri=NAMO.cross_validation, name="mLModel__cross_validation", curie=NAMO.curie('cross_validation'),
                    model_uri=NAMO.mLModel__cross_validation, domain=None, range=Optional[Union[dict, CrossValidation]])
 
+slots.quantitativeKERModel__upstream_key_event = Slot(uri=NAMO.upstream_key_event, name="quantitativeKERModel__upstream_key_event", curie=NAMO.curie('upstream_key_event'),
+                   model_uri=NAMO.quantitativeKERModel__upstream_key_event, domain=None, range=Optional[Union[dict, KeyEventReference]])
+
+slots.quantitativeKERModel__downstream_key_event = Slot(uri=NAMO.downstream_key_event, name="quantitativeKERModel__downstream_key_event", curie=NAMO.curie('downstream_key_event'),
+                   model_uri=NAMO.quantitativeKERModel__downstream_key_event, domain=None, range=Optional[Union[dict, KeyEventReference]])
+
+slots.quantitativeKERModel__key_event_relationship = Slot(uri=NAMO.key_event_relationship, name="quantitativeKERModel__key_event_relationship", curie=NAMO.curie('key_event_relationship'),
+                   model_uri=NAMO.quantitativeKERModel__key_event_relationship, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.quantitativeKERModel__response_relationship_type = Slot(uri=NAMO.response_relationship_type, name="quantitativeKERModel__response_relationship_type", curie=NAMO.curie('response_relationship_type'),
+                   model_uri=NAMO.quantitativeKERModel__response_relationship_type, domain=None, range=Optional[Union[str, "ResponseRelationshipTypeEnum"]])
+
+slots.quantitativeKERModel__response_relationship = Slot(uri=NAMO.response_relationship, name="quantitativeKERModel__response_relationship", curie=NAMO.curie('response_relationship'),
+                   model_uri=NAMO.quantitativeKERModel__response_relationship, domain=None, range=Optional[str])
+
+slots.quantitativeKERModel__implemented_by = Slot(uri=NAMO.implemented_by, name="quantitativeKERModel__implemented_by", curie=NAMO.curie('implemented_by'),
+                   model_uri=NAMO.quantitativeKERModel__implemented_by, domain=None, range=Optional[Union[str, InSilicoModelId]])
+
+slots.quantitativeAOPModel__aop = Slot(uri=NAMO.aop, name="quantitativeAOPModel__aop", curie=NAMO.curie('aop'),
+                   model_uri=NAMO.quantitativeAOPModel__aop, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.quantitativeAOPModel__qaop_type = Slot(uri=NAMO.qaop_type, name="quantitativeAOPModel__qaop_type", curie=NAMO.curie('qaop_type'),
+                   model_uri=NAMO.quantitativeAOPModel__qaop_type, domain=None, range=Optional[Union[str, "QAOPTypeEnum"]])
+
+slots.quantitativeAOPModel__quantitative_kers = Slot(uri=NAMO.quantitative_kers, name="quantitativeAOPModel__quantitative_kers", curie=NAMO.curie('quantitative_kers'),
+                   model_uri=NAMO.quantitativeAOPModel__quantitative_kers, domain=None, range=Optional[Union[Union[str, QuantitativeKERModelId], list[Union[str, QuantitativeKERModelId]]]])
+
+slots.quantitativeAOPModel__component_models = Slot(uri=NAMO.component_models, name="quantitativeAOPModel__component_models", curie=NAMO.curie('component_models'),
+                   model_uri=NAMO.quantitativeAOPModel__component_models, domain=None, range=Optional[Union[Union[str, InSilicoModelId], list[Union[str, InSilicoModelId]]]])
+
+slots.quantitativeAOPModel__prediction_species = Slot(uri=NAMO.prediction_species, name="quantitativeAOPModel__prediction_species", curie=NAMO.curie('prediction_species'),
+                   model_uri=NAMO.quantitativeAOPModel__prediction_species, domain=None, range=Optional[Union[dict[Union[str, OrganismTaxonId], Union[dict, OrganismTaxon]], list[Union[dict, OrganismTaxon]]]])
+
 slots.cellRatio__cell_type = Slot(uri=NAMO.cell_type, name="cellRatio__cell_type", curie=NAMO.curie('cell_type'),
                    model_uri=NAMO.cellRatio__cell_type, domain=None, range=Optional[Union[dict, Cell]])
 
@@ -4018,6 +4331,33 @@ slots.cellRatio__ratio = Slot(uri=NAMO.ratio, name="cellRatio__ratio", curie=NAM
 
 slots.cellRatio__ratio_type = Slot(uri=NAMO.ratio_type, name="cellRatio__ratio_type", curie=NAMO.curie('ratio_type'),
                    model_uri=NAMO.cellRatio__ratio_type, domain=None, range=Optional[Union[str, "RatioTypeEnum"]])
+
+slots.modelDataSource__source_model = Slot(uri=NAMO.source_model, name="modelDataSource__source_model", curie=NAMO.curie('source_model'),
+                   model_uri=NAMO.modelDataSource__source_model, domain=None, range=Optional[Union[str, ModelSystemId]])
+
+slots.modelDataSource__source_name = Slot(uri=NAMO.source_name, name="modelDataSource__source_name", curie=NAMO.curie('source_name'),
+                   model_uri=NAMO.modelDataSource__source_name, domain=None, range=Optional[str])
+
+slots.modelDataSource__role = Slot(uri=NAMO.role, name="modelDataSource__role", curie=NAMO.curie('role'),
+                   model_uri=NAMO.modelDataSource__role, domain=None, range=Optional[Union[str, "DataSourceRoleEnum"]])
+
+slots.modelDataSource__endpoints_measured = Slot(uri=NAMO.endpoints_measured, name="modelDataSource__endpoints_measured", curie=NAMO.curie('endpoints_measured'),
+                   model_uri=NAMO.modelDataSource__endpoints_measured, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.modelDataSource__species = Slot(uri=NAMO.species, name="modelDataSource__species", curie=NAMO.curie('species'),
+                   model_uri=NAMO.modelDataSource__species, domain=None, range=Optional[Union[dict, OrganismTaxon]])
+
+slots.modelDataSource__population_stratum = Slot(uri=NAMO.population_stratum, name="modelDataSource__population_stratum", curie=NAMO.curie('population_stratum'),
+                   model_uri=NAMO.modelDataSource__population_stratum, domain=None, range=Optional[str])
+
+slots.modelDataSource__substances_tested = Slot(uri=NAMO.substances_tested, name="modelDataSource__substances_tested", curie=NAMO.curie('substances_tested'),
+                   model_uri=NAMO.modelDataSource__substances_tested, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.keyEventReference__name = Slot(uri=NAMO.name, name="keyEventReference__name", curie=NAMO.curie('name'),
+                   model_uri=NAMO.keyEventReference__name, domain=None, range=str)
+
+slots.keyEventReference__key_event = Slot(uri=NAMO.key_event, name="keyEventReference__key_event", curie=NAMO.curie('key_event'),
+                   model_uri=NAMO.keyEventReference__key_event, domain=None, range=Optional[Union[str, URIorCURIE]])
 
 slots.modelPerformance__accuracy = Slot(uri=NAMO.accuracy, name="modelPerformance__accuracy", curie=NAMO.curie('accuracy'),
                    model_uri=NAMO.modelPerformance__accuracy, domain=None, range=Optional[float])

@@ -106,6 +106,14 @@ description: |
     acyclic graph of conditional dependencies, used in toxicology to combine evidence from
     several assays or key events into the probability of an outcome.
 
+  - **[Quantitative Key Event Relationship Models](QuantitativeKERModel.md)**: The quantified
+    link between two key events of an adverse outcome pathway, as a response-response function
+    or a conditional probability matrix, naming the model systems it was quantified from.
+
+  - **[Quantitative AOP Models](QuantitativeAOPModel.md)**: An assembly of those links, and of
+    the models that implement them, covering an adverse outcome pathway from its molecular
+    initiating event to its adverse outcome.
+
   ### Technical Specifications
 
   #### Microfluidic Design
@@ -212,6 +220,10 @@ prefixes:
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   STATO: http://purl.obolibrary.org/obo/STATO_
+  # AOP-Wiki, under the prefixes Bioregistry gives it.
+  aop: https://aopwiki.org/aops/
+  aop.events: https://aopwiki.org/events/
+  aop.relationships: https://aopwiki.org/relationships/
 default_prefix: namo
 default_range: string
 
@@ -748,6 +760,19 @@ classes:
         multivalued: true
         description: >-
           Datasets used for model training and validation
+      data_sources:
+        range: ModelDataSource
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The model systems whose data this model is built on, evaluated
+          against or takes as input, one entry per source and role. Where
+          validation_datasets names a dataset in free text, this names the
+          model system that produced the data, by the id of its own record,
+          with what was measured in it. It is on InSilicoModel because the
+          question is general: a PBPK model's parameters, a QSAR model's
+          training set and a quantitative AOP's measurements all come from
+          named systems.
       prediction_scope:
         description: >-
           Scope and limitations of model predictions
@@ -1208,6 +1233,176 @@ classes:
     see_also:
       - https://doi.org/10.1186/s13059-019-1730-3  # genome-scale metabolic models
 
+  QuantitativeKERModel:
+    is_a: InSilicoModel
+    description: >-
+      The quantified relationship between one pair of key events of an adverse
+      outcome pathway: a function that gives the state of the downstream key
+      event from the state of the upstream one, as a response-response
+      function or a conditional probability matrix. The stressor's dose is not
+      a variable in it. Its data_sources name the model systems the
+      measurements came from. A simple fitted function is held by this record
+      itself; where the link is carried by a larger model, such as a system of
+      rate equations or a Bayesian network, implemented_by points at that
+      model's record and the mathematics stays there. Example: a linear
+      regression relating plasma vitellogenin to cumulative fecundity in
+      fathead minnow.
+    comments:
+      - >-
+        A record of its own, rather than a structure inside the quantitative
+        AOP, because the sources treat it as a module: it is separately
+        evidenced, and one link can be sound while the next is not. Two
+        quantitative AOP models can share one, and a cross-species extension
+        replaces some links and keeps others.
+      - >-
+        The quantified link, not the pathway's claim that the link exists.
+        AOP-Wiki's own account of a key event relationship is a hypothesis,
+        and citing its identifier here does not endorse it.
+    structured_aliases:
+      qKER:
+        literal_form: qKER
+        source: https://doi.org/10.1007/s00204-020-02774-7
+      quantitative key event relationship:
+        literal_form: quantitative key event relationship
+        source: https://doi.org/10.14573/altex.1810181
+    alt_descriptions:
+      https://doi.org/10.14573/altex.1810181:
+        description: >-
+          For each pair of KEs, a quantitative KE relationship (KER) can be
+          derived as a response-response function or a conditional probability
+          matrix describing the anticipated change in a KE based on the
+          response of the prior KE.
+    see_also:
+      - https://github.com/EHS-Data-Standards/linkml-aop
+    attributes:
+      upstream_key_event:
+        range: KeyEventReference
+        inlined: true
+        description: >-
+          The key event whose state is the input of the function.
+      downstream_key_event:
+        range: KeyEventReference
+        inlined: true
+        description: >-
+          The key event whose state the function predicts.
+      key_event_relationship:
+        range: uriorcurie
+        description: >-
+          The AOP-Wiki key event relationship this model quantifies, e.g.
+          aop.relationships:45. Leave it empty where the two key events are
+          not joined by one relationship in AOP-Wiki, or where the source does
+          not say which relationship it means.
+      response_relationship_type:
+        range: ResponseRelationshipTypeEnum
+        description: >-
+          The form of the relationship.
+      response_relationship:
+        description: >-
+          The relationship itself, as the source gives it: the equation,
+          fitted parameters or probability matrix, and how precisely it
+          predicts the downstream key event.
+      implemented_by:
+        range: InSilicoModel
+        inlined: false
+        description: >-
+          The id of the model that carries the mathematics of this link, where
+          it is a model in its own right, such as a KineticModel or a
+          BayesianNetworkModel. Leave it empty where the relationship is a
+          fitted function this record states in full. Keeping the form on the
+          component is what stops this class becoming a second way of saying
+          what kind of mathematics a model uses.
+
+  QuantitativeAOPModel:
+    is_a: InSilicoModel
+    description: >-
+      A quantitative adverse outcome pathway (qAOP): an assembly of
+      quantitative key event relationships, and of the models that implement
+      them, covering an adverse outcome pathway so that a later key event or
+      the adverse outcome can be predicted from an earlier one and points of
+      departure estimated along the way. What distinguishes it is not its
+      mathematics, which may be regression, a Bayesian network or a system of
+      rate equations, but that its parts align with the key events an AOP
+      defines, and that each part traces to the model systems whose
+      measurements quantified it.
+    comments:
+      - >-
+        The parts keep their own classes. A quantitative AOP assembled from
+        ordinary differential equation models is an assembly of KineticModel
+        records, and one assembled from a Bayesian network points at a
+        BayesianNetworkModel; this class holds the assembly and the alignment
+        to the pathway, not the form of the mathematics. That is why it does
+        not add an axis to monarch-initiative/namo#92.
+      - >-
+        Not every qAOP in the literature is a mathematical model. qaop_type
+        records which of the three published kinds this is, and the first of
+        them is a weight-of-evidence exercise rather than a model that
+        computes.
+      - >-
+        A defined approach combines information sources under a fixed data
+        interpretation procedure, which is a different thing from alignment to
+        an AOP's key events, and is monarch-initiative/namo#70. A model can be
+        both.
+    structured_aliases:
+      qAOP:
+        literal_form: qAOP
+        source: https://doi.org/10.1021/acs.est.6b06230
+    alt_descriptions:
+      https://doi.org/10.1021/acs.est.6b06230:
+        description: >-
+          A quantitative adverse outcome pathway (qAOP) consists of one or
+          more biologically based, computational models describing key event
+          relationships linking a molecular initiating event (MIE) to an
+          adverse outcome.
+      https://doi.org/10.1007/s00204-020-02774-7:
+        description: >-
+          Therefore, whilst the first type of qAOP can be regarded as an
+          extension of a qualitative AOP with empirical data, the second and
+          third types of qAOP are mathematical models, distinguished according
+          to the type of modelling approach.
+    attributes:
+      aop:
+        range: uriorcurie
+        description: >-
+          The adverse outcome pathway the model quantifies, as an AOP-Wiki id,
+          e.g. aop:25. The id says which pathway the model's authors worked
+          from; it does not assert that AOP-Wiki's account of the pathway is
+          correct.
+      qaop_type:
+        range: QAOPTypeEnum
+        description: >-
+          Which of the three published kinds of quantitative AOP this is.
+      quantitative_kers:
+        range: QuantitativeKERModel
+        multivalued: true
+        inlined: false
+        description: >-
+          The ids of the quantitative key event relationships the model is
+          assembled from. Each is a record of its own, so two quantitative AOP
+          models can share one.
+      component_models:
+        range: InSilicoModel
+        multivalued: true
+        inlined: false
+        description: >-
+          The ids of models the quantitative AOP assembles that are not tied
+          to a single key event relationship, such as one system of rate
+          equations spanning several key events, or a Bayesian network over
+          the whole pathway. A model reached through a quantitative key event
+          relationship's implemented_by is not repeated here.
+      prediction_species:
+        range: OrganismTaxon
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The species the model makes predictions for. This can differ from
+          the species its data were measured in, which is recorded on each
+          entry of data_sources, as when a model quantified in one species is
+          extended to another.
+        bindings:
+          - binds_value_of: id
+            range: SpeciesEnum
+            obligation_level: REQUIRED
+
   # ==========================================
   # SUPPORTING CLASSES FOR NEW TAXONOMY
   # ==========================================
@@ -1233,6 +1428,70 @@ classes:
         range: RatioTypeEnum
         description: >-
           Type of ratio specification (percentage, absolute, fold)
+
+  ModelDataSource:
+    description: >-
+      One source of the data behind an in silico model: a model system, what
+      was measured in it, and what the in silico model used those data for. A
+      model system that plays two roles, such as one that supplied both the
+      data a model was fitted to and the data it was then tested against, gets
+      one entry for each.
+    attributes:
+      source_model:
+        range: ModelSystem
+        inlined: false
+        description: >-
+          The id of the record that describes the model system the data came
+          from.
+      source_name:
+        description: >-
+          The source as the in silico model's authors name it. Use it with
+          source_model to keep the authors' wording, or alone where the source
+          has no record, either because none has been written or because it is
+          not a model system, such as a set of physicochemical properties.
+      role:
+        range: DataSourceRoleEnum
+        description: >-
+          What the in silico model used the data for.
+      endpoints_measured:
+        multivalued: true
+        description: >-
+          The endpoints measured in the source that the in silico model uses,
+          as the source names them.
+      species:
+        range: OrganismTaxon
+        inlined: true
+        description: >-
+          The species the data were measured in.
+        bindings:
+          - binds_value_of: id
+            range: SpeciesEnum
+            obligation_level: REQUIRED
+      population_stratum:
+        description: >-
+          The part of the population the data were measured in, where the in
+          silico model treats it separately, such as one sex or one life
+          stage.
+      substances_tested:
+        multivalued: true
+        description: >-
+          The chemicals or other stressors the data cover, by name, or a
+          description of the set where it is too large to list.
+
+  KeyEventReference:
+    description: >-
+      A key event of an adverse outcome pathway, as a source names it, with
+      its AOP-Wiki id where the source's event can be matched to one.
+    attributes:
+      name:
+        required: true
+        description: >-
+          The key event as the source names it.
+      key_event:
+        range: uriorcurie
+        description: >-
+          The AOP-Wiki key event, e.g. aop.events:36. Leave it empty where the
+          source's wording could match more than one key event.
 
   ModelPerformance:
     description: >-
@@ -2761,3 +3020,78 @@ enums:
         description: Time series cross-validation
       MONTE_CARLO:
         description: Monte Carlo cross-validation
+
+  DataSourceRoleEnum:
+    description: >-
+      What an in silico model used the data from a source for.
+    permissible_values:
+      MODEL_BUILDING:
+        description: >-
+          The model was trained, fitted or parameterised on these data.
+      EVALUATION:
+        description: >-
+          The finished model was tested against these data, which it was not
+          built on.
+      PREDICTION_INPUT:
+        description: >-
+          The model takes data of this kind as input each time it makes a
+          prediction.
+
+  ResponseRelationshipTypeEnum:
+    description: >-
+      The form of a quantified relationship between two key events. The
+      function relates the two key events to each other; the stressor's dose
+      is not a variable in it, which is what separates it from a dose-response
+      relationship. The first four values and OTHER are those of the enum of
+      the same name in the AOP Evidence Model schema
+      (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the
+      second form Foran et al. 2019 give, which that enum has no value for.
+    permissible_values:
+      LINEAR:
+        description: >-
+          The downstream key event changes in direct proportion to the
+          upstream key event across the range studied.
+      EXPONENTIAL:
+        description: >-
+          The downstream key event changes by a constant factor for each unit
+          of change in the upstream key event.
+      SIGMOIDAL:
+        description: >-
+          The downstream key event changes little at low levels of change in
+          the upstream key event, steeply across a middle range, and levels
+          off at a maximum, as in a Hill or logistic function.
+      THRESHOLD:
+        description: >-
+          The downstream key event does not change until the change in the
+          upstream key event exceeds a threshold.
+      CONDITIONAL_PROBABILITY_MATRIX:
+        description: >-
+          The relationship is a table of the probability of each state of the
+          downstream key event given each state of the upstream one, rather
+          than a continuous function.
+      OTHER:
+        description: >-
+          A form not listed here, such as a non-monotonic relationship,
+          described in response_relationship.
+
+  QAOPTypeEnum:
+    description: >-
+      Which of the three kinds of quantitative AOP a model is, as Spinu et al.
+      2020 found them in the literature (doi:10.1007/s00204-020-02774-7). The
+      first is not a mathematical model; the second and third are, and differ
+      in the modelling approach.
+    permissible_values:
+      SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE:
+        description: >-
+          A qualitative AOP extended with empirical data: quantitative
+          weighting and numerical assessment of the lines of evidence, to rank
+          confidence in each key event relationship for further
+          quantification. It computes no prediction.
+      PROBABILISTIC:
+        description: >-
+          A model that gives the probability of each state of a key event
+          given the states of those upstream, typically a Bayesian network.
+      MECHANISTIC:
+        description: >-
+          A model of the biology of the pathway, typically a system of rate
+          equations or a set of fitted response-response functions.

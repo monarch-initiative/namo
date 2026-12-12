@@ -229,6 +229,19 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     '  several assays or key events into the probability of an '
                     'outcome.\n'
                     '\n'
+                    '- **[Quantitative Key Event Relationship '
+                    'Models](QuantitativeKERModel.md)**: The quantified\n'
+                    '  link between two key events of an adverse outcome pathway, '
+                    'as a response-response function\n'
+                    '  or a conditional probability matrix, naming the model '
+                    'systems it was quantified from.\n'
+                    '\n'
+                    '- **[Quantitative AOP Models](QuantitativeAOPModel.md)**: An '
+                    'assembly of those links, and of\n'
+                    '  the models that implement them, covering an adverse outcome '
+                    'pathway from its molecular\n'
+                    '  initiating event to its adverse outcome.\n'
+                    '\n'
                     '### Technical Specifications\n'
                     '\n'
                     '#### Microfluidic Design\n'
@@ -383,6 +396,12 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/UO_'},
                   'UPHENO': {'prefix_prefix': 'UPHENO',
                              'prefix_reference': 'http://purl.obolibrary.org/obo/UPHENO_'},
+                  'aop': {'prefix_prefix': 'aop',
+                          'prefix_reference': 'https://aopwiki.org/aops/'},
+                  'aop.events': {'prefix_prefix': 'aop.events',
+                                 'prefix_reference': 'https://aopwiki.org/events/'},
+                  'aop.relationships': {'prefix_prefix': 'aop.relationships',
+                                        'prefix_reference': 'https://aopwiki.org/relationships/'},
                   'biolink': {'prefix_prefix': 'biolink',
                               'prefix_reference': 'https://w3id.org/biolink/'},
                   'dcterms': {'prefix_prefix': 'dcterms',
@@ -1162,11 +1181,77 @@ class CrossValidationMethodEnum(str, Enum):
     """
 
 
+class DataSourceRoleEnum(str, Enum):
+    """
+    What an in silico model used the data from a source for.
+    """
+    MODEL_BUILDING = "MODEL_BUILDING"
+    """
+    The model was trained, fitted or parameterised on these data.
+    """
+    EVALUATION = "EVALUATION"
+    """
+    The finished model was tested against these data, which it was not built on.
+    """
+    PREDICTION_INPUT = "PREDICTION_INPUT"
+    """
+    The model takes data of this kind as input each time it makes a prediction.
+    """
+
+
+class ResponseRelationshipTypeEnum(str, Enum):
+    """
+    The form of a quantified relationship between two key events. The function relates the two key events to each other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship. The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which that enum has no value for.
+    """
+    LINEAR = "LINEAR"
+    """
+    The downstream key event changes in direct proportion to the upstream key event across the range studied.
+    """
+    EXPONENTIAL = "EXPONENTIAL"
+    """
+    The downstream key event changes by a constant factor for each unit of change in the upstream key event.
+    """
+    SIGMOIDAL = "SIGMOIDAL"
+    """
+    The downstream key event changes little at low levels of change in the upstream key event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.
+    """
+    THRESHOLD = "THRESHOLD"
+    """
+    The downstream key event does not change until the change in the upstream key event exceeds a threshold.
+    """
+    CONDITIONAL_PROBABILITY_MATRIX = "CONDITIONAL_PROBABILITY_MATRIX"
+    """
+    The relationship is a table of the probability of each state of the downstream key event given each state of the upstream one, rather than a continuous function.
+    """
+    OTHER = "OTHER"
+    """
+    A form not listed here, such as a non-monotonic relationship, described in response_relationship.
+    """
+
+
+class QAOPTypeEnum(str, Enum):
+    """
+    Which of the three kinds of quantitative AOP a model is, as Spinu et al. 2020 found them in the literature (doi:10.1007/s00204-020-02774-7). The first is not a mathematical model; the second and third are, and differ in the modelling approach.
+    """
+    SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE = "SEMI_QUANTITATIVE_WEIGHT_OF_EVIDENCE"
+    """
+    A qualitative AOP extended with empirical data: quantitative weighting and numerical assessment of the lines of evidence, to rank confidence in each key event relationship for further quantification. It computes no prediction.
+    """
+    PROBABILISTIC = "PROBABILISTIC"
+    """
+    A model that gives the probability of each state of a key event given the states of those upstream, typically a Bayesian network.
+    """
+    MECHANISTIC = "MECHANISTIC"
+    """
+    A model of the biology of the pathway, typically a system of rate equations or a set of fitted response-response functions.
+    """
+
+
 
 class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+    model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
 
@@ -1180,7 +1265,8 @@ class NamedThing(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["NamedThing"] = Field(default="NamedThing", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1200,7 +1286,8 @@ class Study(NamedThing):
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Study"] = Field(default="Study", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1215,7 +1302,8 @@ class ModelSystem(NamedThing):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ModelSystem"] = Field(default="ModelSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1227,7 +1315,7 @@ class AnimalModel(ModelSystem):
     species: OrganismTaxon = Field(default=..., description="""The species of the animal used in the model system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'SpeciesEnum'}],
-         'domain_of': ['AnimalModel']} })
+         'domain_of': ['AnimalModel', 'ModelDataSource']} })
     strain: Optional[OrganismTaxon] = Field(default=None, description="""The specific strain of the animal used in the model system. Deliberately unconstrained beyond the class: LinkML dynamic enums cannot filter by taxonomic rank, so any NCBITaxon-rooted enum would be indistinguishable from SpeciesEnum.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnimalModel']} })
     life_stage: Optional[LifeStage] = Field(default=None, description="""The developmental or life-cycle stage of the animal used in the model system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
@@ -1242,7 +1330,8 @@ class AnimalModel(ModelSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["AnimalModel"] = Field(default="AnimalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1265,7 +1354,8 @@ class NAMModel(ModelSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["NAMModel"] = Field(default="NAMModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1301,7 +1391,8 @@ class CellularSystem(NAMModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellularSystem"] = Field(default="CellularSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1335,7 +1426,8 @@ class TwoDCellCulture(CellularSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["TwoDCellCulture"] = Field(default="TwoDCellCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1369,7 +1461,8 @@ class ThreeDCellCulture(CellularSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ThreeDCellCulture"] = Field(default="ThreeDCellCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1403,7 +1496,8 @@ class CoCulture(CellularSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CoCulture"] = Field(default="CoCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1443,7 +1537,8 @@ class Organoid(ThreeDCellCulture):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Organoid"] = Field(default="Organoid", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1478,7 +1573,8 @@ class MicrophysiologicalSystem(NAMModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MicrophysiologicalSystem"] = Field(default="MicrophysiologicalSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1518,7 +1614,8 @@ class OrganOnChip(MicrophysiologicalSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["OrganOnChip"] = Field(default="OrganOnChip", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1556,7 +1653,8 @@ class TissueOnChip(MicrophysiologicalSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["TissueOnChip"] = Field(default="TissueOnChip", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1593,7 +1691,8 @@ class CellFreeSystem(NAMModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellFreeSystem"] = Field(default="CellFreeSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1619,7 +1718,8 @@ class BiochemicalAssay(CellFreeSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiochemicalAssay"] = Field(default="BiochemicalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1645,7 +1745,8 @@ class PeptideReactivityAssay(BiochemicalAssay):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PeptideReactivityAssay"] = Field(default="PeptideReactivityAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1671,7 +1772,8 @@ class SimulatedFluidSystem(CellFreeSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["SimulatedFluidSystem"] = Field(default="SimulatedFluidSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1697,7 +1799,8 @@ class PhysicochemicalAssay(CellFreeSystem):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PhysicochemicalAssay"] = Field(default="PhysicochemicalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1711,6 +1814,7 @@ class InSilicoModel(NAMModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1722,7 +1826,8 @@ class InSilicoModel(NAMModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["InSilicoModel"] = Field(default="InSilicoModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1804,6 +1909,7 @@ class QSARModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1815,7 +1921,8 @@ class QSARModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["QSARModel"] = Field(default="QSARModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1833,6 +1940,7 @@ class MolecularModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1844,7 +1952,8 @@ class MolecularModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MolecularModel"] = Field(default="MolecularModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -1945,6 +2054,7 @@ class PBPKModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -1956,7 +2066,8 @@ class PBPKModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PBPKModel"] = Field(default="PBPKModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2023,6 +2134,7 @@ class DigitalTwin(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2034,7 +2146,8 @@ class DigitalTwin(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["DigitalTwin"] = Field(default="DigitalTwin", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2053,6 +2166,7 @@ class MLModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2064,7 +2178,8 @@ class MLModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MLModel"] = Field(default="MLModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2088,6 +2203,7 @@ class KineticModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2099,7 +2215,8 @@ class KineticModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["KineticModel"] = Field(default="KineticModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2149,6 +2266,7 @@ class LogicalModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2160,7 +2278,8 @@ class LogicalModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["LogicalModel"] = Field(default="LogicalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2223,6 +2342,7 @@ class AgentBasedModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2234,7 +2354,8 @@ class AgentBasedModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["AgentBasedModel"] = Field(default="AgentBasedModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2286,6 +2407,7 @@ class BiomechanicalModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2297,7 +2419,8 @@ class BiomechanicalModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiomechanicalModel"] = Field(default="BiomechanicalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2389,6 +2512,7 @@ class RuleBasedModel(KineticModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2400,7 +2524,8 @@ class RuleBasedModel(KineticModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["RuleBasedModel"] = Field(default="RuleBasedModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2432,6 +2557,7 @@ class BayesianNetworkModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2443,7 +2569,8 @@ class BayesianNetworkModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BayesianNetworkModel"] = Field(default="BayesianNetworkModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2460,6 +2587,7 @@ class ComputationalFluidDynamicsModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2471,7 +2599,8 @@ class ComputationalFluidDynamicsModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ComputationalFluidDynamicsModel"] = Field(default="ComputationalFluidDynamicsModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2488,6 +2617,7 @@ class CompartmentalPKModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2499,7 +2629,8 @@ class CompartmentalPKModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CompartmentalPKModel"] = Field(default="CompartmentalPKModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2519,6 +2650,7 @@ class MetabolicModel(InSilicoModel):
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
@@ -2530,9 +2662,216 @@ class MetabolicModel(InSilicoModel):
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MetabolicModel"] = Field(default="MetabolicModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class QuantitativeKERModel(InSilicoModel):
+    """
+    The quantified relationship between one pair of key events of an adverse outcome pathway: a function that gives the state of the downstream key event from the state of the upstream one, as a response-response function or a conditional probability matrix. The stressor's dose is not a variable in it. Its data_sources name the model systems the measurements came from. A simple fitted function is held by this record itself; where the link is carried by a larger model, such as a system of rate equations or a Bayesian network, implemented_by points at that model's record and the mathematics stays there. Example: a linear regression relating plasma vitellogenin to cumulative fecundity in fathead minnow.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.14573/altex.1810181': {'description': 'For '
+                                                                                        'each '
+                                                                                        'pair '
+                                                                                        'of '
+                                                                                        'KEs, '
+                                                                                        'a '
+                                                                                        'quantitative '
+                                                                                        'KE '
+                                                                                        'relationship '
+                                                                                        '(KER) '
+                                                                                        'can '
+                                                                                        'be '
+                                                                                        'derived '
+                                                                                        'as '
+                                                                                        'a '
+                                                                                        'response-response '
+                                                                                        'function '
+                                                                                        'or '
+                                                                                        'a '
+                                                                                        'conditional '
+                                                                                        'probability '
+                                                                                        'matrix '
+                                                                                        'describing '
+                                                                                        'the '
+                                                                                        'anticipated '
+                                                                                        'change '
+                                                                                        'in '
+                                                                                        'a '
+                                                                                        'KE '
+                                                                                        'based '
+                                                                                        'on '
+                                                                                        'the '
+                                                                                        'response '
+                                                                                        'of '
+                                                                                        'the '
+                                                                                        'prior '
+                                                                                        'KE.',
+                                                                         'source': 'https://doi.org/10.14573/altex.1810181'}},
+         'comments': ['A record of its own, rather than a structure inside the '
+                      'quantitative AOP, because the sources treat it as a module: it '
+                      'is separately evidenced, and one link can be sound while the '
+                      'next is not. Two quantitative AOP models can share one, and a '
+                      'cross-species extension replaces some links and keeps others.',
+                      "The quantified link, not the pathway's claim that the link "
+                      "exists. AOP-Wiki's own account of a key event relationship is a "
+                      'hypothesis, and citing its identifier here does not endorse '
+                      'it.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://github.com/EHS-Data-Standards/linkml-aop'],
+         'structured_aliases': [{'literal_form': 'qKER',
+                                 'source': 'https://doi.org/10.1007/s00204-020-02774-7'},
+                                {'literal_form': 'quantitative key event relationship',
+                                 'source': 'https://doi.org/10.14573/altex.1810181'}]})
+
+    upstream_key_event: Optional[KeyEventReference] = Field(default=None, description="""The key event whose state is the input of the function.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    downstream_key_event: Optional[KeyEventReference] = Field(default=None, description="""The key event whose state the function predicts.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    key_event_relationship: Optional[str] = Field(default=None, description="""The AOP-Wiki key event relationship this model quantifies, e.g. aop.relationships:45. Leave it empty where the two key events are not joined by one relationship in AOP-Wiki, or where the source does not say which relationship it means.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    response_relationship_type: Optional[ResponseRelationshipTypeEnum] = Field(default=None, description="""The form of the relationship.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    response_relationship: Optional[str] = Field(default=None, description="""The relationship itself, as the source gives it: the equation, fitted parameters or probability matrix, and how precisely it predicts the downstream key event.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    implemented_by: Optional[str] = Field(default=None, description="""The id of the model that carries the mathematics of this link, where it is a model in its own right, such as a KineticModel or a BayesianNetworkModel. Leave it empty where the relationship is a fitted function this record states in full. Keeping the form on the component is what stops this class becoming a second way of saying what kind of mathematics a model uses.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeKERModel']} })
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["QuantitativeKERModel"] = Field(default="QuantitativeKERModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class QuantitativeAOPModel(InSilicoModel):
+    """
+    A quantitative adverse outcome pathway (qAOP): an assembly of quantitative key event relationships, and of the models that implement them, covering an adverse outcome pathway so that a later key event or the adverse outcome can be predicted from an earlier one and points of departure estimated along the way. What distinguishes it is not its mathematics, which may be regression, a Bayesian network or a system of rate equations, but that its parts align with the key events an AOP defines, and that each part traces to the model systems whose measurements quantified it.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1007/s00204-020-02774-7': {'description': 'Therefore, '
+                                                                                            'whilst '
+                                                                                            'the '
+                                                                                            'first '
+                                                                                            'type '
+                                                                                            'of '
+                                                                                            'qAOP '
+                                                                                            'can '
+                                                                                            'be '
+                                                                                            'regarded '
+                                                                                            'as '
+                                                                                            'an '
+                                                                                            'extension '
+                                                                                            'of '
+                                                                                            'a '
+                                                                                            'qualitative '
+                                                                                            'AOP '
+                                                                                            'with '
+                                                                                            'empirical '
+                                                                                            'data, '
+                                                                                            'the '
+                                                                                            'second '
+                                                                                            'and '
+                                                                                            'third '
+                                                                                            'types '
+                                                                                            'of '
+                                                                                            'qAOP '
+                                                                                            'are '
+                                                                                            'mathematical '
+                                                                                            'models, '
+                                                                                            'distinguished '
+                                                                                            'according '
+                                                                                            'to '
+                                                                                            'the '
+                                                                                            'type '
+                                                                                            'of '
+                                                                                            'modelling '
+                                                                                            'approach.',
+                                                                             'source': 'https://doi.org/10.1007/s00204-020-02774-7'},
+                              'https://doi.org/10.1021/acs.est.6b06230': {'description': 'A '
+                                                                                         'quantitative '
+                                                                                         'adverse '
+                                                                                         'outcome '
+                                                                                         'pathway '
+                                                                                         '(qAOP) '
+                                                                                         'consists '
+                                                                                         'of '
+                                                                                         'one '
+                                                                                         'or '
+                                                                                         'more '
+                                                                                         'biologically '
+                                                                                         'based, '
+                                                                                         'computational '
+                                                                                         'models '
+                                                                                         'describing '
+                                                                                         'key '
+                                                                                         'event '
+                                                                                         'relationships '
+                                                                                         'linking '
+                                                                                         'a '
+                                                                                         'molecular '
+                                                                                         'initiating '
+                                                                                         'event '
+                                                                                         '(MIE) '
+                                                                                         'to '
+                                                                                         'an '
+                                                                                         'adverse '
+                                                                                         'outcome.',
+                                                                          'source': 'https://doi.org/10.1021/acs.est.6b06230'}},
+         'comments': ['The parts keep their own classes. A quantitative AOP assembled '
+                      'from ordinary differential equation models is an assembly of '
+                      'KineticModel records, and one assembled from a Bayesian network '
+                      'points at a BayesianNetworkModel; this class holds the assembly '
+                      'and the alignment to the pathway, not the form of the '
+                      'mathematics. That is why it does not add an axis to '
+                      'monarch-initiative/namo#92.',
+                      'Not every qAOP in the literature is a mathematical model. '
+                      'qaop_type records which of the three published kinds this is, '
+                      'and the first of them is a weight-of-evidence exercise rather '
+                      'than a model that computes.',
+                      'A defined approach combines information sources under a fixed '
+                      'data interpretation procedure, which is a different thing from '
+                      "alignment to an AOP's key events, and is "
+                      'monarch-initiative/namo#70. A model can be both.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'structured_aliases': [{'literal_form': 'qAOP',
+                                 'source': 'https://doi.org/10.1021/acs.est.6b06230'}]})
+
+    aop: Optional[str] = Field(default=None, description="""The adverse outcome pathway the model quantifies, as an AOP-Wiki id, e.g. aop:25. The id says which pathway the model's authors worked from; it does not assert that AOP-Wiki's account of the pathway is correct.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
+    qaop_type: Optional[QAOPTypeEnum] = Field(default=None, description="""Which of the three published kinds of quantitative AOP this is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
+    quantitative_kers: Optional[list[str]] = Field(default=None, description="""The ids of the quantitative key event relationships the model is assembled from. Each is a record of its own, so two quantitative AOP models can share one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
+    component_models: Optional[list[str]] = Field(default=None, description="""The ids of models the quantitative AOP assembles that are not tied to a single key event relationship, such as one system of rate equations spanning several key events, or a Bayesian network over the whole pathway. A model reached through a quantitative key event relationship's implemented_by is not repeated here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
+    prediction_species: Optional[list[OrganismTaxon]] = Field(default=None, description="""The species the model makes predictions for. This can differ from the species its data were measured in, which is recorded on each entry of data_sources, as when a model quantified in one species is extended to another.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'SpeciesEnum'}],
+         'domain_of': ['QuantitativeAOPModel']} })
+    computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
+    biological_organization_level: Optional[BiologicalOrganizationLevelEnum] = Field(default=None, description="""The level of biological organization represented by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["QuantitativeAOPModel"] = Field(default="QuantitativeAOPModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
 class CellRatio(ConfiguredBaseModel):
@@ -2547,6 +2886,34 @@ class CellRatio(ConfiguredBaseModel):
          'domain_of': ['CellRatio', 'CellTypeProportion']} })
     ratio: Optional[float] = Field(default=None, description="""Proportion or ratio of this cell type (0.0-1.0 or absolute numbers)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellRatio']} })
     ratio_type: Optional[RatioTypeEnum] = Field(default=None, description="""Type of ratio specification (percentage, absolute, fold)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellRatio']} })
+
+
+class ModelDataSource(ConfiguredBaseModel):
+    """
+    One source of the data behind an in silico model: a model system, what was measured in it, and what the in silico model used those data for. A model system that plays two roles, such as one that supplied both the data a model was fitted to and the data it was then tested against, gets one entry for each.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    source_model: Optional[str] = Field(default=None, description="""The id of the record that describes the model system the data came from.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+    source_name: Optional[str] = Field(default=None, description="""The source as the in silico model's authors name it. Use it with source_model to keep the authors' wording, or alone where the source has no record, either because none has been written or because it is not a model system, such as a set of physicochemical properties.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+    role: Optional[DataSourceRoleEnum] = Field(default=None, description="""What the in silico model used the data for.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+    endpoints_measured: Optional[list[str]] = Field(default=None, description="""The endpoints measured in the source that the in silico model uses, as the source names them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+    species: Optional[OrganismTaxon] = Field(default=None, description="""The species the data were measured in.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'SpeciesEnum'}],
+         'domain_of': ['AnimalModel', 'ModelDataSource']} })
+    population_stratum: Optional[str] = Field(default=None, description="""The part of the population the data were measured in, where the in silico model treats it separately, such as one sex or one life stage.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+    substances_tested: Optional[list[str]] = Field(default=None, description="""The chemicals or other stressors the data cover, by name, or a description of the set where it is too large to list.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
+
+
+class KeyEventReference(ConfiguredBaseModel):
+    """
+    A key event of an adverse outcome pathway, as a source names it, with its AOP-Wiki id where the source's event can be matched to one.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    name: str = Field(default=..., description="""The key event as the source names it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity']} })
+    key_event: Optional[str] = Field(default=None, description="""The AOP-Wiki key event, e.g. aop.events:36. Leave it empty where the source's wording could match more than one key event.""", json_schema_extra = { "linkml_meta": {'domain_of': ['KeyEventReference']} })
 
 
 class ModelPerformance(ConfiguredBaseModel):
@@ -2575,7 +2942,8 @@ class PBPKCompartment(NamedThing):
     partition_coefficient: Optional[float] = Field(default=None, description="""Tissue-to-plasma partition coefficient""", json_schema_extra = { "linkml_meta": {'domain_of': ['PBPKCompartment']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PBPKCompartment"] = Field(default="PBPKCompartment", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2629,7 +2997,8 @@ class MicrofluidicDesign(NamedThing):
     special_features: Optional[list[str]] = Field(default=None, description="""Additional special features of the device (e.g., valves, mixers, gradient generators)""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrofluidicDesign']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MicrofluidicDesign"] = Field(default="MicrofluidicDesign", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2664,7 +3033,8 @@ class MechanicalStimulation(NamedThing):
     duration_minutes: Optional[float] = Field(default=None, description="""Duration of mechanical stimulation in minutes""", json_schema_extra = { "linkml_meta": {'domain_of': ['MechanicalStimulation']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MechanicalStimulation"] = Field(default="MechanicalStimulation", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2674,7 +3044,8 @@ class BiologicalSystem(NamedThing):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiologicalSystem"] = Field(default="BiologicalSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2728,7 +3099,8 @@ class MolecularSimilarity(NamedThing):
     statistical_significance: Optional[StatisticalSignificance] = Field(default=None, description="""Statistical measures of significance for the molecular similarity.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularSimilarity']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MolecularSimilarity"] = Field(default="MolecularSimilarity", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2746,7 +3118,8 @@ class PathwayConcordance(NamedThing):
     enrichment_statistics: Optional[list[EnrichmentStatistics]] = Field(default=None, description="""Statistical measures of pathway enrichment.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PathwayConcordance']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PathwayConcordance"] = Field(default="PathwayConcordance", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2776,7 +3149,8 @@ class PhenotypeOverlap(NamedThing):
          'domain_of': ['PhenotypeOverlap']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PhenotypeOverlap"] = Field(default="PhenotypeOverlap", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2800,7 +3174,8 @@ class CellTypeCoverage(NamedThing):
     single_cell_method: Optional[str] = Field(default=None, description="""Method used for single-cell analysis (e.g., scRNA-seq, flow cytometry).""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellTypeCoverage']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellTypeCoverage"] = Field(default="CellTypeCoverage", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2818,7 +3193,8 @@ class FunctionalParity(NamedThing):
     dose_response_similarity: Optional[DoseResponseSimilarity] = Field(default=None, description="""Comparison of dose-response relationships for therapeutic compounds.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalParity']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["FunctionalParity"] = Field(default="FunctionalParity", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2837,7 +3213,8 @@ class ReproducibilityAssessment(NamedThing):
     quality_control_metrics: Optional[list[QualityControlMetric]] = Field(default=None, description="""List of quality control measures and their values.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReproducibilityAssessment']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ReproducibilityAssessment"] = Field(default="ReproducibilityAssessment", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2856,7 +3233,8 @@ class Gene(NamedThing):
     adjusted_p_value: Optional[float] = Field(default=None, description="""Multiple testing corrected p-value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Gene', 'StatisticalSignificance']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Gene"] = Field(default="Gene", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2873,7 +3251,8 @@ class Pathway(NamedThing):
     enrichment_score: Optional[float] = Field(default=None, description="""Statistical enrichment score for the pathway.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Pathway', 'EnrichmentStatistics']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Pathway"] = Field(default="Pathway", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2932,7 +3311,8 @@ class FunctionalAssay(NamedThing):
     methodology: Optional[str] = Field(default=None, description="""Detailed methodology for the assay.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularSimilarity', 'FunctionalAssay']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["FunctionalAssay"] = Field(default="FunctionalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
@@ -2984,7 +3364,8 @@ class BiolinkEntity(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -2998,7 +3379,8 @@ class OrganismTaxon(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3012,7 +3394,8 @@ class Cell(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3026,7 +3409,8 @@ class GrossAnatomicalStructure(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3040,7 +3424,8 @@ class PhenotypicFeature(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3054,7 +3439,8 @@ class LifeStage(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3068,7 +3454,8 @@ class EnvironmentalExposure(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:name'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
 
@@ -3119,7 +3506,11 @@ BayesianNetworkModel.model_rebuild()
 ComputationalFluidDynamicsModel.model_rebuild()
 CompartmentalPKModel.model_rebuild()
 MetabolicModel.model_rebuild()
+QuantitativeKERModel.model_rebuild()
+QuantitativeAOPModel.model_rebuild()
 CellRatio.model_rebuild()
+ModelDataSource.model_rebuild()
+KeyEventReference.model_rebuild()
 ModelPerformance.model_rebuild()
 PBPKCompartment.model_rebuild()
 DrugProperties.model_rebuild()
