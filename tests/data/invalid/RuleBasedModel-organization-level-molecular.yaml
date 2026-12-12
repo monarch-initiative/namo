@@ -1,0 +1,7 @@
+# Invalid: biological_organization_level takes values from
+# BiologicalOrganizationLevelEnum, which has no MOLECULAR. A model of
+# molecular sites and interactions is SUBCELLULAR.
+id: "namo:example/rulebasedmodel-organization-level-molecular"
+name: "Rule-based model with an organization level not in the enum"
+type: "RuleBasedModel"
+biological_organization_level: "MOLECULAR"

@@ -1,0 +1,10 @@
+# Invalid: compartments is a slot of PBPKModel, whose compartments are organs
+# or tissues. A CompartmentalPKModel's compartments are not anatomical, and the
+# class does not have the slot.
+id: "namo:example/compartmentalpkmodel-pbpk-compartments-slot"
+name: "Compartmental PK model given PBPK compartments"
+type: "CompartmentalPKModel"
+compartments:
+  - id: "namo:example/compartment-liver"
+    name: "Liver"
+    compartment_type: "LIVER"

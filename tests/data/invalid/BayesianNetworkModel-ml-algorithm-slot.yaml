@@ -1,0 +1,7 @@
+# Invalid: ml_algorithm is a slot of MLModel. A BayesianNetworkModel is not an
+# MLModel, so it does not have the slot; the class itself says the model is a
+# Bayesian network.
+id: "namo:example/bayesiannetworkmodel-ml-algorithm-slot"
+name: "Bayesian network model given a machine learning algorithm"
+type: "BayesianNetworkModel"
+ml_algorithm: "RANDOM_FOREST"

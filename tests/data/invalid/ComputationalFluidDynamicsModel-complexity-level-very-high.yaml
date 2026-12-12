@@ -1,0 +1,6 @@
+# Invalid: complexity_level takes values from ComplexityLevelEnum (LOW,
+# MODERATE or HIGH), which has no VERY_HIGH.
+id: "namo:example/computationalfluiddynamicsmodel-complexity-level-very-high"
+name: "CFD model with a complexity level not in the enum"
+type: "ComputationalFluidDynamicsModel"
+complexity_level: "VERY_HIGH"
