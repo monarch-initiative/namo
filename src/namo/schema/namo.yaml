@@ -1070,7 +1070,11 @@ classes:
 
   # ------------------------------------------
   # Further in silico models, added from the survey of how each kind is
-  # defined (monarch-initiative/namo#87). These have no DisMech counterpart.
+  # defined (monarch-initiative/namo#87). RuleBasedModel is a KineticModel,
+  # so it maps to DisMech's KINETIC through its parent; BayesianNetworkModel,
+  # ComputationalFluidDynamicsModel and CompartmentalPKModel have no value in
+  # DisMech's ComputationalModelTypeEnum. MetabolicModel, which follows them,
+  # predates this survey; its comment names its DisMech values.
   # ------------------------------------------
   RuleBasedModel:
     is_a: KineticModel
@@ -1084,6 +1088,9 @@ classes:
       language or Kappa. Example: a model of early T-cell receptor signalling
       that follows the phosphorylation of individual sites.
     comments:
+      - >-
+        Corresponds to KINETIC in DisMech's ComputationalModelTypeEnum, as
+        its parent KineticModel does.
       - >-
         Not a rule-based expert system, which applies decision rules to
         chemical structures; those are monarch-initiative/namo#70.
@@ -1166,6 +1173,9 @@ classes:
       rate equations. Genome-scale models are the commonest kind. Example: a
       genome-scale model of cancer cell metabolism used to find drug targets.
     comments:
+      - >-
+        Corresponds to GENOME_SCALE_METABOLIC and FLUX_BALANCE_ANALYSIS in
+        DisMech's ComputationalModelTypeEnum.
       - >-
         A kinetic model of a metabolic pathway, which follows metabolite
         concentrations over time by rate equations, is a KineticModel, not a

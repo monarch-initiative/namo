@@ -2367,7 +2367,9 @@ class RuleBasedModel(KineticModel):
                                                                                         'a '
                                                                                         'species.',
                                                                          'source': 'https://doi.org/10.1186/2191-0855-1-45'}},
-         'comments': ['Not a rule-based expert system, which applies decision rules to '
+         'comments': ["Corresponds to KINETIC in DisMech's ComputationalModelTypeEnum, "
+                      'as its parent KineticModel does.',
+                      'Not a rule-based expert system, which applies decision rules to '
                       'chemical structures; those are monarch-initiative/namo#70.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://doi.org/10.1093/bioinformatics/btw469']})
@@ -2494,7 +2496,9 @@ class MetabolicModel(InSilicoModel):
     """
     A constraint-based model of the metabolism of a cell, tissue, organism or microbial community. It predicts steady-state flux distributions from the stoichiometry of a metabolic network and constraints such as mass balances and flux bounds, for example by flux balance analysis, without rate equations. Genome-scale models are the commonest kind. Example: a genome-scale model of cancer cell metabolism used to find drug targets.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A kinetic model of a metabolic pathway, which follows '
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to GENOME_SCALE_METABOLIC and FLUX_BALANCE_ANALYSIS '
+                      "in DisMech's ComputationalModelTypeEnum.",
+                      'A kinetic model of a metabolic pathway, which follows '
                       'metabolite concentrations over time by rate equations, is a '
                       'KineticModel, not a MetabolicModel.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
