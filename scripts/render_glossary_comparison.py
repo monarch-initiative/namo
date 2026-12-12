@@ -20,6 +20,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA = REPO / "src/namo/schema/namo.yaml"
+GITHUB = "https://github.com/monarch-initiative/namo/blob/main"
 REGISTRY_SCHEMA = (
     REPO.parent / "nams-registry/src/nams_registry/schema/nam_records.yaml"
 )
@@ -192,6 +193,7 @@ pre { padding: 10px 12px; overflow-x: auto; }
 .element { margin-bottom: 6px; }
 .empty { color: var(--muted); }
 .label { display: none; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.source { color: var(--muted); font-size: 0.9rem; }
 #none { color: var(--muted); padding: 20px 0; }
 @media (max-width: 1080px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -199,7 +201,10 @@ pre { padding: 10px 12px; overflow-x: auto; }
 }
 </style>
 <main>
-<div class="prose"><h1>__TITLE__</h1></div>
+<div class="prose"><h1>__TITLE__</h1>
+<p class="source">Rendered from <a href="__GITHUB__/docs/background/ncac-glossary-comparison.md">ncac-glossary-comparison.md</a>
+by <a href="__GITHUB__/scripts/render_glossary_comparison.py">render_glossary_comparison.py</a> in the NAMO repository on GitHub.
+To change this page, edit the markdown file there.</p></div>
 __BODY__
 </main>
 <script>
@@ -270,7 +275,11 @@ def main() -> int:
         }
         for r in rows
     ]
-    page = PAGE.replace("__TITLE__", inline(title)).replace("__BODY__", body)
+    page = (
+        PAGE.replace("__GITHUB__", GITHUB)
+        .replace("__TITLE__", inline(title))
+        .replace("__BODY__", body)
+    )
     out.write_text(page.replace("__ROWS__", json.dumps(data).replace("</", "<\\/")))
     missing = missing_elements(rows)
     for m in missing:
