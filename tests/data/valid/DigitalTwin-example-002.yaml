@@ -1,0 +1,66 @@
+# A digital twin of an in vitro system rather than of a patient: a model of
+# one microphysiological system (MPS), fitted to that system's own
+# measurements. The paper calls two models digital twins. This record is the
+# "MPS digital twin" (sections 2.16 and 3.4). Its "human digital twin"
+# (sections 2.17 and 3.5) is a whole-body PBPK model of pregnancy, checked
+# against published clinical data. That model represents a typical pregnant
+# woman, not one person, so it would be recorded as a PBPKModel.
+id: "digitaltwin:002"
+name: "Digital twin of a gut-liver-placenta microphysiological system for prednisone pharmacokinetics"
+description: >-
+  A compartmental model of a three-organ microphysiological system of gut,
+  liver and placenta, in which each chamber, membrane-separated channel and
+  reservoir of the chips is a well-mixed compartment, connected by flow and
+  by permeation across tissue barriers. A digital twin of each single-organ
+  chip was fitted to that chip's measured concentrations of prednisone and
+  its metabolite prednisolone: clearance and metabolite formation for the
+  liver chip, and barrier permeability for the gut and placenta chips. The
+  fitted parameters were then combined in a digital twin of the connected
+  three-organ system to predict on-chip pharmacokinetics after 'oral'
+  administration of prednisone, and compared with measurements from that
+  system. The same parameters informed a separate whole-body PBPK model used
+  to predict fetal exposure in pregnant women.
+type: "DigitalTwin"
+biological_organization_level: "SYSTEM"
+spatial_context: >-
+  The chambers, channels and reservoirs of the gut, liver and placenta
+  chips, each represented as a well-mixed compartment; the placenta chip has
+  maternal and fetal sides.
+complexity_level: "MODERATE"
+computational_method: >-
+  Ordinary differential equation compartmental model of the chip
+  architecture, with parameters estimated by weighted least-squares fitting
+  in R.
+prediction_scope: >-
+  Concentrations of prednisone and prednisolone over time in each
+  compartment of the single-organ chips and of the connected three-organ
+  system.
+twin_scope: "IN_VITRO_SYSTEM"
+personalization_parameters:
+  - "Prednisone clearance and prednisolone formation, fitted to the liver chip's measurements"
+  - "Prednisone permeability across the tissue barrier, fitted to the gut and placenta chips' measurements"
+update_frequency: >-
+  Fitted to the measured on-chip concentrations after each experiment; not
+  updated continuously.
+references:
+  - id: "PMID:40034823"
+    title: >-
+      Digital twin-enhanced three-organ microphysiological system for studying
+      drug pharmacokinetics in pregnant women.
+    authors:
+      - "Graf K"
+      - "Murrieta-Coxca JM"
+      - "Vogt T"
+      - "Besser S"
+      - "Geilen D"
+      - "Kaden T"
+      - "Bothe AK"
+      - "Morales-Prieto DM"
+      - "Amiri B"
+      - "Schaller S"
+      - "Kaufmann L"
+      - "Raasch M"
+      - "Ammar RM"
+      - "Maass C"
+    journal: "Front Pharmacol"
+    year: 2025

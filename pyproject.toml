@@ -77,5 +77,7 @@ skip = [
 # nestin (neural progenitor marker protein; written NESTIN in an example)
 # villin (intestinal epithelial marker protein)
 # infarction (tissue death from loss of blood supply; codespell -> infraction)
-ignore-words-list = "infarction,linke,nam,namo,nams,nestin,villin"
+# Author surnames in example references:
+# bothe (Anne-Katrin Bothe)
+ignore-words-list = "bothe,infarction,linke,nam,namo,nams,nestin,villin"
 quiet-level = 3
