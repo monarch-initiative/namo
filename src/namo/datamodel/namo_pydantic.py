@@ -2043,8 +2043,10 @@ class KineticModel(InSilicoModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["Corresponds to KINETIC in DisMech's ComputationalModelTypeEnum.",
                       'A kinetic model that simulates the absorption, distribution, '
                       'metabolism and excretion of a substance across body '
-                      'compartments is a PBPKModel; one that represents a metabolic '
-                      'network at genome scale is a MetabolicModel.'],
+                      'compartments is a PBPKModel. A kinetic model of a metabolic '
+                      'pathway is a KineticModel; a constraint-based model of a '
+                      'metabolic network, which has no rate equations, is a '
+                      'MetabolicModel.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'narrow_mappings': ['MAMO:0000046', 'MAMO:0000047'],
          'see_also': ['https://doi.org/10.15252/msb.20199110',
@@ -2490,11 +2492,11 @@ class CompartmentalPKModel(InSilicoModel):
 
 class MetabolicModel(InSilicoModel):
     """
-    A model of the metabolism of a cell, tissue, organism or microbial community. Includes genome-scale and other constraint-based models, which predict steady-state flux distributions from the stoichiometry of a metabolic network and constraints such as mass balances and flux bounds, for example by flux balance analysis. Example: a genome-scale model of cancer cell metabolism used to find drug targets.
+    A constraint-based model of the metabolism of a cell, tissue, organism or microbial community. It predicts steady-state flux distributions from the stoichiometry of a metabolic network and constraints such as mass balances and flux bounds, for example by flux balance analysis, without rate equations. Genome-scale models are the commonest kind. Example: a genome-scale model of cancer cell metabolism used to find drug targets.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A kinetic model of a metabolic pathway, which follows '
-                      'metabolite concentrations over time, is also a KineticModel; '
-                      'record it as whichever the study uses it as.'],
+                      'metabolite concentrations over time by rate equations, is a '
+                      'KineticModel, not a MetabolicModel.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://doi.org/10.1186/s13059-019-1730-3']})
 

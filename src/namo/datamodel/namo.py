@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T19:34:41
+# Generation date: 2026-12-11T19:35:08
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1679,10 +1679,10 @@ class CompartmentalPKModel(InSilicoModel):
 @dataclass(repr=False)
 class MetabolicModel(InSilicoModel):
     """
-    A model of the metabolism of a cell, tissue, organism or microbial community. Includes genome-scale and other
-    constraint-based models, which predict steady-state flux distributions from the stoichiometry of a metabolic
-    network and constraints such as mass balances and flux bounds, for example by flux balance analysis. Example: a
-    genome-scale model of cancer cell metabolism used to find drug targets.
+    A constraint-based model of the metabolism of a cell, tissue, organism or microbial community. It predicts
+    steady-state flux distributions from the stoichiometry of a metabolic network and constraints such as mass
+    balances and flux bounds, for example by flux balance analysis, without rate equations. Genome-scale models are
+    the commonest kind. Example: a genome-scale model of cancer cell metabolism used to find drug targets.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
