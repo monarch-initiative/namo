@@ -83,6 +83,17 @@ jobs:
           tail -n 60 .review-context/just-test.log
           echo "Tracked files that just test changed:"
           cat .review-context/generated-drift.txt
+          # The review may approve only when the suite passed and the
+          # generated files are in step. Otherwise the tool that approves
+          # is left out of the review's allowed tools below.
+          if [ "$code" -eq 0 ] && [ ! -s .review-context/generated-drift.txt ]
+          then
+            echo "can_approve=true" >> "$GITHUB_OUTPUT"
+            echo "approve_tool=,Bash(gh pr review:*)" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_approve=false" >> "$GITHUB_OUTPUT"
+            echo "approve_tool=" >> "$GITHUB_OUTPUT"
+          fi
 
       # https://github.com/anthropics/claude-code-action
       - name: Review the pull request
@@ -124,7 +135,10 @@ jobs:
             schema. Read both files. Do not say the tests were not run.
             If the exit code is not 0, or the drift file is not empty,
             report it as a problem, quoting the failing test or the
-            changed file, and do not approve.
+            changed file, and do not approve. In that case this job also
+            withholds the tool that approves, and dismisses any approval
+            of this commit afterwards, so do not try another way.
+            CAN APPROVE: ${{ steps.tests.outputs.can_approve }}
 
             Report only problems you can point to in the diff, each with
             the concrete input or case that goes wrong. Skip style
@@ -140,6 +154,39 @@ jobs:
 
           # gh pr review lets the job approve. The approval counts toward
           # main's required review because the repository allows GitHub
-          # Actions to approve pull requests.
+          # Actions to approve pull requests. The tests step adds that tool
+          # only when the suite passed and the generated files are in step
+          # (approve_tool is empty otherwise).
           claude_args: |
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr review:*)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)${{ steps.tests.outputs.approve_tool }}"
+
+      # A second stop, which does not depend on the review's tools: if the
+      # suite failed or the generated files are out of step, and this commit
+      # still has an approval from this job's account, dismiss it and fail
+      # the job.
+      - name: Dismiss an approval of a failing commit
+        if: always() && steps.tests.outputs.can_approve == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          ids=$(gh api "repos/$GH_REPO/pulls/$PR/reviews" --paginate --jq "
+            .[]
+            | select(.state == \"APPROVED\")
+            | select(.user.login == \"github-actions[bot]\")
+            | select(.commit_id == \"$HEAD_SHA\")
+            | .id")
+          for id in $ids; do
+            gh api -X PUT \
+              "repos/$GH_REPO/pulls/$PR/reviews/$id/dismissals" \
+              -f event=DISMISS \
+              -f message="Dismissed: just test failed or the generated files are out of step on this commit."
+            echo "Dismissed review $id"
+          done
+          if [ -n "$ids" ]; then
+            echo "An approval was given for a failing commit."
+            exit 1
+          fi
+          echo "No approval on this commit."
