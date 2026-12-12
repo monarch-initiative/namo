@@ -417,7 +417,7 @@ classes:
   TwoDCellCulture:
     is_a: CellularSystem
     description: >-
-      Conventional monolayer cell cultures grown on flat surfaces.
+      Conventional monolayer cell cultures grown on flat surfaces (THROWAWAY).
       Simple but limited in physiological relevance.
     attributes:
       substrate_type:
