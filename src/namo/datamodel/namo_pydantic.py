@@ -175,13 +175,11 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     'with rate constants fitted to\n'
                     '  measured concentration time courses.\n'
                     '\n'
-                    '- **[Digital Twins](DigitalTwin.md)**: Models of one specific '
-                    'system, usually one patient or\n'
-                    "  one patient's organ but sometimes one experimental system "
-                    'such as a microphysiological\n'
-                    "  system, built or updated from that system's own data. "
-                    'Continuous or real-time updating is\n'
-                    '  common but not required.\n'
+                    '- **[Digital Twins](DigitalTwin.md)**: Models of one '
+                    'individual, such as one patient or one\n'
+                    "  patient's organ, built or updated from that individual's "
+                    'own data. Continuous or real-time\n'
+                    '  updating is common but not required.\n'
                     '\n'
                     '- **[Metabolic Models](MetabolicModel.md)**: Constraint-based '
                     'models of metabolism, usually\n'
@@ -1037,10 +1035,6 @@ class DigitalTwinScopeEnum(str, Enum):
     DISEASE = "DISEASE"
     """
     Digital twin of disease progression in one individual
-    """
-    IN_VITRO_SYSTEM = "IN_VITRO_SYSTEM"
-    """
-    Digital twin of one in vitro experimental system, such as a microphysiological system, fitted to that system's own measurements
     """
 
 
@@ -2010,7 +2004,7 @@ class PBPKModel(InSilicoModel):
 
 class DigitalTwin(InSilicoModel):
     """
-    A computational model of one specific physical system that is built or updated from that system's own data, so that it represents that system rather than a typical member of a class of systems. The system is usually one individual, such as one patient or one patient's organ, but may be one experimental system, such as a microphysiological system, whose own measurements the model is fitted to. It may combine mechanistic and statistical models. Continuous or real-time updating is common but not required.
+    A computational model of one individual, such as one patient or one patient's organ, that is built or updated from that individual's own data, so that it represents that individual rather than a typical member of a population. It may combine mechanistic and statistical models. Continuous or real-time updating is common but not required.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1093/eurheartj/ehaa159': {'description': 'In '
                                                                                            'health '
@@ -2046,9 +2040,16 @@ class DigitalTwin(InSilicoModel):
                                                                                            'statistical '
                                                                                            'models.',
                                                                             'source': 'https://doi.org/10.1093/eurheartj/ehaa159'}},
-         'comments': ['Every twin_scope value is one specific system, or a part or '
-                      'aspect of one. The POPULATION value is deprecated, as this '
-                      'definition excludes it.',
+         'comments': ['Every twin_scope value is one individual, or a part or aspect '
+                      'of one. The POPULATION value is deprecated, as this definition '
+                      'excludes it.',
+                      'Some papers call a model of one in vitro system a digital twin, '
+                      'such as the model of a gut-liver-placenta microphysiological '
+                      "system fitted to that system's own measurements in "
+                      'https://doi.org/10.3389/fphar.2025.1528748. This definition '
+                      'follows the usual meaning, one individual, and excludes it; the '
+                      'invalid example DigitalTwin-in-vitro-system.yaml records the '
+                      'case. Revisit the definition if that use becomes common.',
                       'Papers also call a model of a typical patient or population a '
                       'digital twin, such as the whole-body PBPK model of pregnancy in '
                       'https://doi.org/10.3389/fphar.2025.1528748. Record such a model '
@@ -2056,7 +2057,7 @@ class DigitalTwin(InSilicoModel):
                       'related synonym.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    twin_scope: Optional[DigitalTwinScopeEnum] = Field(default=None, description="""What specific system the digital twin represents (an organ of one individual, the whole patient, a pathway or disease progression in one individual, or one in vitro system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
+    twin_scope: Optional[DigitalTwinScopeEnum] = Field(default=None, description="""What part or aspect of one individual the digital twin represents (one organ, the whole patient, a pathway, or disease progression)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     real_time_data_sources: Optional[list[str]] = Field(default=None, description="""Sources of real-time data for model updating""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     personalization_parameters: Optional[list[str]] = Field(default=None, description="""Parameters used for personalization (genetic, phenotypic, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     update_frequency: Optional[str] = Field(default=None, description="""Frequency of model updates based on new data""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })

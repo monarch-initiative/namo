@@ -1,11 +1,16 @@
-# A digital twin of an in vitro system rather than of a patient: a model of
-# one microphysiological system (MPS), fitted to that system's own
-# measurements. The paper calls two models digital twins. This record is the
-# "MPS digital twin" (sections 2.16 and 3.4). Its "human digital twin"
-# (sections 2.17 and 3.5) is a whole-body PBPK model of pregnancy, checked
-# against published clinical data. That model represents a typical pregnant
-# woman, not one person, so it would be recorded as a PBPKModel.
-id: "digitaltwin:002"
+# Invalid: a model of one in vitro system, which its authors call a digital
+# twin but NAMO's DigitalTwin does not cover. NAMO's definition follows the
+# usual meaning of the term, a model of one individual such as one patient,
+# so twin_scope has no value for an in vitro system and IN_VITRO_SYSTEM
+# fails. If this use of "digital twin" becomes common, revisit the
+# definition and move this record back to tests/data/valid.
+#
+# The record is Graf et al.'s "MPS digital twin" (sections 2.16 and 3.4), a
+# model of one microphysiological system (MPS) fitted to that system's own
+# measurements. The paper's other "human digital twin" (sections 2.17 and
+# 3.5) is a whole-body PBPK model of a typical pregnant woman, which would be
+# recorded as a PBPKModel.
+id: "namo:example/digitaltwin-in-vitro-system"
 name: "Digital twin of a gut-liver-placenta microphysiological system for prednisone pharmacokinetics"
 description: >-
   A compartmental model of a three-organ microphysiological system of gut,

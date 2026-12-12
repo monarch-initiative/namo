@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T20:09:34
+# Generation date: 2026-12-11T20:32:13
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -73,10 +73,9 @@
 #     models of one or a few compartments that are not organs, with rate constants fitted to
 #     measured concentration time courses.
 #
-#   - **[Digital Twins](DigitalTwin.md)**: Models of one specific system, usually one patient or
-#     one patient's organ but sometimes one experimental system such as a microphysiological
-#     system, built or updated from that system's own data. Continuous or real-time updating is
-#     common but not required.
+#   - **[Digital Twins](DigitalTwin.md)**: Models of one individual, such as one patient or one
+#     patient's organ, built or updated from that individual's own data. Continuous or real-time
+#     updating is common but not required.
 #
 #   - **[Metabolic Models](MetabolicModel.md)**: Constraint-based models of metabolism, usually
 #     at genome scale, that predict steady-state fluxes, for example by flux balance analysis.
@@ -1385,11 +1384,9 @@ class PBPKModel(InSilicoModel):
 @dataclass(repr=False)
 class DigitalTwin(InSilicoModel):
     """
-    A computational model of one specific physical system that is built or updated from that system's own data, so
-    that it represents that system rather than a typical member of a class of systems. The system is usually one
-    individual, such as one patient or one patient's organ, but may be one experimental system, such as a
-    microphysiological system, whose own measurements the model is fitted to. It may combine mechanistic and
-    statistical models. Continuous or real-time updating is common but not required.
+    A computational model of one individual, such as one patient or one patient's organ, that is built or updated from
+    that individual's own data, so that it represents that individual rather than a typical member of a population. It
+    may combine mechanistic and statistical models. Continuous or real-time updating is common but not required.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -3668,9 +3665,6 @@ class DigitalTwinScopeEnum(EnumDefinitionImpl):
     DISEASE = PermissibleValue(
         text="DISEASE",
         description="Digital twin of disease progression in one individual")
-    IN_VITRO_SYSTEM = PermissibleValue(
-        text="IN_VITRO_SYSTEM",
-        description="""Digital twin of one in vitro experimental system, such as a microphysiological system, fitted to that system's own measurements""")
 
     _defn = EnumDefinition(
         name="DigitalTwinScopeEnum",
