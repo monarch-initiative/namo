@@ -1932,7 +1932,25 @@ class PBPKModel(InSilicoModel):
                                                                                      'can '
                                                                                      'be '
                                                                                      'described.',
-                                                                      'source': 'https://doi.org/10.1038/psp.2013.41'}},
+                                                                      'source': 'https://doi.org/10.1038/psp.2013.41'},
+                              'https://doi.org/10.1787/d0de241f-en': {'description': 'PBK '
+                                                                                     'models '
+                                                                                     'are '
+                                                                                     'a '
+                                                                                     'mathematical '
+                                                                                     'representation '
+                                                                                     '(based '
+                                                                                     'on '
+                                                                                     'ordinary '
+                                                                                     'differential '
+                                                                                     'equations) '
+                                                                                     'of '
+                                                                                     'biological '
+                                                                                     'processes '
+                                                                                     'in '
+                                                                                     'the '
+                                                                                     'body.',
+                                                                      'source': 'https://doi.org/10.1787/d0de241f-en'}},
          'comments': ['A model whose compartments are not anatomical, chosen to fit a '
                       'concentration time course, is a CompartmentalPKModel. Whether '
                       'both are kinds of KineticModel is monarch-initiative/namo#69.'],
@@ -1941,6 +1959,20 @@ class PBPKModel(InSilicoModel):
                                  'predicate': 'EXACT_SYNONYM',
                                  'source': 'https://doi.org/10.1787/d0de241f-en'},
                                 {'literal_form': 'PBK model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'},
+                                {'literal_form': 'physiologically based toxicokinetic '
+                                                 'model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'},
+                                {'literal_form': 'PBTK model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'},
+                                {'literal_form': 'physiologically based biokinetic '
+                                                 'model',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://doi.org/10.1787/d0de241f-en'},
+                                {'literal_form': 'PBBK model',
                                  'predicate': 'EXACT_SYNONYM',
                                  'source': 'https://doi.org/10.1787/d0de241f-en'}]})
 
