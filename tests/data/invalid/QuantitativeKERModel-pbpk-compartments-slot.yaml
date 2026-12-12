@@ -1,0 +1,15 @@
+# Invalid: compartments is a slot of PBPKModel. A quantitative key event
+# relationship has no compartments of its own; where the link is carried by a
+# compartmental model, that model is its own record and the qKER points at it
+# with implemented_by, so the mathematics and its slots stay on the component.
+id: "namo:example/quantitativekermodel-pbpk-compartments-slot"
+name: "Quantitative KER given PBPK compartments"
+type: "QuantitativeKERModel"
+upstream_key_event:
+  name: "aromatase activity"
+  key_event: "aop.events:36"
+downstream_key_event:
+  name: "plasma 17beta-estradiol concentration"
+  key_event: "aop.events:219"
+compartments:
+  - compartment_name: "liver"

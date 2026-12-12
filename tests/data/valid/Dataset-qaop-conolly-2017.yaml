@@ -1,0 +1,186 @@
+# The qAOP the definition in this schema is taken from: Conolly et al. 2017,
+# aromatase inhibition leading to population-level decreases in the fathead
+# minnow. Written from the full text (an EPA author manuscript, read but not
+# cached).
+#
+# This is the example for `component_models`. The paper's qAOP is not one
+# model: "The qAOP consists of three linked computational models", each
+# developed independently and then coupled, each spanning several key events.
+# Two of the three are recorded here beside it, so the assembly points at real
+# records; the third is referenced by id with no record, and that absence is
+# the point:
+#
+#   - the HPG axis model and the oocyte growth dynamics model are both
+#     KineticModel records. The first is a dynamic model of aromatase-
+#     catalysed conversion of testosterone to 17beta-estradiol with two
+#     regulatory feedback circuits, one of which "controls the rate of VTG
+#     uptake into the ovary"; in the second, "Oocyte growth is driven
+#     primarily by the absorption of VTG into the oocyte following first-order
+#     kinetics". Each is described here only as far as this paper describes
+#     it: their own papers (Cheng et al. 2016, Li et al. 2011) were not read,
+#     so neither record is a full account of the model.
+#   - the population model has NO record and NO type, because NAMO has no
+#     class for one. It is "a density dependent logistic matrix model" using
+#     "a life table for the organism of interest, which is used to construct
+#     the Leslie projection matrix, and an estimate of carrying capacity".
+#     That is neither a kinetic model nor any other class NAMO has. AOP 25
+#     ends in a decrease in population growth rate, and so do many
+#     ecotoxicology AOPs, so this gap will recur.
+#
+# `coverage` is left empty. The three models together span the pathway, but
+# whether that makes it full in Perkins et al. 2019's sense -- all key event
+# relationships quantified -- is not something this paper states, and Perkins
+# et al. do not classify it.
+model_systems:
+  - id: "kineticmodel:fathead-minnow-hpg-axis"
+    name: "Fathead minnow hypothalamic-pituitary-gonadal axis model"
+    description: >-
+      A computational model of aromatase-catalysed conversion of testosterone
+      to 17beta-estradiol and the subsequent stimulation of vitellogenin
+      production, with its dynamic regulation by endocrine feedback and
+      vitellogenin transport. One regulatory circuit senses decreased
+      17beta-estradiol and upregulates ovarian aromatase activity, which
+      allows partial or full recovery of plasma 17beta-estradiol during
+      exposure and an overshoot after it ends; a second controls the rate of
+      vitellogenin uptake into the ovary. It was calibrated on laboratory
+      exposures of fathead minnows to fadrozole. As a component of the
+      quantitative AOP it predicts plasma vitellogenin as a function of
+      aromatase inhibition. Described here as Conolly et al. 2017 describe
+      it; the model's own paper is Cheng et al. 2016.
+    type: "KineticModel"
+    description_scope: "METHOD"
+    data_sources:
+      - source_name: >-
+          laboratory experiments exposing fathead minnows to fadrozole
+          hydrochloride (CAS 102676-31-3)
+        role: "MODEL_BUILDING"
+        endpoints_measured:
+          - "plasma 17beta-estradiol"
+          - "plasma vitellogenin"
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        population_stratum: "female"
+        substances_tested: ["fadrozole"]
+    references:
+      - id: "PMID:28355063"
+        title: "Quantitative Adverse Outcome Pathways and Their Application to Predictive Toxicology"
+        authors:
+          - "Conolly RB"
+          - "Ankley GT"
+          - "Cheng W"
+          - "Mayo ML"
+          - "Miller DH"
+          - "Perkins EJ"
+          - "Villeneuve DL"
+          - "Watanabe KH"
+        journal: "Environmental Science & Technology"
+        year: 2017
+
+  - id: "kineticmodel:fathead-minnow-oocyte-growth-dynamics"
+    name: "Fathead minnow oocyte growth dynamics model (OGDM)"
+    description: >-
+      A model of the relationship between circulating plasma vitellogenin and
+      oocyte development and spawning. Measured or predicted plasma
+      vitellogenin concentrations are its input; oocyte growth is driven
+      primarily by absorption of vitellogenin into the oocyte following
+      first-order kinetics, while accounting for water and other molecules
+      that also contribute to growth, and spawning occurs when an oocyte
+      reaches a critical volume of 0.52 microlitres. Its predictions include
+      daily spawning, from which average fecundity, eggs per spawn and spawns
+      per female are calculated. Described here as Conolly et al. 2017
+      describe it.
+    type: "KineticModel"
+    description_scope: "METHOD"
+    computational_method: >-
+      First-order kinetics of vitellogenin absorption into the oocyte, with a
+      critical volume threshold for spawning; group spawning simulated over
+      600 runs of 150 groups of four females per treatment
+    data_sources:
+      - source_name: >-
+          measured or model-predicted plasma vitellogenin concentrations,
+          supplied in the assembled quantitative AOP by the HPG axis model
+        role: "PREDICTION_INPUT"
+        endpoints_measured: ["plasma vitellogenin"]
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        population_stratum: "female"
+    references:
+      - id: "PMID:28355063"
+        title: "Quantitative Adverse Outcome Pathways and Their Application to Predictive Toxicology"
+        authors:
+          - "Conolly RB"
+          - "Ankley GT"
+          - "Cheng W"
+          - "Mayo ML"
+          - "Miller DH"
+          - "Perkins EJ"
+          - "Villeneuve DL"
+          - "Watanabe KH"
+        journal: "Environmental Science & Technology"
+        year: 2017
+
+  - id: "qaop:aromatase-inhibition-population-decline-conolly"
+    name: "Fathead minnow quantitative AOP for aromatase inhibition leading to population decline"
+    description: >-
+      A quantitative adverse outcome pathway linking inhibition of cytochrome
+      P450 19A aromatase, the molecular initiating event, to population-level
+      decreases in the fathead minnow, assembled from three independently
+      developed computational models coupled together: the
+      hypothalamic-pituitary-gonadal axis model, which predicts plasma
+      vitellogenin as a function of aromatase inhibition; the oocyte growth
+      dynamics model, which takes plasma vitellogenin and predicts fecundity;
+      and a density-dependent logistic matrix population model, which takes
+      fecundity and predicts population trajectories. It was developed from
+      experiments with fathead minnows exposed to fadrozole, and the paper
+      shows how a toxic equivalence calculation lets it predict the effects
+      of a second, untested aromatase inhibitor, iprodione.
+    type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
+    aop: "aop:25"
+    qaop_type: "MECHANISTIC"
+    component_models:
+      - "kineticmodel:fathead-minnow-hpg-axis"
+      - "kineticmodel:fathead-minnow-oocyte-growth-dynamics"
+      - "populationmodel:fathead-minnow-density-dependent-logistic-matrix"
+    prediction_species:
+      - id: "NCBITaxon:90988"
+        name: "Pimephales promelas"
+    data_sources:
+      - source_name: "experiments with fathead minnows exposed to fadrozole"
+        role: "MODEL_BUILDING"
+        endpoints_measured:
+          - "aromatase activity"
+          - "plasma 17beta-estradiol"
+          - "plasma vitellogenin"
+          - "fecundity"
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        substances_tested: ["fadrozole"]
+    prediction_scope: >-
+      Quantitative, dose-response and time-course predictions along the
+      pathway, to support regulatory decision-making. Applying it to a
+      chemical it was not built on means adjusting for that chemical's
+      relative potency at the molecular initiating event and for the
+      absorption, distribution, metabolism and elimination properties that
+      decide how much of it reaches the target; the paper demonstrates this
+      for iprodione through a toxic equivalence calculation. Its authors note
+      that developing a model of this kind is resource-intensive, and that
+      the predictions may justify the cost only for some regulatory
+      applications.
+    references:
+      - id: "PMID:28355063"
+        title: "Quantitative Adverse Outcome Pathways and Their Application to Predictive Toxicology"
+        authors:
+          - "Conolly RB"
+          - "Ankley GT"
+          - "Cheng W"
+          - "Mayo ML"
+          - "Miller DH"
+          - "Perkins EJ"
+          - "Villeneuve DL"
+          - "Watanabe KH"
+        journal: "Environmental Science & Technology"
+        year: 2017
