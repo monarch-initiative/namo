@@ -1258,6 +1258,20 @@ classes:
         The quantified link, not the pathway's claim that the link exists.
         AOP-Wiki's own account of a key event relationship is a hypothesis,
         and citing its identifier here does not endorse it.
+      - >-
+        The two key events need not be adjacent in the pathway. Foran et al.
+        2019 quantified three of their four modules between non-adjacent key
+        events, because data measured in one species, tissue and exposure
+        could not be found for each adjacent pair. Where the pair spans
+        several key events, key_event_relationship is left empty unless
+        AOP-Wiki carries a non-adjacent relationship for it.
+      - >-
+        A quantitative key event relationship is chemical-agnostic in
+        principle: it relates two biological events, so it can be used for
+        chemicals other than those its data came from. The chemicals behind
+        it are recorded on its data_sources, not as a restriction on the
+        relationship. Species is the harder limit; a relationship quantified
+        in one species has to be extrapolated to another.
     structured_aliases:
       qKER:
         literal_form: qKER
@@ -1266,6 +1280,10 @@ classes:
         literal_form: quantitative key event relationship
         source: https://doi.org/10.14573/altex.1810181
     alt_descriptions:
+      https://doi.org/10.1002/etc.4505:
+        description: >-
+          a quantitative KER as a construct that models a single
+          dose/response-response relationship
       https://doi.org/10.14573/altex.1810181:
         description: >-
           For each pair of KEs, a quantitative KE relationship (KER) can be
@@ -1352,7 +1370,17 @@ classes:
           A quantitative adverse outcome pathway (qAOP) consists of one or
           more biologically based, computational models describing key event
           relationships linking a molecular initiating event (MIE) to an
-          adverse outcome.
+          adverse outcome. However, one attribute of qAOPs that differentiates
+          them from other types of biologically based models is that they
+          align, specifically, with KEs defined in an AOP. That is to say, the
+          model (or assembly of models) that makes up a qAOP is able to
+          provide a read-out of condition or state at each KE in the pathway.
+      https://doi.org/10.1002/etc.4505:
+        description: >-
+          we define a full qAOP model as any mathematical construct that
+          models the dose-response or response-response relationships of all
+          KERs described in an AOP, a partial qAOP as a construct that models
+          the dose/response-response relationships of more than one KER
       https://doi.org/10.1007/s00204-020-02774-7:
         description: >-
           Therefore, whilst the first type of qAOP can be regarded as an
@@ -1371,6 +1399,12 @@ classes:
         range: QAOPTypeEnum
         description: >-
           Which of the three published kinds of quantitative AOP this is.
+      coverage:
+        range: QAOPCoverageEnum
+        description: >-
+          How much of the pathway the model quantifies. A construct that
+          models a single relationship is not a quantitative AOP at all, but a
+          QuantitativeKERModel.
       quantitative_kers:
         range: QuantitativeKERModel
         multivalued: true
@@ -3039,13 +3073,25 @@ enums:
 
   ResponseRelationshipTypeEnum:
     description: >-
-      The form of a quantified relationship between two key events. The
-      function relates the two key events to each other; the stressor's dose
-      is not a variable in it, which is what separates it from a dose-response
-      relationship. The first four values and OTHER are those of the enum of
-      the same name in the AOP Evidence Model schema
-      (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the
-      second form Foran et al. 2019 give, which that enum has no value for.
+      The form of a quantified relationship between two key events: the shape
+      of the function that gives the downstream key event from the upstream
+      one. LINEAR, EXPONENTIAL, SIGMOIDAL, THRESHOLD and OTHER are the values
+      of the enum of the same name in the AOP Evidence Model schema
+      (EHS-Data-Standards/linkml-aop). CONDITIONAL_PROBABILITY_MATRIX and
+      QUADRATIC and POWER are added because published quantitative key event
+      relationships take those forms and that enum has a value for none of
+      them: Foran et al. 2019 name the probability matrix as the alternative
+      to a response-response function and fitted a quadratic for one of their
+      four modules, and two of the seven equations Yao et al. 2025 fitted are
+      power functions.
+    comments:
+      - >-
+        The AOP Evidence Model defines a response-response relationship as one
+        the stressor's dose is not a variable in. In practice the upstream
+        variable is sometimes the stressor's concentration, used as a proxy
+        for a molecular initiating event that cannot be measured directly, as
+        in two of Foran et al. 2019's modules. Where that is so, say it in
+        response_relationship rather than leaving the form unrecorded.
     permissible_values:
       LINEAR:
         description: >-
@@ -3060,6 +3106,14 @@ enums:
           The downstream key event changes little at low levels of change in
           the upstream key event, steeply across a middle range, and levels
           off at a maximum, as in a Hill or logistic function.
+      QUADRATIC:
+        description: >-
+          The downstream key event follows a second-order polynomial in the
+          upstream key event.
+      POWER:
+        description: >-
+          The downstream key event follows the upstream key event raised to a
+          fitted exponent.
       THRESHOLD:
         description: >-
           The downstream key event does not change until the change in the
@@ -3095,3 +3149,18 @@ enums:
         description: >-
           A model of the biology of the pathway, typically a system of rate
           equations or a set of fitted response-response functions.
+
+  QAOPCoverageEnum:
+    description: >-
+      How much of an adverse outcome pathway a quantitative AOP model covers,
+      as Perkins et al. 2019 divide it (doi:10.1002/etc.4505).
+    permissible_values:
+      FULL:
+        description: >-
+          Every key event relationship the AOP describes is quantified.
+      PARTIAL:
+        description: >-
+          More than one key event relationship is quantified, but not all of
+          them. A model that reaches the adverse outcome by quantifying
+          relationships between non-adjacent key events, skipping the
+          relationships in between, is partial.

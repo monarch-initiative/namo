@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T22:14:06
+# Generation date: 2026-12-11T22:51:04
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1791,6 +1791,7 @@ class QuantitativeAOPModel(InSilicoModel):
     id: Union[str, QuantitativeAOPModelId] = None
     aop: Optional[Union[str, URIorCURIE]] = None
     qaop_type: Optional[Union[str, "QAOPTypeEnum"]] = None
+    coverage: Optional[Union[str, "QAOPCoverageEnum"]] = None
     quantitative_kers: Optional[Union[Union[str, QuantitativeKERModelId], list[Union[str, QuantitativeKERModelId]]]] = empty_list()
     component_models: Optional[Union[Union[str, InSilicoModelId], list[Union[str, InSilicoModelId]]]] = empty_list()
     prediction_species: Optional[Union[dict[Union[str, OrganismTaxonId], Union[dict, "OrganismTaxon"]], list[Union[dict, "OrganismTaxon"]]]] = empty_dict()
@@ -1806,6 +1807,9 @@ class QuantitativeAOPModel(InSilicoModel):
 
         if self.qaop_type is not None and not isinstance(self.qaop_type, QAOPTypeEnum):
             self.qaop_type = QAOPTypeEnum(self.qaop_type)
+
+        if self.coverage is not None and not isinstance(self.coverage, QAOPCoverageEnum):
+            self.coverage = QAOPCoverageEnum(self.coverage)
 
         if not isinstance(self.quantitative_kers, list):
             self.quantitative_kers = [self.quantitative_kers] if self.quantitative_kers is not None else []
@@ -3992,11 +3996,13 @@ class DataSourceRoleEnum(EnumDefinitionImpl):
 
 class ResponseRelationshipTypeEnum(EnumDefinitionImpl):
     """
-    The form of a quantified relationship between two key events. The function relates the two key events to each
-    other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship.
-    The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema
-    (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which
-    that enum has no value for.
+    The form of a quantified relationship between two key events: the shape of the function that gives the downstream
+    key event from the upstream one. LINEAR, EXPONENTIAL, SIGMOIDAL, THRESHOLD and OTHER are the values of the enum of
+    the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop). CONDITIONAL_PROBABILITY_MATRIX and
+    QUADRATIC and POWER are added because published quantitative key event relationships take those forms and that
+    enum has a value for none of them: Foran et al. 2019 name the probability matrix as the alternative to a
+    response-response function and fitted a quadratic for one of their four modules, and two of the seven equations
+    Yao et al. 2025 fitted are power functions.
     """
     LINEAR = PermissibleValue(
         text="LINEAR",
@@ -4007,6 +4013,12 @@ class ResponseRelationshipTypeEnum(EnumDefinitionImpl):
     SIGMOIDAL = PermissibleValue(
         text="SIGMOIDAL",
         description="""The downstream key event changes little at low levels of change in the upstream key event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.""")
+    QUADRATIC = PermissibleValue(
+        text="QUADRATIC",
+        description="The downstream key event follows a second-order polynomial in the upstream key event.")
+    POWER = PermissibleValue(
+        text="POWER",
+        description="The downstream key event follows the upstream key event raised to a fitted exponent.")
     THRESHOLD = PermissibleValue(
         text="THRESHOLD",
         description="""The downstream key event does not change until the change in the upstream key event exceeds a threshold.""")
@@ -4019,7 +4031,7 @@ class ResponseRelationshipTypeEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="ResponseRelationshipTypeEnum",
-        description="""The form of a quantified relationship between two key events. The function relates the two key events to each other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship. The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which that enum has no value for.""",
+        description="""The form of a quantified relationship between two key events: the shape of the function that gives the downstream key event from the upstream one. LINEAR, EXPONENTIAL, SIGMOIDAL, THRESHOLD and OTHER are the values of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop). CONDITIONAL_PROBABILITY_MATRIX and QUADRATIC and POWER are added because published quantitative key event relationships take those forms and that enum has a value for none of them: Foran et al. 2019 name the probability matrix as the alternative to a response-response function and fitted a quadratic for one of their four modules, and two of the seven equations Yao et al. 2025 fitted are power functions.""",
     )
 
 class QAOPTypeEnum(EnumDefinitionImpl):
@@ -4041,6 +4053,23 @@ class QAOPTypeEnum(EnumDefinitionImpl):
     _defn = EnumDefinition(
         name="QAOPTypeEnum",
         description="""Which of the three kinds of quantitative AOP a model is, as Spinu et al. 2020 found them in the literature (doi:10.1007/s00204-020-02774-7). The first is not a mathematical model; the second and third are, and differ in the modelling approach.""",
+    )
+
+class QAOPCoverageEnum(EnumDefinitionImpl):
+    """
+    How much of an adverse outcome pathway a quantitative AOP model covers, as Perkins et al. 2019 divide it
+    (doi:10.1002/etc.4505).
+    """
+    FULL = PermissibleValue(
+        text="FULL",
+        description="Every key event relationship the AOP describes is quantified.")
+    PARTIAL = PermissibleValue(
+        text="PARTIAL",
+        description="""More than one key event relationship is quantified, but not all of them. A model that reaches the adverse outcome by quantifying relationships between non-adjacent key events, skipping the relationships in between, is partial.""")
+
+    _defn = EnumDefinition(
+        name="QAOPCoverageEnum",
+        description="""How much of an adverse outcome pathway a quantitative AOP model covers, as Perkins et al. 2019 divide it (doi:10.1002/etc.4505).""",
     )
 
 # Slots
@@ -4313,6 +4342,9 @@ slots.quantitativeAOPModel__aop = Slot(uri=NAMO.aop, name="quantitativeAOPModel_
 
 slots.quantitativeAOPModel__qaop_type = Slot(uri=NAMO.qaop_type, name="quantitativeAOPModel__qaop_type", curie=NAMO.curie('qaop_type'),
                    model_uri=NAMO.quantitativeAOPModel__qaop_type, domain=None, range=Optional[Union[str, "QAOPTypeEnum"]])
+
+slots.quantitativeAOPModel__coverage = Slot(uri=NAMO.coverage, name="quantitativeAOPModel__coverage", curie=NAMO.curie('coverage'),
+                   model_uri=NAMO.quantitativeAOPModel__coverage, domain=None, range=Optional[Union[str, "QAOPCoverageEnum"]])
 
 slots.quantitativeAOPModel__quantitative_kers = Slot(uri=NAMO.quantitative_kers, name="quantitativeAOPModel__quantitative_kers", curie=NAMO.curie('quantitative_kers'),
                    model_uri=NAMO.quantitativeAOPModel__quantitative_kers, domain=None, range=Optional[Union[Union[str, QuantitativeKERModelId], list[Union[str, QuantitativeKERModelId]]]])

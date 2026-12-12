@@ -1201,7 +1201,7 @@ class DataSourceRoleEnum(str, Enum):
 
 class ResponseRelationshipTypeEnum(str, Enum):
     """
-    The form of a quantified relationship between two key events. The function relates the two key events to each other; the stressor's dose is not a variable in it, which is what separates it from a dose-response relationship. The first four values and OTHER are those of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop); CONDITIONAL_PROBABILITY_MATRIX is the second form Foran et al. 2019 give, which that enum has no value for.
+    The form of a quantified relationship between two key events: the shape of the function that gives the downstream key event from the upstream one. LINEAR, EXPONENTIAL, SIGMOIDAL, THRESHOLD and OTHER are the values of the enum of the same name in the AOP Evidence Model schema (EHS-Data-Standards/linkml-aop). CONDITIONAL_PROBABILITY_MATRIX and QUADRATIC and POWER are added because published quantitative key event relationships take those forms and that enum has a value for none of them: Foran et al. 2019 name the probability matrix as the alternative to a response-response function and fitted a quadratic for one of their four modules, and two of the seven equations Yao et al. 2025 fitted are power functions.
     """
     LINEAR = "LINEAR"
     """
@@ -1214,6 +1214,14 @@ class ResponseRelationshipTypeEnum(str, Enum):
     SIGMOIDAL = "SIGMOIDAL"
     """
     The downstream key event changes little at low levels of change in the upstream key event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.
+    """
+    QUADRATIC = "QUADRATIC"
+    """
+    The downstream key event follows a second-order polynomial in the upstream key event.
+    """
+    POWER = "POWER"
+    """
+    The downstream key event follows the upstream key event raised to a fitted exponent.
     """
     THRESHOLD = "THRESHOLD"
     """
@@ -1244,6 +1252,20 @@ class QAOPTypeEnum(str, Enum):
     MECHANISTIC = "MECHANISTIC"
     """
     A model of the biology of the pathway, typically a system of rate equations or a set of fitted response-response functions.
+    """
+
+
+class QAOPCoverageEnum(str, Enum):
+    """
+    How much of an adverse outcome pathway a quantitative AOP model covers, as Perkins et al. 2019 divide it (doi:10.1002/etc.4505).
+    """
+    FULL = "FULL"
+    """
+    Every key event relationship the AOP describes is quantified.
+    """
+    PARTIAL = "PARTIAL"
+    """
+    More than one key event relationship is quantified, but not all of them. A model that reaches the adverse outcome by quantifying relationships between non-adjacent key events, skipping the relationships in between, is partial.
     """
 
 
@@ -2672,7 +2694,20 @@ class QuantitativeKERModel(InSilicoModel):
     """
     The quantified relationship between one pair of key events of an adverse outcome pathway: a function that gives the state of the downstream key event from the state of the upstream one, as a response-response function or a conditional probability matrix. The stressor's dose is not a variable in it. Its data_sources name the model systems the measurements came from. A simple fitted function is held by this record itself; where the link is carried by a larger model, such as a system of rate equations or a Bayesian network, implemented_by points at that model's record and the mathematics stays there. Example: a linear regression relating plasma vitellogenin to cumulative fecundity in fathead minnow.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.14573/altex.1810181': {'description': 'For '
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1002/etc.4505': {'description': 'a '
+                                                                                  'quantitative '
+                                                                                  'KER '
+                                                                                  'as '
+                                                                                  'a '
+                                                                                  'construct '
+                                                                                  'that '
+                                                                                  'models '
+                                                                                  'a '
+                                                                                  'single '
+                                                                                  'dose/response-response '
+                                                                                  'relationship',
+                                                                   'source': 'https://doi.org/10.1002/etc.4505'},
+                              'https://doi.org/10.14573/altex.1810181': {'description': 'For '
                                                                                         'each '
                                                                                         'pair '
                                                                                         'of '
@@ -2717,8 +2752,21 @@ class QuantitativeKERModel(InSilicoModel):
                       'cross-species extension replaces some links and keeps others.',
                       "The quantified link, not the pathway's claim that the link "
                       "exists. AOP-Wiki's own account of a key event relationship is a "
-                      'hypothesis, and citing its identifier here does not endorse '
-                      'it.'],
+                      'hypothesis, and citing its identifier here does not endorse it.',
+                      'The two key events need not be adjacent in the pathway. Foran '
+                      'et al. 2019 quantified three of their four modules between '
+                      'non-adjacent key events, because data measured in one species, '
+                      'tissue and exposure could not be found for each adjacent pair. '
+                      'Where the pair spans several key events, key_event_relationship '
+                      'is left empty unless AOP-Wiki carries a non-adjacent '
+                      'relationship for it.',
+                      'A quantitative key event relationship is chemical-agnostic in '
+                      'principle: it relates two biological events, so it can be used '
+                      'for chemicals other than those its data came from. The '
+                      'chemicals behind it are recorded on its data_sources, not as a '
+                      'restriction on the relationship. Species is the harder limit; a '
+                      'relationship quantified in one species has to be extrapolated '
+                      'to another.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://github.com/EHS-Data-Standards/linkml-aop'],
          'structured_aliases': [{'literal_form': 'qKER',
@@ -2757,7 +2805,48 @@ class QuantitativeAOPModel(InSilicoModel):
     """
     A quantitative adverse outcome pathway (qAOP): an assembly of quantitative key event relationships, and of the models that implement them, covering an adverse outcome pathway so that a later key event or the adverse outcome can be predicted from an earlier one and points of departure estimated along the way. What distinguishes it is not its mathematics, which may be regression, a Bayesian network or a system of rate equations, but that its parts align with the key events an AOP defines, and that each part traces to the model systems whose measurements quantified it.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1007/s00204-020-02774-7': {'description': 'Therefore, '
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1002/etc.4505': {'description': 'we '
+                                                                                  'define '
+                                                                                  'a '
+                                                                                  'full '
+                                                                                  'qAOP '
+                                                                                  'model '
+                                                                                  'as '
+                                                                                  'any '
+                                                                                  'mathematical '
+                                                                                  'construct '
+                                                                                  'that '
+                                                                                  'models '
+                                                                                  'the '
+                                                                                  'dose-response '
+                                                                                  'or '
+                                                                                  'response-response '
+                                                                                  'relationships '
+                                                                                  'of '
+                                                                                  'all '
+                                                                                  'KERs '
+                                                                                  'described '
+                                                                                  'in '
+                                                                                  'an '
+                                                                                  'AOP, '
+                                                                                  'a '
+                                                                                  'partial '
+                                                                                  'qAOP '
+                                                                                  'as '
+                                                                                  'a '
+                                                                                  'construct '
+                                                                                  'that '
+                                                                                  'models '
+                                                                                  'the '
+                                                                                  'dose/response-response '
+                                                                                  'relationships '
+                                                                                  'of '
+                                                                                  'more '
+                                                                                  'than '
+                                                                                  'one '
+                                                                                  'KER',
+                                                                   'source': 'https://doi.org/10.1002/etc.4505'},
+                              'https://doi.org/10.1007/s00204-020-02774-7': {'description': 'Therefore, '
                                                                                             'whilst '
                                                                                             'the '
                                                                                             'first '
@@ -2824,7 +2913,64 @@ class QuantitativeAOPModel(InSilicoModel):
                                                                                          'to '
                                                                                          'an '
                                                                                          'adverse '
-                                                                                         'outcome.',
+                                                                                         'outcome. '
+                                                                                         'However, '
+                                                                                         'one '
+                                                                                         'attribute '
+                                                                                         'of '
+                                                                                         'qAOPs '
+                                                                                         'that '
+                                                                                         'differentiates '
+                                                                                         'them '
+                                                                                         'from '
+                                                                                         'other '
+                                                                                         'types '
+                                                                                         'of '
+                                                                                         'biologically '
+                                                                                         'based '
+                                                                                         'models '
+                                                                                         'is '
+                                                                                         'that '
+                                                                                         'they '
+                                                                                         'align, '
+                                                                                         'specifically, '
+                                                                                         'with '
+                                                                                         'KEs '
+                                                                                         'defined '
+                                                                                         'in '
+                                                                                         'an '
+                                                                                         'AOP. '
+                                                                                         'That '
+                                                                                         'is '
+                                                                                         'to '
+                                                                                         'say, '
+                                                                                         'the '
+                                                                                         'model '
+                                                                                         '(or '
+                                                                                         'assembly '
+                                                                                         'of '
+                                                                                         'models) '
+                                                                                         'that '
+                                                                                         'makes '
+                                                                                         'up '
+                                                                                         'a '
+                                                                                         'qAOP '
+                                                                                         'is '
+                                                                                         'able '
+                                                                                         'to '
+                                                                                         'provide '
+                                                                                         'a '
+                                                                                         'read-out '
+                                                                                         'of '
+                                                                                         'condition '
+                                                                                         'or '
+                                                                                         'state '
+                                                                                         'at '
+                                                                                         'each '
+                                                                                         'KE '
+                                                                                         'in '
+                                                                                         'the '
+                                                                                         'pathway.',
                                                                           'source': 'https://doi.org/10.1021/acs.est.6b06230'}},
          'comments': ['The parts keep their own classes. A quantitative AOP assembled '
                       'from ordinary differential equation models is an assembly of '
@@ -2847,6 +2993,7 @@ class QuantitativeAOPModel(InSilicoModel):
 
     aop: Optional[str] = Field(default=None, description="""The adverse outcome pathway the model quantifies, as an AOP-Wiki id, e.g. aop:25. The id says which pathway the model's authors worked from; it does not assert that AOP-Wiki's account of the pathway is correct.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
     qaop_type: Optional[QAOPTypeEnum] = Field(default=None, description="""Which of the three published kinds of quantitative AOP this is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
+    coverage: Optional[QAOPCoverageEnum] = Field(default=None, description="""How much of the pathway the model quantifies. A construct that models a single relationship is not a quantitative AOP at all, but a QuantitativeKERModel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
     quantitative_kers: Optional[list[str]] = Field(default=None, description="""The ids of the quantitative key event relationships the model is assembled from. Each is a record of its own, so two quantitative AOP models can share one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
     component_models: Optional[list[str]] = Field(default=None, description="""The ids of models the quantitative AOP assembles that are not tied to a single key event relationship, such as one system of rate equations spanning several key events, or a Bayesian network over the whole pathway. A model reached through a quantitative key event relationship's implemented_by is not repeated here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['QuantitativeAOPModel']} })
     prediction_species: Optional[list[OrganismTaxon]] = Field(default=None, description="""The species the model makes predictions for. This can differ from the species its data were measured in, which is recorded on each entry of data_sources, as when a model quantified in one species is extended to another.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',

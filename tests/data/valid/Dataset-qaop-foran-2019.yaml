@@ -1,0 +1,252 @@
+# The worked case for the qAOP design (monarch-initiative/namo#82): Foran et
+# al. 2019, "A modular approach for assembly of quantitative adverse outcome
+# pathways", ALTEX 36(3):353-362, doi:10.14573/altex.1810181. Open access,
+# CC BY; written from the full text.
+#
+# This is the example the two classes were shaped around, because the paper
+# builds a quantitative AOP exactly as an assembly: four quantitative key event
+# relationships, each a response-response function fitted to data from a named
+# published study, chained so that a change at the molecular initiating event
+# is carried to a population outcome. In the authors' words, "Here we describe
+# an approach to develop qKER modules that can be chained together to develop
+# qAOP models that can be used in a screening or prioritization context."
+#
+# Four things in it that the design has to hold, and now does:
+#
+#   - Three of the four modules relate NON-ADJACENT key events, because data
+#     "resulting from similar exposure, species and tissues, for each key
+#     event could not be found". Only two of the four carry an AOP-Wiki
+#     relationship id; the rest leave `key_event_relationship` empty.
+#   - The forms differ per module: quadratic, Hill, Hill, and a set of
+#     population trajectory curves. `response_relationship_type` is per qKER,
+#     not per qAOP.
+#   - The last module's data come from ANOTHER in silico model (Miller et al.
+#     2007's fathead minnow population model), not from an experiment. That is
+#     what `data_sources` is for, and the record also shows the gap it hits:
+#     NAMO has no class for an ecological population model, so that source has
+#     no record to point `source_model` at.
+#   - By Perkins et al. 2019's division the model is a PARTIAL qAOP: it
+#     reaches the adverse outcome, but skips key event relationships on the
+#     way.
+#
+# The data sources are published studies rather than model systems with
+# records here, so each is named with `source_name` and its paper is cited on
+# the qKER. Whether `data_sources` should be able to range to a Study as well
+# as a ModelSystem is worth raising; see monarch-initiative/namo#82.
+model_systems:
+  - id: "qker:aromatase-activity-to-plasma-e2-fathead-minnow"
+    name: "Aromatase activity to plasma 17beta-estradiol, fathead minnow"
+    description: >-
+      A response-response function relating relative plasma 17beta-estradiol
+      concentration to relative aromatase activity in female fathead minnows,
+      fitted to data from a study of aromatase-inhibiting chemicals. The key
+      events are not adjacent: the pathway runs through ovarian production of
+      17beta-estradiol, for which matching data were not available. The
+      authors are explicit that the fit rests on two data points, "which is
+      insufficient to plot an R-R relationship", so the curve "serves only as
+      an example relationship".
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "aromatase activity (the molecular initiating event)"
+      key_event: "aop.events:36"
+    downstream_key_event:
+      name: "plasma E2 concentration (their KE #2)"
+      key_event: "aop.events:219"
+    response_relationship_type: "QUADRATIC"
+    response_relationship: >-
+      Best-fit quadratic function, plotted in Excel (the paper's Equation 1),
+      on relative values against the experimental control. Fitted to two data
+      points, so the authors present it as an example rather than an
+      established relationship.
+    computational_method: "Best-fit curve fitting to literature response-response data"
+    software_platform: "Microsoft Excel 2013"
+    data_sources:
+      - source_name: "Ankley et al., 2002, effects of aromatase inhibiting chemicals on female fathead minnows"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["aromatase activity", "plasma 17beta-estradiol concentration"]
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        population_stratum: "female"
+    references:
+      - id: "PMID:30662994"
+        title: "A modular approach for assembly of quantitative adverse outcome pathways"
+        authors: ["Foran CM", "Rycroft T", "Keisler J", "Perkins EJ", "Linkov I", "Garcia-Reyero N"]
+        journal: "ALTEX"
+        year: 2019
+
+  - id: "qker:plasma-e2-to-plasma-vtg-fathead-minnow"
+    name: "Plasma 17beta-estradiol to plasma vitellogenin, fathead minnow"
+    description: >-
+      A response-response function relating relative plasma vitellogenin
+      concentration to relative plasma 17beta-estradiol concentration in
+      female fathead minnows, fitted with the EPA's Benchmark Dose Software.
+      The Hill model had the lowest Akaike Information Criterion of the curves
+      tried. The key events are not adjacent: vitellogenin production in the
+      liver lies between them. AOP-Wiki carries a non-adjacent relationship
+      for this pair, which is the one cited here.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "plasma E2 concentration (their KE #2)"
+      key_event: "aop.events:219"
+    downstream_key_event:
+      name: "plasma Vtg concentration (their KE #4)"
+      key_event: "aop.events:221"
+    key_event_relationship: "aop.relationships:1386"
+    response_relationship_type: "SIGMOIDAL"
+    response_relationship: >-
+      Hill model (the paper's Equation 2), selected by lowest AIC, on values
+      relative to the experimental control. A given reduction in plasma
+      17beta-estradiol leads to a non-linear, sigmoidal reduction in plasma
+      vitellogenin.
+    computational_method: "Benchmark dose curve fitting, best model by Akaike Information Criterion"
+    software_platform: "US EPA Benchmark Dose Software (BMDS) version 2.6.0"
+    data_sources:
+      - source_name: "Ankley et al., 2008, sex steroid status and reproductive success of female fathead minnows"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["plasma 17beta-estradiol concentration", "plasma vitellogenin concentration"]
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        population_stratum: "female"
+    references:
+      - id: "PMID:30662994"
+        title: "A modular approach for assembly of quantitative adverse outcome pathways"
+        authors: ["Foran CM", "Rycroft T", "Keisler J", "Perkins EJ", "Linkov I", "Garcia-Reyero N"]
+        journal: "ALTEX"
+        year: 2019
+
+  - id: "qker:plasma-vtg-to-fecundity-fathead-minnow"
+    name: "Plasma vitellogenin to fecundity, fathead minnow"
+    description: >-
+      A response-response function relating relative fecundity, in eggs per
+      female per day, to relative plasma vitellogenin concentration in female
+      fathead minnows, from the same study as the module above, because
+      quantitative data for the two relationships in between -- plasma
+      vitellogenin to oocyte development, and oocyte development to fecundity
+      -- were unavailable. The curve is nearly linear although the fitted
+      model is a Hill model.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "plasma Vtg concentration (their KE #4)"
+      key_event: "aop.events:221"
+    downstream_key_event:
+      name: "fecundity (their KE #6)"
+      key_event: "aop.events:78"
+    response_relationship_type: "SIGMOIDAL"
+    response_relationship: >-
+      Hill model (the paper's Equation 3), selected by lowest AIC. The authors
+      note the curve "illustrates that a given reduction in plasma Vtg
+      concentration leads to a nearly-linear reduction in fecundity".
+    computational_method: "Benchmark dose curve fitting, best model by Akaike Information Criterion"
+    software_platform: "US EPA Benchmark Dose Software (BMDS) version 2.6.0"
+    data_sources:
+      - source_name: "Ankley et al., 2008, sex steroid status and reproductive success of female fathead minnows"
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["plasma vitellogenin concentration", "fecundity, eggs per female per day"]
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+        population_stratum: "female"
+    references:
+      - id: "PMID:30662994"
+        title: "A modular approach for assembly of quantitative adverse outcome pathways"
+        authors: ["Foran CM", "Rycroft T", "Keisler J", "Perkins EJ", "Linkov I", "Garcia-Reyero N"]
+        journal: "ALTEX"
+        year: 2019
+
+  - id: "qker:fecundity-to-population-fathead-minnow"
+    name: "Fecundity to population size, fathead minnow"
+    description: >-
+      The last module, and the one whose data are not empirical: no data
+      characterising the fecundity-to-population relationship were available,
+      so the module was taken from an existing in silico model that translates
+      changes in fathead minnow fecundity into population growth rate. It is a
+      family of population trajectories, relative population size as a
+      proportion of carrying capacity over time, under five scenarios running
+      from a 9% to a 100% reduction in fecundity, rather than a single fitted
+      curve.
+    type: "QuantitativeKERModel"
+    description_scope: "METHOD"
+    upstream_key_event:
+      name: "fecundity (their KE #6)"
+      key_event: "aop.events:78"
+    downstream_key_event:
+      name: "fish population (the adverse outcome)"
+      key_event: "aop.events:360"
+    key_event_relationship: "aop.relationships:94"
+    response_relationship_type: "OTHER"
+    response_relationship: >-
+      Not a fitted function but five modelled population trajectories, for
+      reductions in fecundity of 9%, 33%, 57%, 80% and 100%, giving relative
+      population size as a proportion of carrying capacity over time. A 57%
+      reduction in fecundity is projected to give an 80% reduction in
+      population size after five years.
+    data_sources:
+      - source_name: >-
+          Miller et al., 2007, a predictive model translating changes in
+          fathead minnow fecundity into alterations in population growth rate.
+          An in silico source, not an experiment; it has no record here
+          because NAMO has no class for an ecological population model, so
+          source_model is empty.
+        role: "MODEL_BUILDING"
+        endpoints_measured: ["relative population size as a proportion of carrying capacity"]
+        species:
+          id: "NCBITaxon:90988"
+          name: "Pimephales promelas"
+    references:
+      - id: "PMID:30662994"
+        title: "A modular approach for assembly of quantitative adverse outcome pathways"
+        authors: ["Foran CM", "Rycroft T", "Keisler J", "Perkins EJ", "Linkov I", "Garcia-Reyero N"]
+        journal: "ALTEX"
+        year: 2019
+
+  - id: "qaop:aromatase-inhibition-population-decline-foran"
+    name: "Modular quantitative AOP for aromatase inhibition leading to fathead minnow population decline"
+    description: >-
+      A quantitative adverse outcome pathway assembled from four modular
+      quantitative key event relationships, carrying a change at the molecular
+      initiating event along the pathway to a population outcome: a 25%
+      reduction in aromatase activity gives a 44% reduction in plasma
+      17beta-estradiol, a 53% reduction in plasma vitellogenin, a 57%
+      reduction in fecundity and an 80% reduction in population size after
+      five years. Its purpose is screening and prioritisation rather than high
+      biological fidelity; the authors describe the trade-off as foregoing
+      "the representations of biological complexity and dynamisms in the
+      systemic models in exchange for utilization of empirical data sets to
+      derive single node transitions". Its outcomes are reported as similar to
+      those of the linked systemic models of Conolly et al. 2017, which the
+      record qaop:aromatase-reproductive-dysfunction-fathead-minnow-conolly
+      describes.
+    type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
+    aop: "aop:25"
+    qaop_type: "MECHANISTIC"
+    coverage: "PARTIAL"
+    quantitative_kers:
+      - "qker:aromatase-activity-to-plasma-e2-fathead-minnow"
+      - "qker:plasma-e2-to-plasma-vtg-fathead-minnow"
+      - "qker:plasma-vtg-to-fecundity-fathead-minnow"
+      - "qker:fecundity-to-population-fathead-minnow"
+    prediction_species:
+      - id: "NCBITaxon:90988"
+        name: "Pimephales promelas"
+    prediction_scope: >-
+      Screening-level prediction of a population outcome from a measured or
+      estimated change at the molecular initiating event, for prioritising
+      chemicals rather than for assessment. Three of its four modules rest on
+      relationships between non-adjacent key events, one of them on two data
+      points, and no uncertainty is quantified: the authors state that because
+      select studies were used, "no attempt was made to quantify the
+      uncertainty in the relationships". The starting point has to be supplied
+      as an estimated reduction in aromatase activity, since the module chain
+      does not model the feedback that the systemic models represent.
+    references:
+      - id: "PMID:30662994"
+        title: "A modular approach for assembly of quantitative adverse outcome pathways"
+        authors: ["Foran CM", "Rycroft T", "Keisler J", "Perkins EJ", "Linkov I", "Garcia-Reyero N"]
+        journal: "ALTEX"
+        year: 2019
