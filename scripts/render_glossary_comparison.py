@@ -4,9 +4,10 @@ Usage: python scripts/render_glossary_comparison.py COMPARISON.md OUT.html
 
 The markdown file is the source of truth. This script turns it into the page
 the shared artifact is published from, and checks that every schema element
-named in the table's "NAMO element" and "In the registry" columns still exists
-in namo.yaml or, when a nams-registry checkout sits beside this repository, in
-its nam_records.yaml. It exits 1, after writing the page, if one does not.
+named in the table still exists. The "NAMO element" column is checked against
+namo.yaml. The "In the registry" column is checked against the registry's
+nam_records.yaml, and only when a nams-registry checkout sits beside this
+repository. The script exits 1, after writing the page, if an element is gone.
 """
 
 import html
@@ -79,38 +80,57 @@ def parse(lines: list[str]) -> tuple[str, list[str], list[dict]]:
     return title, blocks, rows
 
 
+def load(path: Path) -> dict:
+    """Return a schema's classes and enums under one name each."""
+    schema = yaml.safe_load(path.read_text())
+    return {**(schema.get("classes") or {}), **(schema.get("enums") or {})}
+
+
+def has(elements: dict, name: str, member: str) -> bool:
+    element = elements.get(name)
+    if element is None:
+        return False
+    return (
+        not member
+        or member in (element.get("attributes") or {})
+        or member in (element.get("slots") or [])
+        or member in (element.get("permissible_values") or {})
+    )
+
+
 def missing_elements(rows: list[dict]) -> list[str]:
-    classes, enums = {}, {}
-    for path in (SCHEMA, REGISTRY_SCHEMA):
-        if not path.exists():
-            print(f"skipped, not found: {path}", file=sys.stderr)
-            continue
-        schema = yaml.safe_load(path.read_text())
-        classes.update(schema["classes"])
-        enums.update(schema["enums"])
+    """Check each column against its own schema and name the schema that lacks an element.
+
+    The "NAMO element" column is checked against namo.yaml alone. The "In the
+    registry" column is checked against the registry's nam_records.yaml and
+    then against namo.yaml, because registry records are typed with NAMO
+    classes; it is not checked at all when no registry checkout is found.
+    """
+    namo = load(SCHEMA)
+    columns = [("NAMO element", [("namo.yaml", namo)])]
+    if REGISTRY_SCHEMA.exists():
+        registry = load(REGISTRY_SCHEMA)
+        columns.append(
+            ("In the registry", [("nam_records.yaml", registry), ("namo.yaml", namo)])
+        )
+    else:
+        print(
+            f'"In the registry" column not checked, no schema at {REGISTRY_SCHEMA}',
+            file=sys.stderr,
+        )
     missing = []
     for row in rows:
-        for name, member in ELEMENT.findall(
-            row["NAMO element"] + " " + row["In the registry"]
-        ):
-            if name in classes:
-                cls = classes[name]
-                found = (
-                    not member
-                    or member in (cls.get("attributes") or {})
-                    or member in (cls.get("slots") or [])
-                )
-            elif name in enums:
-                found = not member or member in (
-                    enums[name].get("permissible_values") or {}
-                )
-            else:
+        for column, schemas in columns:
+            for name, member in ELEMENT.findall(row[column]):
                 # A bare upper-case token is an enum value quoted on its own, e.g. `METHOD`.
-                found = not member and name.isupper()
-            if not found:
-                missing.append(
-                    f"{row['Glossary term']}: {name}{'.' + member if member else ''}"
-                )
+                if not member and name.isupper():
+                    continue
+                if not any(has(elements, name, member) for _, elements in schemas):
+                    element = name + ("." + member if member else "")
+                    where = " or ".join(label for label, _ in schemas)
+                    missing.append(
+                        f"not in {where}: {element} ({row['Glossary term']})"
+                    )
     return missing
 
 
@@ -254,7 +274,7 @@ def main() -> int:
     out.write_text(page.replace("__ROWS__", json.dumps(data).replace("</", "<\\/")))
     missing = missing_elements(rows)
     for m in missing:
-        print(f"not in namo.yaml: {m}", file=sys.stderr)
+        print(m, file=sys.stderr)
     print(f"{len(rows)} terms -> {out}")
     return 1 if missing else 0
 

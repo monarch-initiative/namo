@@ -118,4 +118,4 @@ Edit the table when the glossary, the NAMO schema or the registry changes: one r
 python scripts/render_glossary_comparison.py docs/background/ncac-glossary-comparison.md OUT.html
 ```
 
-The script writes the HTML page the shared artifact is published from. It also checks every class, slot and enum value named in the **NAMO element** and **In the registry** columns against `src/namo/schema/namo.yaml` and, when a `nams-registry` checkout sits beside this repository, against its `nam_records.yaml`. It fails if one no longer exists. It does not recount registry records.
+The script writes the HTML page the shared artifact is published from. It also checks the classes, slots and enum values the table names, and fails if one no longer exists. The **NAMO element** column is checked against `src/namo/schema/namo.yaml`. The **In the registry** column is checked against the registry's `nam_records.yaml`, and only when a `nams-registry` checkout sits beside this repository; without one the script says the column was not checked and does not fail. It does not recount registry records.
