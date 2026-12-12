@@ -1239,8 +1239,13 @@ classes:
       The quantified relationship between one pair of key events of an adverse
       outcome pathway: a function that gives the state of the downstream key
       event from the state of the upstream one, as a response-response
-      function or a conditional probability matrix. The stressor's dose is not
-      a variable in it. Its data_sources name the model systems the
+      function or a conditional probability matrix. Its upstream variable is
+      normally the state of the upstream key event itself; where that event
+      cannot be measured directly, the stressor's dose or concentration is
+      sometimes used as a proxy for it, which the dose/response-response
+      definition of Perkins et al. 2019 admits and the comment on
+      ResponseRelationshipTypeEnum describes. Its data_sources name the model
+      systems the
       measurements came from. A simple fitted function is held by this record
       itself; where the link is carried by a larger model, such as a system of
       rate equations or a Bayesian network, implemented_by points at that

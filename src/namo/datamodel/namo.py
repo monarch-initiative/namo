@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T22:51:04
+# Generation date: 2026-12-12T11:09:02
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1722,11 +1722,13 @@ class QuantitativeKERModel(InSilicoModel):
     """
     The quantified relationship between one pair of key events of an adverse outcome pathway: a function that gives
     the state of the downstream key event from the state of the upstream one, as a response-response function or a
-    conditional probability matrix. The stressor's dose is not a variable in it. Its data_sources name the model
-    systems the measurements came from. A simple fitted function is held by this record itself; where the link is
-    carried by a larger model, such as a system of rate equations or a Bayesian network, implemented_by points at that
-    model's record and the mathematics stays there. Example: a linear regression relating plasma vitellogenin to
-    cumulative fecundity in fathead minnow.
+    conditional probability matrix. Its upstream variable is normally the state of the upstream key event itself;
+    where that event cannot be measured directly, the stressor's dose or concentration is sometimes used as a proxy
+    for it, which the dose/response-response definition of Perkins et al. 2019 admits and the comment on
+    ResponseRelationshipTypeEnum describes. Its data_sources name the model systems the measurements came from. A
+    simple fitted function is held by this record itself; where the link is carried by a larger model, such as a
+    system of rate equations or a Bayesian network, implemented_by points at that model's record and the mathematics
+    stays there. Example: a linear regression relating plasma vitellogenin to cumulative fecundity in fathead minnow.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
