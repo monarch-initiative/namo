@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-11T19:35:36
+# Generation date: 2026-12-11T19:35:51
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -3636,19 +3636,19 @@ class DigitalTwinScopeEnum(EnumDefinitionImpl):
 
     ORGAN = PermissibleValue(
         text="ORGAN",
-        description="Digital twin of a specific organ")
+        description="Digital twin of one organ of one individual")
     PATIENT = PermissibleValue(
         text="PATIENT",
-        description="Digital twin of an individual patient")
+        description="Digital twin of one individual patient as a whole")
     POPULATION = PermissibleValue(
         text="POPULATION",
         description="Digital twin representing a population")
     PATHWAY = PermissibleValue(
         text="PATHWAY",
-        description="Digital twin of biological pathways")
+        description="Digital twin of a biological pathway in one individual")
     DISEASE = PermissibleValue(
         text="DISEASE",
-        description="Digital twin of disease progression")
+        description="Digital twin of disease progression in one individual")
 
     _defn = EnumDefinition(
         name="DigitalTwinScopeEnum",

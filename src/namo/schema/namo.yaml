@@ -887,7 +887,8 @@ classes:
       updating is common but not required.
     comments:
       - >-
-        twin_scope still offers POPULATION, which this definition excludes.
+        Every twin_scope value is a part or aspect of one individual. The
+        POPULATION value is deprecated, as this definition excludes it.
     alt_descriptions:
       https://doi.org/10.1093/eurheartj/ehaa159:
         description: >-
@@ -899,7 +900,8 @@ classes:
       twin_scope:
         range: DigitalTwinScopeEnum
         description: >-
-          Scope of digital twin (organ, patient, population)
+          What part or aspect of the individual the digital twin represents
+          (an organ, the whole patient, a pathway or disease progression)
       real_time_data_sources:
         multivalued: true
         description: >-
@@ -2612,15 +2614,19 @@ enums:
   DigitalTwinScopeEnum:
     permissible_values:
       ORGAN:
-        description: Digital twin of a specific organ
+        description: Digital twin of one organ of one individual
       PATIENT:
-        description: Digital twin of an individual patient
+        description: Digital twin of one individual patient as a whole
       POPULATION:
         description: Digital twin representing a population
+        deprecated: >-
+          A DigitalTwin is a model of one individual, so a model representing
+          a population is not one. Record it as the kind of model it is, such
+          as a PBPKModel.
       PATHWAY:
-        description: Digital twin of biological pathways
+        description: Digital twin of a biological pathway in one individual
       DISEASE:
-        description: Digital twin of disease progression
+        description: Digital twin of disease progression in one individual
 
   MLAlgorithmEnum:
     permissible_values:

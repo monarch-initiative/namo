@@ -992,11 +992,11 @@ class PBPKCompartmentEnum(str, Enum):
 class DigitalTwinScopeEnum(str, Enum):
     ORGAN = "ORGAN"
     """
-    Digital twin of a specific organ
+    Digital twin of one organ of one individual
     """
     PATIENT = "PATIENT"
     """
-    Digital twin of an individual patient
+    Digital twin of one individual patient as a whole
     """
     POPULATION = "POPULATION"
     """
@@ -1004,11 +1004,11 @@ class DigitalTwinScopeEnum(str, Enum):
     """
     PATHWAY = "PATHWAY"
     """
-    Digital twin of biological pathways
+    Digital twin of a biological pathway in one individual
     """
     DISEASE = "DISEASE"
     """
-    Digital twin of disease progression
+    Digital twin of disease progression in one individual
     """
 
 
@@ -1979,11 +1979,12 @@ class DigitalTwin(InSilicoModel):
                                                                                            'statistical '
                                                                                            'models.',
                                                                             'source': 'https://doi.org/10.1093/eurheartj/ehaa159'}},
-         'comments': ['twin_scope still offers POPULATION, which this definition '
-                      'excludes.'],
+         'comments': ['Every twin_scope value is a part or aspect of one individual. '
+                      'The POPULATION value is deprecated, as this definition excludes '
+                      'it.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    twin_scope: Optional[DigitalTwinScopeEnum] = Field(default=None, description="""Scope of digital twin (organ, patient, population)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
+    twin_scope: Optional[DigitalTwinScopeEnum] = Field(default=None, description="""What part or aspect of the individual the digital twin represents (an organ, the whole patient, a pathway or disease progression)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     real_time_data_sources: Optional[list[str]] = Field(default=None, description="""Sources of real-time data for model updating""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     personalization_parameters: Optional[list[str]] = Field(default=None, description="""Parameters used for personalization (genetic, phenotypic, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
     update_frequency: Optional[str] = Field(default=None, description="""Frequency of model updates based on new data""", json_schema_extra = { "linkml_meta": {'domain_of': ['DigitalTwin']} })
