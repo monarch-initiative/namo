@@ -15,7 +15,7 @@ description: >-
   express uncertainty. Built and tested on 207 chemicals with full in vivo
   and in vitro data.
 type: "BayesianNetworkModel"
-biological_organization_level: "ORGAN"
+biological_organization_level: "SYSTEM"
 spatial_context: >-
   Skin sensitisation as a whole-organism outcome, inferred from in chemico and
   in vitro key event assays; no spatial structure is represented.
