@@ -964,13 +964,6 @@ classes:
         and excretion of a substance across body compartments is a PBPKModel;
         one that represents a metabolic network at genome scale is a
         MetabolicModel.
-    alt_descriptions:
-      https://doi.org/10.1126/sciadv.aeb3022:
-        description: >-
-          In contrast, kinetic models are based on differential equations
-          where the metabolite concentrations are the state variables, whose
-          dynamics are governed by kinetic rate laws describing the metabolic
-          fluxes as functions of the metabolite (and enzyme) concentrations
     see_also:
       - https://doi.org/10.15252/msb.20199110  # SBML Level 3
       - https://doi.org/10.1038/nbt1156  # MIRIAM
