@@ -72,9 +72,10 @@ description: |
     models of one or a few compartments that are not organs, with rate constants fitted to
     measured concentration time courses.
 
-  - **[Digital Twins](DigitalTwin.md)**: Models of one individual, such as one patient, built
-    or updated from that individual's own data. Continuous or real-time updating is common
-    but not required.
+  - **[Digital Twins](DigitalTwin.md)**: Models of one specific system, usually one patient or
+    one patient's organ but sometimes one experimental system such as a microphysiological
+    system, built or updated from that system's own data. Continuous or real-time updating is
+    common but not required.
 
   - **[Metabolic Models](MetabolicModel.md)**: Constraint-based models of metabolism, usually
     at genome scale, that predict steady-state fluxes, for example by flux balance analysis.
@@ -875,6 +876,9 @@ classes:
       - literal_form: PBBK model
         predicate: EXACT_SYNONYM
         source: https://doi.org/10.1787/d0de241f-en
+      - literal_form: digital twin
+        predicate: RELATED_SYNONYM
+        source: https://doi.org/10.3389/fphar.2025.1528748
     alt_descriptions:
       https://doi.org/10.1787/d0de241f-en:
         description: >-
@@ -912,15 +916,25 @@ classes:
   DigitalTwin:
     is_a: InSilicoModel
     description: >-
-      A computational model of one individual, such as one patient, that is
-      built or updated from that individual's own data, so that it represents
-      that individual rather than a typical member of a population. It may
-      combine mechanistic and statistical models. Continuous or real-time
-      updating is common but not required.
+      A computational model of one specific physical system that is built or
+      updated from that system's own data, so that it represents that system
+      rather than a typical member of a class of systems. The system is
+      usually one individual, such as one patient or one patient's organ, but
+      may be one experimental system, such as a microphysiological system,
+      whose own measurements the model is fitted to. It may combine
+      mechanistic and statistical models. Continuous or real-time updating is
+      common but not required.
     comments:
       - >-
-        Every twin_scope value is a part or aspect of one individual. The
-        POPULATION value is deprecated, as this definition excludes it.
+        Every twin_scope value is one specific system, or a part or aspect of
+        one. The POPULATION value is deprecated, as this definition excludes
+        it.
+      - >-
+        Papers also call a model of a typical patient or population a digital
+        twin, such as the whole-body PBPK model of pregnancy in
+        https://doi.org/10.3389/fphar.2025.1528748. Record such a model as the
+        kind of model it is; PBPKModel lists "digital twin" as a related
+        synonym.
     alt_descriptions:
       https://doi.org/10.1093/eurheartj/ehaa159:
         description: >-
@@ -932,8 +946,9 @@ classes:
       twin_scope:
         range: DigitalTwinScopeEnum
         description: >-
-          What part or aspect of the individual the digital twin represents
-          (an organ, the whole patient, a pathway or disease progression)
+          What specific system the digital twin represents (an organ of one
+          individual, the whole patient, a pathway or disease progression in
+          one individual, or one in vitro system)
       real_time_data_sources:
         multivalued: true
         description: >-
@@ -2659,6 +2674,10 @@ enums:
         description: Digital twin of a biological pathway in one individual
       DISEASE:
         description: Digital twin of disease progression in one individual
+      IN_VITRO_SYSTEM:
+        description: >-
+          Digital twin of one in vitro experimental system, such as a
+          microphysiological system, fitted to that system's own measurements
 
   MLAlgorithmEnum:
     permissible_values:
