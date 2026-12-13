@@ -54,3 +54,23 @@ jobs:
 
       - name: Run test suite
         run: just test
+
+      # `just test` regenerates the Python datamodels, docs/ and project/
+      # from the schema. A tracked file changed by anything other than a
+      # generation date means the committed generated files are out of step
+      # with the schema in this pull request.
+      #
+      # The check lives here, in the `test` job, because `test (3.13)` and
+      # `test (3.14)` are main's required status checks: that is what makes
+      # drift block a merge. It cannot live in the Claude review job, which
+      # is not a required check, skips forks and Dependabot, and needs a
+      # secret. The review reports drift too, but main requires zero
+      # approving reviews, so the review blocks nothing by itself.
+      - name: Check the generated files are in step with the schema
+        run: |
+          if ! git diff --exit-code -I 'Generation date'; then
+            echo "::error::just test changed the tracked files above, so" \
+              "the committed generated files are out of step with the" \
+              "schema. Run 'just test' and commit what it regenerates."
+            exit 1
+          fi
