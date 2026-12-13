@@ -58,11 +58,18 @@ jobs:
       - name: Run test suite
         run: just test
 
-      # `just test` regenerates the Python datamodels, docs/ and project/
-      # from the schema. A tracked file changed by anything other than a
-      # generation date, or a new file that is neither committed nor
-      # ignored, means the committed generated files are out of step with
-      # the schema in this pull request.
+      # `just test` regenerates the Python datamodels from the schema, in
+      # _test-python's gen-python. A change to src/namo/datamodel/ other
+      # than a generation date therefore means the committed datamodels are
+      # out of step with the schema in this pull request.
+      #
+      # Those two files are the whole of what this check can catch. The
+      # other generators write to ignored directories -- _test-schema's
+      # gen-project to tmp/, gen-project to project/, gen-doc to
+      # docs/elements/ and docs/schema/ -- and `just test` does not run
+      # gen-doc at all. The untracked half below is insurance rather than
+      # coverage of those directories: it fires only if a generator starts
+      # writing somewhere that is neither committed nor ignored.
       #
       # The check lives here, in the `test` job, because `test (3.13)` and
       # `test (3.14)` are main's required status checks: that is what makes

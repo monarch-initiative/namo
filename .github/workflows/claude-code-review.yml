@@ -14,11 +14,15 @@ on:  # yamllint disable-line rule:truthy
 
 permissions: {}
 
-# Runs for the same pull request go one after another, never side by side.
-# Each run dismisses the bot's approvals of commits other than its own, so
-# an older run that overlapped a newer one could dismiss the newer run's
-# approval. Queued in order, the last run is the newest commit's, and its
-# approval is the one left standing.
+# Runs for the same pull request never go side by side. Each run dismisses
+# the bot's approvals of commits other than its own, so an older run that
+# overlapped a newer one could dismiss the newer run's approval.
+#
+# The group holds at most one pending run: when a third push arrives, the
+# run still waiting is cancelled rather than queued behind the other, so a
+# commit pushed in quick succession can go unreviewed. What the group does
+# guarantee is the part this relies on -- the last run to execute is the
+# newest commit's, and its approval is the one left standing.
 concurrency:
   group: claude-review-${{ github.event.pull_request.number }}
   cancel-in-progress: false
@@ -60,7 +64,12 @@ jobs:
       # exit status blocks a merge. Merging is blocked by the required
       # `test (3.13)` and `test (3.14)` checks, which fail on a failing
       # suite and, since this pull request, on generated-file drift.
-      # The install steps are the same as in main.yaml.
+      #
+      # The install steps mirror main.yaml's, except that this job needs no
+      # version matrix: setup-uv alone installs 3.13, where main.yaml also
+      # runs setup-python for each version it tests. `uv sync --locked` is
+      # deliberate in both; main.yaml says why an out-of-date uv.lock has to
+      # fail at install rather than be rewritten.
 
       # https://github.com/astral-sh/setup-uv
       - name: Install uv
@@ -76,12 +85,15 @@ jobs:
       - name: Install project
         run: uv sync --dev --locked
 
-      # A failing suite does not fail this step: the review still runs, and
-      # is told the result. `just test` regenerates the Python datamodels,
-      # so what it changed is recorded (a difference other than the
-      # generation date means the committed datamodels are out of step with
-      # the schema) and the committed files are then restored for the
-      # review to read.
+      # A failing suite does not fail this step: the review still runs and
+      # is told the result. The job goes red at the end instead, in the
+      # last step. `just test` regenerates the Python datamodels, so both
+      # what it changed and what it created are recorded -- a tracked
+      # difference other than the generation date, or a new file that is
+      # neither committed nor ignored, means the committed datamodels are
+      # out of step with the schema. `git restore .` then puts the tracked
+      # files back for the review to read; anything the run created is
+      # untracked, so it stays in the checkout.
       - name: Run the test suite
         id: tests
         run: |
@@ -156,8 +168,9 @@ jobs:
             If the exit code is not 0, or the drift file is not empty,
             report it as a problem, quoting the failing test or the
             changed file, and do not approve. In that case this job also
-            withholds the tool that approves, and dismisses any approval
-            of this commit afterwards, so do not try another way.
+            withholds the tool that approves, dismisses the bot's
+            approvals on this pull request afterwards, and then fails, so
+            do not try another way.
             CAN APPROVE: ${{ steps.tests.outputs.can_approve }}
 
             Report only problems you can point to in the diff, each with
@@ -223,10 +236,12 @@ jobs:
           done
           [ -n "$ids" ] || echo "No approval to dismiss."
 
-      # The job's result matches whether the commit could be approved, so
-      # this check is red alongside `test` when the suite fails or the
-      # generated files drift. It is not a required check: `test` is what
-      # blocks the merge.
+      # This makes the job red whenever the commit could not be approved,
+      # so the check fails alongside `test` when the suite fails or the
+      # generated files drift. The converse does not hold: the job is red
+      # too when an install or the review action fails on a commit that was
+      # otherwise approvable. Either way it is not a required check --
+      # `test` is what blocks the merge.
       - name: Fail when this commit could not be approved
         if: always() && steps.tests.outputs.can_approve != 'true'
         run: |
