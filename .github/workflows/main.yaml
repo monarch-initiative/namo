@@ -49,16 +49,20 @@ jobs:
         run: |
           uv tool install rust-just
 
+      # --locked: an out-of-date uv.lock fails here, with uv's own error,
+      # rather than being rewritten and then reported as generated-file
+      # drift by the check below.
       - name: Install project
-        run: uv sync --dev
+        run: uv sync --dev --locked
 
       - name: Run test suite
         run: just test
 
       # `just test` regenerates the Python datamodels, docs/ and project/
       # from the schema. A tracked file changed by anything other than a
-      # generation date means the committed generated files are out of step
-      # with the schema in this pull request.
+      # generation date, or a new file that is neither committed nor
+      # ignored, means the committed generated files are out of step with
+      # the schema in this pull request.
       #
       # The check lives here, in the `test` job, because `test (3.13)` and
       # `test (3.14)` are main's required status checks: that is what makes
@@ -68,9 +72,19 @@ jobs:
       # approving reviews, so the review blocks nothing by itself.
       - name: Check the generated files are in step with the schema
         run: |
+          drift=0
           if ! git diff --exit-code -I 'Generation date'; then
-            echo "::error::just test changed the tracked files above, so" \
-              "the committed generated files are out of step with the" \
+            drift=1
+          fi
+          untracked=$(git ls-files --others --exclude-standard)
+          if [ -n "$untracked" ]; then
+            echo "New files that are not committed:"
+            echo "$untracked"
+            drift=1
+          fi
+          if [ "$drift" -ne 0 ]; then
+            echo "::error::just test changed or created the files above," \
+              "so the committed generated files are out of step with the" \
               "schema. Run 'just test' and commit what it regenerates."
             exit 1
           fi

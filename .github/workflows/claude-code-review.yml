@@ -65,7 +65,7 @@ jobs:
         run: uv tool install rust-just
 
       - name: Install project
-        run: uv sync --dev
+        run: uv sync --dev --locked
 
       # A failing suite does not fail this step: the review still runs, and
       # is told the result. `just test` regenerates the Python datamodels,
@@ -84,10 +84,14 @@ jobs:
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           git diff --stat -I 'Generation date' \
             > .review-context/generated-drift.txt
+          # New files that are neither committed nor ignored are drift too.
+          git ls-files --others --exclude-standard \
+            -- . ':!.review-context' \
+            >> .review-context/generated-drift.txt
           git restore .
           echo "just test exit code: $code"
           tail -n 60 .review-context/just-test.log
-          echo "Tracked files that just test changed:"
+          echo "Files that just test changed or created:"
           cat .review-context/generated-drift.txt
           # The review may approve only when the suite passed and the
           # generated files are in step. Otherwise the tool that approves
@@ -136,7 +140,8 @@ jobs:
             ${{ steps.tests.outputs.exit_code }} (0 means every test
             passed). Its full output is in .review-context/just-test.log.
             .review-context/generated-drift.txt lists the tracked files
-            the run changed, other than generation dates; if it is not
+            the run changed, other than generation dates, and any new
+            files it created that are not committed; if it is not
             empty, the committed generated files are out of step with the
             schema. Read both files. Do not say the tests were not run.
             If the exit code is not 0, or the drift file is not empty,
