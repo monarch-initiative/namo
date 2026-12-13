@@ -2972,6 +2972,10 @@ class QuantitativeAOPModel(InSilicoModel):
                                                                                          'the '
                                                                                          'pathway.',
                                                                           'source': 'https://doi.org/10.1021/acs.est.6b06230'}},
+         'any_of': [{'slot_conditions': {'quantitative_kers': {'name': 'quantitative_kers',
+                                                               'required': True}}},
+                    {'slot_conditions': {'component_models': {'name': 'component_models',
+                                                              'required': True}}}],
          'comments': ['The parts keep their own classes. A quantitative AOP assembled '
                       'from ordinary differential equation models is an assembly of '
                       'KineticModel records, and one assembled from a Bayesian network '
@@ -2986,7 +2990,26 @@ class QuantitativeAOPModel(InSilicoModel):
                       'A defined approach combines information sources under a fixed '
                       'data interpretation procedure, which is a different thing from '
                       "alignment to an AOP's key events, and is "
-                      'monarch-initiative/namo#70. A model can be both.'],
+                      'monarch-initiative/namo#70. A model can be both.',
+                      'A quantitative AOP must quantify something, so the any_of below '
+                      'requires at least one of quantitative_kers or component_models. '
+                      'Conolly et al. 2017 define a qAOP as consisting "of one or more '
+                      'biologically based, computational models describing key event '
+                      'relationships", so a record with neither asserts a '
+                      'quantification that nothing in it carries, and coverage would '
+                      'then claim a share of the pathway on no evidence. Neither slot '
+                      'can be required on its own: which one a record uses depends on '
+                      'whether the quantification was done per link (Foran et al. '
+                      '2019, Yao et al. 2025) or by coupling whole models that each '
+                      'span several key events (Conolly et al. 2017).',
+                      'The constraint is a class-level any_of and not a rule. A rules '
+                      'entry with postconditions and no preconditions generates a JSON '
+                      'Schema "then" with no "if", which is a no-op, so the constraint '
+                      'was written that way first and enforced nothing; the '
+                      'counter-example '
+                      'tests/data/invalid/QuantitativeAOPModel-nothing-quantified.yaml '
+                      'validated until this became an any_of. Checked with '
+                      'gen-json-schema against linkml-run-examples, not assumed.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'structured_aliases': [{'literal_form': 'qAOP',
                                  'source': 'https://doi.org/10.1021/acs.est.6b06230'}]})

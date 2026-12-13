@@ -1,0 +1,23 @@
+# Invalid: a quantitative AOP that quantifies nothing. It names an AOP, a kind
+# and a coverage, and then has neither `quantitative_kers` nor
+# `component_models`, so there is no function, no model and no matrix anywhere
+# in it.
+#
+# This is not an incomplete record. Conolly et al. 2017 define a qAOP as
+# consisting "of one or more biologically based, computational models
+# describing key event relationships", so a record with nothing to point at
+# asserts a quantification that does not exist. Its `coverage: FULL` would then
+# claim, on no evidence, that every key event relationship in AOP 25 is
+# quantified.
+#
+# A record in this state is an AOP, which is AOP-Wiki content, not a NAMO
+# model.
+id: "namo:example/quantitativeaopmodel-nothing-quantified"
+name: "Quantitative AOP model with nothing quantified"
+type: "QuantitativeAOPModel"
+aop: "aop:25"
+qaop_type: "MECHANISTIC"
+coverage: "FULL"
+prediction_species:
+  - id: "NCBITaxon:90988"
+    name: "Pimephales promelas"
