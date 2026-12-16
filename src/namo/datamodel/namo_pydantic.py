@@ -368,10 +368,14 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                           'prefix_reference': 'http://www.ebi.ac.uk/efo/EFO_'},
                   'ENVO': {'prefix_prefix': 'ENVO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/ENVO_'},
+                  'GO': {'prefix_prefix': 'GO',
+                         'prefix_reference': 'http://purl.obolibrary.org/obo/GO_'},
                   'HP': {'prefix_prefix': 'HP',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/HP_'},
                   'HsapDv': {'prefix_prefix': 'HsapDv',
                              'prefix_reference': 'http://purl.obolibrary.org/obo/HsapDv_'},
+                  'IAO': {'prefix_prefix': 'IAO',
+                          'prefix_reference': 'http://purl.obolibrary.org/obo/IAO_'},
                   'MAMO': {'prefix_prefix': 'MAMO',
                            'prefix_reference': 'http://identifiers.org/mamo/MAMO_'},
                   'MESH': {'prefix_prefix': 'MESH',
@@ -388,6 +392,8 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                           'prefix_reference': 'http://purl.obolibrary.org/obo/OBI_'},
                   'PATO': {'prefix_prefix': 'PATO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/PATO_'},
+                  'PR': {'prefix_prefix': 'PR',
+                         'prefix_reference': 'http://purl.obolibrary.org/obo/PR_'},
                   'STATO': {'prefix_prefix': 'STATO',
                             'prefix_reference': 'http://purl.obolibrary.org/obo/STATO_'},
                   'UBERON': {'prefix_prefix': 'UBERON',
@@ -830,7 +836,7 @@ class DescriptionScopeEnum(str, Enum):
     """
     USE = "USE"
     """
-    One study's use of a method: the cells, conditions and treatments that study used, as its paper reports them.
+    One study's use of a method: the cells, conditions and treatments that study used, as its paper reports them. This is the scope of a study plan, which OECD's GLP Principles define as "a document which defines the objectives and experimental design for the conduct of the study"; in NAMO, the Study holds that and the record points to it.
     """
 
 
@@ -1275,6 +1281,7 @@ class Dataset(ConfiguredBaseModel):
 
     model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, description="""The protocols the model systems in this dataset are made or run by. They sit beside the model systems rather than inside them, because one protocol can be used by several model systems, each of which reaches it by id through its own `protocols`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
 
 class NamedThing(ConfiguredBaseModel):
@@ -1304,7 +1311,11 @@ class Study(NamedThing):
     context_of_use: Optional[str] = Field(default=None, description="""What decision will this inform? Care? Policy? Drug approval?""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     biological_context: Optional[str] = Field(default=None, description="""tissue/region (anatomy), cell types, sex/age equivalents, mechanics (e.g., cyclic stretch), microenvironment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     perturbations: Optional[str] = Field(default=None, description="""exposure/dose/time; diet/drugs/toxicants""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
-    endpoints: Optional[str] = Field(default=None, description="""phenotypes, function (TEER/leak, beating rate), and multi-omics""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
+    endpoints: Optional[str] = Field(default=None, description="""The biological or chemical processes, responses or effects this study assessed or predicted, such as phenotypes, function (TEER/leak, beating rate) and multi-omics. Free text; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'comments': ['OECD GD 34 defines an endpoint as "The biological or chemical '
+                      'process, response, or effect, assessed by a test"; "or '
+                      'predicted" is added here for in silico models, which predict an '
+                      'endpoint rather than assess one (namo#77).'],
+         'domain_of': ['Study']} })
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
@@ -1315,13 +1326,51 @@ class Study(NamedThing):
 
 
 class ModelSystem(NamedThing):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True, 'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    """
+    A biological, chemical, physical or computational system used in place of a biological system of interest, to obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used for its own sake, and not as a stand-in for another, is not a model system.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
+         'alt_descriptions': {'https://doi.org/10.1787/9789264078536-en': {'description': 'Test '
+                                                                                          'system '
+                                                                                          'means '
+                                                                                          'any '
+                                                                                          'biological, '
+                                                                                          'chemical '
+                                                                                          'or '
+                                                                                          'physical '
+                                                                                          'system '
+                                                                                          'or '
+                                                                                          'a '
+                                                                                          'combination '
+                                                                                          'thereof '
+                                                                                          'used '
+                                                                                          'in '
+                                                                                          'a '
+                                                                                          'study.',
+                                                                           'source': 'https://doi.org/10.1787/9789264078536-en'}},
+         'comments': ["Widened from OECD's test system in two ways, for the kinds of "
+                      'NAM NAMO has to describe (namo#77). "Computational" is added, '
+                      'because an in silico model has no biological, chemical or '
+                      'physical system; and "used in place of" is added, because '
+                      'standing in for something else is what makes a test system a '
+                      'model.',
+                      'A model system is not the method that uses it. A test method is '
+                      'the model system together with the readout taken from it and, '
+                      'where there is one, the prediction model that turns that '
+                      'readout into a result; the protocol for a test method is a '
+                      'TestMethodProtocol. Where the readout sits differs by kind of '
+                      'model: separate from the system for cellular and animal models, '
+                      'part of it for cell-free systems, and absent for in silico '
+                      'models, which predict an endpoint rather than measure one '
+                      '(namo#77, namo#59).'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1346,10 +1395,11 @@ class AnimalModel(ModelSystem):
     age_value: Optional[QuantityValue] = Field(default=None, description="""Chronological age of the animal at the time of study, as a numeric value with a unit.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnimalModel']} })
     environment: Optional[EnvironmentalExposure] = Field(default=None, description="""The environmental conditions under which the animal model is maintained.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnimalModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1370,10 +1420,11 @@ class NAMModel(ModelSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1407,10 +1458,11 @@ class CellularSystem(NAMModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1442,10 +1494,11 @@ class TwoDCellCulture(CellularSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1477,10 +1530,11 @@ class ThreeDCellCulture(CellularSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1512,10 +1566,11 @@ class CoCulture(CellularSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1553,10 +1608,11 @@ class Organoid(ThreeDCellCulture):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1589,10 +1645,11 @@ class MicrophysiologicalSystem(NAMModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1630,10 +1687,11 @@ class OrganOnChip(MicrophysiologicalSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1669,10 +1727,11 @@ class TissueOnChip(MicrophysiologicalSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1707,10 +1766,11 @@ class CellFreeSystem(NAMModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1734,10 +1794,11 @@ class BiochemicalAssay(CellFreeSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1761,10 +1822,11 @@ class PeptideReactivityAssay(BiochemicalAssay):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1788,10 +1850,11 @@ class SimulatedFluidSystem(CellFreeSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1815,10 +1878,11 @@ class PhysicochemicalAssay(CellFreeSystem):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1842,10 +1906,11 @@ class InSilicoModel(NAMModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1937,10 +2002,11 @@ class QSARModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -1968,10 +2034,11 @@ class MolecularModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2082,10 +2149,11 @@ class PBPKModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2162,10 +2230,11 @@ class DigitalTwin(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2194,10 +2263,11 @@ class MLModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2231,10 +2301,11 @@ class KineticModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2294,10 +2365,11 @@ class LogicalModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2370,10 +2442,11 @@ class AgentBasedModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2435,10 +2508,11 @@ class BiomechanicalModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2540,10 +2614,11 @@ class RuleBasedModel(KineticModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2585,10 +2660,11 @@ class BayesianNetworkModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2615,10 +2691,11 @@ class ComputationalFluidDynamicsModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2645,10 +2722,11 @@ class CompartmentalPKModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2678,10 +2756,11 @@ class MetabolicModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -2789,10 +2868,11 @@ class QuantitativeKERModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
@@ -3032,16 +3112,320 @@ class QuantitativeAOPModel(InSilicoModel):
     spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols that make or run this model system: how its cells or structure are produced (DerivationProtocol), and how a test method using it is carried out (TestMethodProtocol). Protocols are referenced by id, not written out here, because one protocol is often used by many model systems: a staining and imaging method applied to six different cell systems is one protocol and six records (namo#77). differentiation_method and culture_conditions remain for a model system whose protocol is only known as prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     description_scope: Optional[DescriptionScopeEnum] = Field(default=None, description="""Whether this record describes a method in general or one study's use of a method. Where a record comes from does not settle this: a review can describe methods, and a paper comparing two assays can describe the assays rather than its own use of them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     method: Optional[str] = Field(default=None, description="""For a record of one study's use, the id of the record that describes the method it is a use of. The method record stands on its own; the use record holds what is specific to the use, such as the cell line, the differentiation day or the treatment. Leave it empty if no record describes the method yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""For a record of one study's use, the ids of the studies it comes from. Each study holds what the use was for: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["QuantitativeAOPModel"] = Field(default="QuantitativeAOPModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class Protocol(NamedThing):
+    """
+    A step-by-step description of how to carry out a method, in enough detail that another laboratory could reproduce it. It lists the preparations, reagents, supplies and equipment, the conditions and timing of each step, and the criteria for judging the outcome. A protocol is information: it is neither the system it produces nor the process of following it.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl': {'description': 'A '
+                                                                                                       'plan '
+                                                                                                       'specification '
+                                                                                                       'which '
+                                                                                                       'has '
+                                                                                                       'sufficient '
+                                                                                                       'level '
+                                                                                                       'of '
+                                                                                                       'detail '
+                                                                                                       'and '
+                                                                                                       'quantitative '
+                                                                                                       'information '
+                                                                                                       'to '
+                                                                                                       'communicate '
+                                                                                                       'it '
+                                                                                                       'between '
+                                                                                                       'investigation '
+                                                                                                       'agents, '
+                                                                                                       'so '
+                                                                                                       'that '
+                                                                                                       'different '
+                                                                                                       'investigation '
+                                                                                                       'agents '
+                                                                                                       'will '
+                                                                                                       'reliably '
+                                                                                                       'be '
+                                                                                                       'able '
+                                                                                                       'to '
+                                                                                                       'independently '
+                                                                                                       'reproduce '
+                                                                                                       'the '
+                                                                                                       'process.',
+                                                                                        'source': 'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl'},
+                              'https://doi.org/10.1787/e1f1244b-en': {'description': 'Protocol: '
+                                                                                     'The '
+                                                                                     'detailed, '
+                                                                                     'unambiguous '
+                                                                                     'step-by-step '
+                                                                                     'description '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'test '
+                                                                                     'method '
+                                                                                     'that '
+                                                                                     'directs '
+                                                                                     'the '
+                                                                                     'laboratory '
+                                                                                     'as '
+                                                                                     'to '
+                                                                                     'how '
+                                                                                     'to '
+                                                                                     'perform '
+                                                                                     'the '
+                                                                                     'test '
+                                                                                     'method. '
+                                                                                     'The '
+                                                                                     'test '
+                                                                                     'method '
+                                                                                     'protocol '
+                                                                                     'includes '
+                                                                                     'the '
+                                                                                     'listing '
+                                                                                     'and '
+                                                                                     'description '
+                                                                                     'of '
+                                                                                     'all '
+                                                                                     'preparations, '
+                                                                                     'reagents, '
+                                                                                     'supplies, '
+                                                                                     'and '
+                                                                                     'equipment '
+                                                                                     'needed, '
+                                                                                     'and '
+                                                                                     'all '
+                                                                                     'criteria '
+                                                                                     'and '
+                                                                                     'procedures '
+                                                                                     'for '
+                                                                                     'generating '
+                                                                                     'and '
+                                                                                     'evaluating '
+                                                                                     'test '
+                                                                                     'data.',
+                                                                      'source': 'https://doi.org/10.1787/e1f1244b-en'}},
+         'comments': ['Three things a protocol is not (namo#77). A model system is the '
+                      'system itself, and carries the protocols that make or run it in '
+                      "`protocols`. A study plan is one study's objectives and design, "
+                      'which in NAMO is a Study, reached from a model system record '
+                      'whose description_scope is USE. A standard operating procedure '
+                      'covers routine laboratory operations a protocol relies on, such '
+                      'as thawing, passaging or instrument calibration, and is not '
+                      'modelled here.',
+                      'OECD GD 34 defines a protocol as the description of a test '
+                      'method. That restriction is dropped here, because a protocol '
+                      'for deriving a model system is not a test method, and such '
+                      'protocols are what NAMO most often needs to record (namo#9).',
+                      "Related, but not an exact match, is EFO's growth protocol "
+                      '(EFO:0003789), which covers instructions for growing a '
+                      'biological sample. A protocol in this sense may also produce no '
+                      'sample at all.'],
+         'exact_mappings': ['OBI:0000272'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://www.ebi.ac.uk/efo/EFO_0003789']})
+
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
+                      "the protocol's steps are taken in order to bring about."],
+         'domain_of': ['Protocol']} })
+    steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    acceptance_criteria: Optional[list[str]] = Field(default=None, description="""How to judge whether the protocol worked, such as a marker that must be expressed, a morphology that must be seen, or a control that must fall in range. GD 34 counts \"all criteria and procedures for generating and evaluating test data\" as part of a protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    based_on: Optional[str] = Field(default=None, description="""The id of the protocol this one is a modification of, when it was derived from a published protocol rather than written from scratch. This is how a protocol variant is recorded: the variant is its own record, pointing at the protocol it changes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["Protocol"] = Field(default="Protocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class ProtocolStep(NamedThing):
+    """
+    One step of a protocol: something done at a point in the sequence, with its own reagents, conditions and duration.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['An action specification in the IAO sense (IAO:0000007): one of '
+                      'the actions a plan specification tells its reader to take.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    step_number: int = Field(default=..., description="""Where this step falls in the sequence, counting from 1. Two steps carried out at the same time share a number.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolStep']} })
+    duration: Optional[QuantityValue] = Field(default=None, description="""How long this step takes, as a value with a unit, such as 24 hours.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolStep']} })
+    reagents: Optional[list[ProtocolReagent]] = Field(default=None, description="""The reagents this step adds, each with its concentration.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolStep']} })
+    conditions: Optional[str] = Field(default=None, description="""The physical conditions of this step, such as temperature, CO2, oxygen tension, shaking or the substrate the cells are on.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolStep']} })
+    resulting_state: Optional[Cell] = Field(default=None, description="""The cell type or state the cells have reached by the end of this step, where the protocol names one. This is how a derivation protocol's intermediate stages are placed in the sequence.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'CellTypeEnum'}],
+         'domain_of': ['ProtocolStep']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["ProtocolStep"] = Field(default="ProtocolStep", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class ProtocolReagent(NamedThing):
+    """
+    A reagent used in a protocol step, with the concentration it is used at.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A reagent role in the OBI sense (OBI:0000086): a chemical or '
+                      'biological entity applied in a technique so that it, or its '
+                      'molecular components, take part in a reaction.',
+                      '`substance` is deliberately unconstrained beyond its range: a '
+                      'reagent may be a small molecule (CHEBI), a protein such as a '
+                      'growth factor or cytokine (PR), or a mixture with no term at '
+                      'all, such as a conditioned medium or a basement membrane '
+                      'extract. Name such a mixture in `name` and leave `substance` '
+                      'empty.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    substance: Optional[str] = Field(default=None, description="""The reagent as an ontology term, such as a CHEBI id for a small molecule or a PR id for a protein. Leave it empty for a mixture that no term identifies, and give the supplier's name in `name`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolReagent']} })
+    concentration: Optional[QuantityValue] = Field(default=None, description="""The concentration the reagent is used at, as a value with a unit, such as 100 ng/mL.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolReagent']} })
+    reagent_role: Optional[str] = Field(default=None, description="""What the reagent does in this step, such as driving differentiation, inhibiting a pathway, or supporting the culture. Free text for now; OBI's reagent role hierarchy covers labels and dyes but not differentiation factors, so there is no enum to bind to yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolReagent']} })
+    supplier: Optional[str] = Field(default=None, description="""The supplier and catalogue number, where the protocol depends on a particular product, as protocols using a proprietary matrix or conditioned medium often do.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolReagent']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["ProtocolReagent"] = Field(default="ProtocolReagent", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class DerivationProtocol(Protocol):
+    """
+    A protocol whose objective is to produce a model system's cells or structure in a target state: differentiating cells from stem cells, growing an organoid from adult stem cells, or polarizing or maturing cells that are already differentiated.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Derivation is a change of cell state brought about by the '
+                      'protocol. Isolating primary cells from tissue and immortalizing '
+                      'a cell line are not derivation, because they obtain cells '
+                      'rather than change what they are; `cell_source` records how a '
+                      "model's cells were obtained (namo#24, namo#77).",
+                      'Polarization and maturation count as derivation: a protocol '
+                      'taking monocytes to M0 macrophages and then to M(LPS + IFN-γ) '
+                      'produces a cell state, and comparing such protocols is what '
+                      'namo#53 is about.',
+                      "The cells this protocol produces are the model system's "
+                      "`cell_types`, and the protocol is reached from that record's "
+                      '`protocols`. A derivation protocol has no model system of its '
+                      'own.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://purl.obolibrary.org/obo/GO_0030154']})
+
+    starting_cell_type: Optional[Cell] = Field(default=None, description="""The cell type the protocol starts from, such as a pluripotent stem cell or a monocyte.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'CellTypeEnum'}],
+         'domain_of': ['DerivationProtocol']} })
+    target_cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell type or types the protocol is meant to produce. More than one, where a protocol yields several at once, as organoid protocols do.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'CellTypeEnum'}],
+         'domain_of': ['DerivationProtocol']} })
+    target_structure: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The structure the protocol is meant to produce, for a protocol whose product is an organoid or other tissue-level structure rather than a cell population.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'AnatomicalStructureEnum'}],
+         'domain_of': ['DerivationProtocol']} })
+    identity_markers: Optional[list[str]] = Field(default=None, description="""The markers read to confirm that the cells reached the target state, such as a transcript, a surface protein or a reporter. What counts as success is in `acceptance_criteria`; this is what gets measured.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DerivationProtocol']} })
+    derivation_efficiency: Optional[float] = Field(default=None, description="""The percentage of cells that reach the target state when the protocol is followed, where the source reports it.""", ge=0, le=100, json_schema_extra = { "linkml_meta": {'domain_of': ['DerivationProtocol']} })
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
+                      "the protocol's steps are taken in order to bring about."],
+         'domain_of': ['Protocol']} })
+    steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    acceptance_criteria: Optional[list[str]] = Field(default=None, description="""How to judge whether the protocol worked, such as a marker that must be expressed, a morphology that must be seen, or a control that must fall in range. GD 34 counts \"all criteria and procedures for generating and evaluating test data\" as part of a protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    based_on: Optional[str] = Field(default=None, description="""The id of the protocol this one is a modification of, when it was derived from a published protocol rather than written from scratch. This is how a protocol variant is recorded: the variant is its own record, pointing at the protocol it changes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["DerivationProtocol"] = Field(default="DerivationProtocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class TestMethodProtocol(Protocol):
+    """
+    A protocol for carrying out a test method: how the test substance is applied to the model system, how the result is read, and how the readout is turned into a result for the endpoint being assessed.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1787/e1f1244b-en': {'description': 'Test '
+                                                                                     'method: '
+                                                                                     'A '
+                                                                                     'process '
+                                                                                     'or '
+                                                                                     'procedure '
+                                                                                     'used '
+                                                                                     'to '
+                                                                                     'obtain '
+                                                                                     'information '
+                                                                                     'on '
+                                                                                     'the '
+                                                                                     'characteristics '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'substance '
+                                                                                     'or '
+                                                                                     'agent. '
+                                                                                     'Toxicological '
+                                                                                     'test '
+                                                                                     'methods '
+                                                                                     'generate '
+                                                                                     'information '
+                                                                                     'regarding '
+                                                                                     'the '
+                                                                                     'ability '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'substance '
+                                                                                     'or '
+                                                                                     'agent '
+                                                                                     'to '
+                                                                                     'produce '
+                                                                                     'a '
+                                                                                     'specified '
+                                                                                     'biological '
+                                                                                     'effect '
+                                                                                     'under '
+                                                                                     'specified '
+                                                                                     'conditions. '
+                                                                                     'Used '
+                                                                                     'interchangeably '
+                                                                                     'with '
+                                                                                     '"test" '
+                                                                                     'and '
+                                                                                     '"assay".',
+                                                                      'source': 'https://doi.org/10.1787/e1f1244b-en'}},
+         'comments': ['Defined here so that the two kinds of protocol NAMO needs can '
+                      'be told apart (namo#77). Its own attributes, for exposure, '
+                      'readout and the prediction model that interprets the result, '
+                      'are still to be added; a test method protocol is recorded with '
+                      "Protocol's own attributes until then.",
+                      'One document often holds both kinds. A Test Guideline describes '
+                      'how to grow or reconstruct the test system and how to run the '
+                      'test; record them as two protocols, linked from the same model '
+                      'system.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
+                      "the protocol's steps are taken in order to bring about."],
+         'domain_of': ['Protocol']} })
+    steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    acceptance_criteria: Optional[list[str]] = Field(default=None, description="""How to judge whether the protocol worked, such as a marker that must be expressed, a morphology that must be seen, or a control that must fall in range. GD 34 counts \"all criteria and procedures for generating and evaluating test data\" as part of a protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    based_on: Optional[str] = Field(default=None, description="""The id of the protocol this one is a modification of, when it was derived from a published protocol rather than written from scratch. This is how a protocol variant is recorded: the variant is its own record, pointing at the protocol it changes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["TestMethodProtocol"] = Field(default="TestMethodProtocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
 class CellRatio(ConfiguredBaseModel):
@@ -3470,9 +3854,58 @@ class CellTypeProportion(ConfiguredBaseModel):
 
 class FunctionalAssay(NamedThing):
     """
-    A functional assay used to assess biological capabilities.
+    A functional assay used to assess biological capabilities: a process that produces information about the model system by examining it, together with the result it produced.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl': {'description': 'A '
+                                                                                                       'planned '
+                                                                                                       'process '
+                                                                                                       'that '
+                                                                                                       'has '
+                                                                                                       'the '
+                                                                                                       'objective '
+                                                                                                       'to '
+                                                                                                       'produce '
+                                                                                                       'information '
+                                                                                                       'about '
+                                                                                                       'a '
+                                                                                                       'material '
+                                                                                                       'entity '
+                                                                                                       '(the '
+                                                                                                       'evaluant) '
+                                                                                                       'by '
+                                                                                                       'examining '
+                                                                                                       'it.',
+                                                                                        'source': 'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl'},
+                              'https://doi.org/10.1787/e1f1244b-en': {'description': 'Test '
+                                                                                     '(or '
+                                                                                     'assay): '
+                                                                                     'An '
+                                                                                     'experimental '
+                                                                                     'system '
+                                                                                     'used '
+                                                                                     'to '
+                                                                                     'obtain '
+                                                                                     'information '
+                                                                                     'on '
+                                                                                     'the '
+                                                                                     'adverse '
+                                                                                     'effects '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'substance. '
+                                                                                     'Used '
+                                                                                     'interchangeably '
+                                                                                     'with '
+                                                                                     'assay.',
+                                                                      'source': 'https://doi.org/10.1787/e1f1244b-en'}},
+         'comments': ['NAMO uses "assay" in OBI\'s sense, the measuring process within '
+                      "a test method, rather than OECD GD 34's, where it is a synonym "
+                      'of test method (namo#77). A source that calls its whole method '
+                      'an assay, as ToxCast and the OECD Test Guidelines do, is using '
+                      "the term in GD 34's sense; in NAMO that is a model system with "
+                      'a TestMethodProtocol.'],
+         'exact_mappings': ['OBI:0000070'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     assay_type: Optional[str] = Field(default=None, description="""Type of functional assay (e.g., TEER, permeability, metabolic activity).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
     assay_result: Optional[float] = Field(default=None, description="""Quantitative result of the assay.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
@@ -3678,6 +4111,11 @@ CompartmentalPKModel.model_rebuild()
 MetabolicModel.model_rebuild()
 QuantitativeKERModel.model_rebuild()
 QuantitativeAOPModel.model_rebuild()
+Protocol.model_rebuild()
+ProtocolStep.model_rebuild()
+ProtocolReagent.model_rebuild()
+DerivationProtocol.model_rebuild()
+TestMethodProtocol.model_rebuild()
 CellRatio.model_rebuild()
 ModelDataSource.model_rebuild()
 KeyEventReference.model_rebuild()

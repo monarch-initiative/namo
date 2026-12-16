@@ -1,0 +1,116 @@
+# A test method protocol on the same model system as
+# DerivationProtocol-takahashi-2023, and from the same paper: the derivation
+# makes the organoids, this runs the cytotoxicity screen on the cells they are
+# dispersed into. Organoid-example-takahashi-2023 lists both in `protocols`.
+#
+# It shows what a test method protocol carries beyond a derivation: the
+# exposure, the readout, and the rule that turns the readout into a result. The
+# class has no attributes of its own yet (namo#77), so each of those sits in
+# Protocol's own attributes for now: exposure and readout in the steps,
+# interpretation in `acceptance_criteria`.
+id: "protocol:takahashi_2023_iec_cytotoxicity_screen"
+name: "Organoid-derived intestinal epithelial cell cytotoxicity screen"
+description: >-
+  A high-throughput cytotoxicity screen on intestinal epithelial cells
+  dispersed from human intestinal organoids. Cells are seeded in 96- or
+  384-well plates with the test compounds, incubated for 48 hours, and read
+  with CellTiter-Glo 3D. Each plate carries 1 micromolar SN-38, the active
+  metabolite of irinotecan, as a positive control, and screening compounds are
+  applied at a single 2 micromolar concentration in 0.2% dimethyl sulfoxide.
+type: "TestMethodProtocol"
+objective: >-
+  Identify compounds that are cytotoxic to human intestinal epithelial cells,
+  and more selectively so than to Caco-2 cells.
+total_duration:
+  has_numeric_value: 48.0
+  has_unit: "UO:0000032"
+steps:
+  - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-1"
+    name: "Dispersal and seeding"
+    step_number: 1
+    description: >-
+      Organoids are harvested from the gel, disrupted by pipetting 30 times in
+      TrypLE Express, collected by centrifugation at 440 x g for 3 minutes,
+      washed, and filtered through a 40 micrometre nylon mesh to a single-cell
+      suspension. Cells are seeded at 5.0 x 10^3 per well in a 96-well plate
+      or 1.2 x 10^3 per well in a 384-well plate.
+    conditions: >-
+      Growth medium, in 96- or 384-well plates.
+    resulting_state:
+      id: "CL:0002563"
+      name: "intestinal epithelial cell"
+  - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-2"
+    name: "Compound exposure"
+    step_number: 2
+    description: >-
+      Cells are incubated with or without the test compounds for 48 hours.
+      Screening compounds are applied at a single concentration of 2
+      micromolar in 0.2% dimethyl sulfoxide; 1 micromolar SN-38 on each plate
+      is the positive control that establishes plate quality.
+    duration:
+      has_numeric_value: 48.0
+      has_unit: "UO:0000032"
+    reagents:
+      - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-2/dmso"
+        name: "Dimethyl sulfoxide"
+        substance: "CHEBI:28262"
+        concentration:
+          has_numeric_value: 0.2
+          has_unit: "UO:0000165"
+        reagent_role: >-
+          Vehicle, and the control condition the cutoff is calculated from
+      - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-2/sn38"
+        name: "SN-38"
+        description: >-
+          The active metabolite of irinotecan, chosen because irinotecan is
+          known to cause intestinal toxicity in vivo.
+        concentration:
+          has_numeric_value: 1.0
+          has_unit: "UO:0000064"
+        reagent_role: "Positive control, run on every plate"
+    conditions: >-
+      5% CO2 incubator at 37 degrees Celsius.
+  - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-3"
+    name: "Viability readout"
+    step_number: 3
+    description: >-
+      CellTiter-Glo 3D reagent is added to each well and incubated for 10
+      minutes at room temperature, then luminescence is read on a plate
+      reader.
+    duration:
+      has_numeric_value: 10.0
+      has_unit: "UO:0000031"
+    reagents:
+      - id: "protocol:takahashi_2023_iec_cytotoxicity_screen/step-3/ctg3d"
+        name: "CellTiter-Glo 3D reagent"
+        description: >-
+          A luminescent ATP-based viability reagent. A proprietary mixture,
+          so `substance` is empty and the supplier identifies it.
+        reagent_role: "Readout: luminescence proportional to viable cells"
+        supplier: "Promega"
+    conditions: >-
+      10 minutes at room temperature before reading.
+acceptance_criteria:
+  - >-
+    Plate quality: the average Z'-factor of the screening exceeded 0.6, which
+    the paper reports as robust enough to filter compounds.
+  - >-
+    Hit call: greater than 40% inhibitory activity, which the paper sets as a
+    statistical cutoff of 4 standard deviations of the control groups treated
+    with 0.2% dimethyl sulfoxide alone. This is the prediction model of the
+    method: the rule that turns a luminescence reading into a result.
+  - >-
+    A hit is confirmed against Caco-2 cells in a counter-assay, so that
+    compounds cytotoxic to any cell are separated from those selective for
+    intestinal epithelial cells.
+references:
+  - id: "doi:10.1038/s41598-023-32438-2"
+    title: "Drug cytotoxicity screening using human intestinal organoids propagated with extensive cost-reduction strategies"
+    authors:
+      - "Takahashi Y"
+      - "Inoue Y"
+      - "Sato S"
+      - "Okabe T"
+      - "Kojima H"
+    journal: "Scientific Reports"
+    year: 2023

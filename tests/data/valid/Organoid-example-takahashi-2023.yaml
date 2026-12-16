@@ -23,6 +23,13 @@ cell_types:
 cell_source:
   - IPSC_DERIVED
 cell_source_description: "Human induced pluripotent stem cells differentiated using established protocol"
+# The protocol that makes this organoid and the one that screens compounds on
+# it, each a record of its own: DerivationProtocol-takahashi-2023 and
+# TestMethodProtocol-takahashi-2023. differentiation_method below says the same
+# as the derivation protocol, as prose.
+protocols:
+  - "protocol:takahashi_2023_hipso_derivation"
+  - "protocol:takahashi_2023_iec_cytotoxicity_screen"
 differentiation_method: >-
   Multi-step endoderm and intestinal lineage induction from human iPS cells.
   Initial endoderm differentiation followed by intestinal specification

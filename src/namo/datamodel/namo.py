@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-12T22:32:21
+# Generation date: 2026-12-15T23:31:05
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -254,8 +254,10 @@ ECTO = CurieNamespace('ECTO', 'http://purl.obolibrary.org/obo/ECTO_')
 EDAM = CurieNamespace('EDAM', 'http://edamontology.org/')
 EFO = CurieNamespace('EFO', 'http://www.ebi.ac.uk/efo/EFO_')
 ENVO = CurieNamespace('ENVO', 'http://purl.obolibrary.org/obo/ENVO_')
+GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
 HP = CurieNamespace('HP', 'http://purl.obolibrary.org/obo/HP_')
 HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
+IAO = CurieNamespace('IAO', 'http://purl.obolibrary.org/obo/IAO_')
 MAMO = CurieNamespace('MAMO', 'http://identifiers.org/mamo/MAMO_')
 MESH = CurieNamespace('MESH', 'http://id.nlm.nih.gov/mesh/')
 MP = CurieNamespace('MP', 'http://purl.obolibrary.org/obo/MP_')
@@ -264,6 +266,7 @@ NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxo
 NCIT = CurieNamespace('NCIT', 'http://purl.obolibrary.org/obo/NCIT_')
 OBI = CurieNamespace('OBI', 'http://purl.obolibrary.org/obo/OBI_')
 PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
+PR = CurieNamespace('PR', 'http://purl.obolibrary.org/obo/PR_')
 STATO = CurieNamespace('STATO', 'http://purl.obolibrary.org/obo/STATO_')
 UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
@@ -423,6 +426,26 @@ class QuantitativeAOPModelId(InSilicoModelId):
     pass
 
 
+class ProtocolId(NamedThingId):
+    pass
+
+
+class ProtocolStepId(NamedThingId):
+    pass
+
+
+class ProtocolReagentId(NamedThingId):
+    pass
+
+
+class DerivationProtocolId(ProtocolId):
+    pass
+
+
+class TestMethodProtocolId(ProtocolId):
+    pass
+
+
 class PBPKCompartmentId(NamedThingId):
     pass
 
@@ -518,11 +541,14 @@ class Dataset(YAMLRoot):
 
     model_systems: Optional[Union[dict[Union[str, ModelSystemId], Union[dict, "ModelSystem"]], list[Union[dict, "ModelSystem"]]]] = empty_dict()
     studies: Optional[Union[dict[Union[str, StudyId], Union[dict, "Study"]], list[Union[dict, "Study"]]]] = empty_dict()
+    protocols: Optional[Union[dict[Union[str, ProtocolId], Union[dict, "Protocol"]], list[Union[dict, "Protocol"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         self._normalize_inlined_as_list(slot_name="model_systems", slot_type=ModelSystem, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="studies", slot_type=Study, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="protocols", slot_type=Protocol, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -625,6 +651,11 @@ class Study(NamedThing):
 
 @dataclass(repr=False)
 class ModelSystem(NamedThing):
+    """
+    A biological, chemical, physical or computational system used in place of a biological system of interest, to
+    obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used
+    for its own sake, and not as a stand-in for another, is not a model system.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = NAMO["ModelSystem"]
@@ -634,6 +665,7 @@ class ModelSystem(NamedThing):
 
     id: Union[str, ModelSystemId] = None
     models: Optional[Union[Union[dict, "ModelsRelationship"], list[Union[dict, "ModelsRelationship"]]]] = empty_list()
+    protocols: Optional[Union[Union[str, ProtocolId], list[Union[str, ProtocolId]]]] = empty_list()
     description_scope: Optional[Union[str, "DescriptionScopeEnum"]] = None
     method: Optional[Union[str, ModelSystemId]] = None
     studies: Optional[Union[Union[str, StudyId], list[Union[str, StudyId]]]] = empty_list()
@@ -643,6 +675,10 @@ class ModelSystem(NamedThing):
         if not isinstance(self.models, list):
             self.models = [self.models] if self.models is not None else []
         self.models = [v if isinstance(v, ModelsRelationship) else ModelsRelationship(**as_dict(v)) for v in self.models]
+
+        if not isinstance(self.protocols, list):
+            self.protocols = [self.protocols] if self.protocols is not None else []
+        self.protocols = [v if isinstance(v, ProtocolId) else ProtocolId(v) for v in self.protocols]
 
         if self.description_scope is not None and not isinstance(self.description_scope, DescriptionScopeEnum):
             self.description_scope = DescriptionScopeEnum(self.description_scope)
@@ -1828,6 +1864,212 @@ class QuantitativeAOPModel(InSilicoModel):
 
 
 @dataclass(repr=False)
+class Protocol(NamedThing):
+    """
+    A step-by-step description of how to carry out a method, in enough detail that another laboratory could reproduce
+    it. It lists the preparations, reagents, supplies and equipment, the conditions and timing of each step, and the
+    criteria for judging the outcome. A protocol is information: it is neither the system it produces nor the process
+    of following it.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["Protocol"]
+    class_class_curie: ClassVar[str] = "namo:Protocol"
+    class_name: ClassVar[str] = "Protocol"
+    class_model_uri: ClassVar[URIRef] = NAMO.Protocol
+
+    id: Union[str, ProtocolId] = None
+    objective: Optional[str] = None
+    steps: Optional[Union[dict[Union[str, ProtocolStepId], Union[dict, "ProtocolStep"]], list[Union[dict, "ProtocolStep"]]]] = empty_dict()
+    total_duration: Optional[Union[dict, "QuantityValue"]] = None
+    acceptance_criteria: Optional[Union[str, list[str]]] = empty_list()
+    based_on: Optional[Union[str, ProtocolId]] = None
+    references: Optional[Union[dict[Union[str, ReferenceId], Union[dict, "Reference"]], list[Union[dict, "Reference"]]]] = empty_dict()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ProtocolId):
+            self.id = ProtocolId(self.id)
+
+        if self.objective is not None and not isinstance(self.objective, str):
+            self.objective = str(self.objective)
+
+        self._normalize_inlined_as_list(slot_name="steps", slot_type=ProtocolStep, key_name="id", keyed=True)
+
+        if self.total_duration is not None and not isinstance(self.total_duration, QuantityValue):
+            self.total_duration = QuantityValue(**as_dict(self.total_duration))
+
+        if not isinstance(self.acceptance_criteria, list):
+            self.acceptance_criteria = [self.acceptance_criteria] if self.acceptance_criteria is not None else []
+        self.acceptance_criteria = [v if isinstance(v, str) else str(v) for v in self.acceptance_criteria]
+
+        if self.based_on is not None and not isinstance(self.based_on, ProtocolId):
+            self.based_on = ProtocolId(self.based_on)
+
+        self._normalize_inlined_as_list(slot_name="references", slot_type=Reference, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class ProtocolStep(NamedThing):
+    """
+    One step of a protocol: something done at a point in the sequence, with its own reagents, conditions and duration.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["ProtocolStep"]
+    class_class_curie: ClassVar[str] = "namo:ProtocolStep"
+    class_name: ClassVar[str] = "ProtocolStep"
+    class_model_uri: ClassVar[URIRef] = NAMO.ProtocolStep
+
+    id: Union[str, ProtocolStepId] = None
+    step_number: int = None
+    duration: Optional[Union[dict, "QuantityValue"]] = None
+    reagents: Optional[Union[dict[Union[str, ProtocolReagentId], Union[dict, "ProtocolReagent"]], list[Union[dict, "ProtocolReagent"]]]] = empty_dict()
+    conditions: Optional[str] = None
+    resulting_state: Optional[Union[dict, "Cell"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ProtocolStepId):
+            self.id = ProtocolStepId(self.id)
+
+        if self._is_empty(self.step_number):
+            self.MissingRequiredField("step_number")
+        if not isinstance(self.step_number, int):
+            self.step_number = int(self.step_number)
+
+        if self.duration is not None and not isinstance(self.duration, QuantityValue):
+            self.duration = QuantityValue(**as_dict(self.duration))
+
+        self._normalize_inlined_as_list(slot_name="reagents", slot_type=ProtocolReagent, key_name="id", keyed=True)
+
+        if self.conditions is not None and not isinstance(self.conditions, str):
+            self.conditions = str(self.conditions)
+
+        if self.resulting_state is not None and not isinstance(self.resulting_state, Cell):
+            self.resulting_state = Cell(**as_dict(self.resulting_state))
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class ProtocolReagent(NamedThing):
+    """
+    A reagent used in a protocol step, with the concentration it is used at.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["ProtocolReagent"]
+    class_class_curie: ClassVar[str] = "namo:ProtocolReagent"
+    class_name: ClassVar[str] = "ProtocolReagent"
+    class_model_uri: ClassVar[URIRef] = NAMO.ProtocolReagent
+
+    id: Union[str, ProtocolReagentId] = None
+    substance: Optional[Union[str, URIorCURIE]] = None
+    concentration: Optional[Union[dict, "QuantityValue"]] = None
+    reagent_role: Optional[str] = None
+    supplier: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ProtocolReagentId):
+            self.id = ProtocolReagentId(self.id)
+
+        if self.substance is not None and not isinstance(self.substance, URIorCURIE):
+            self.substance = URIorCURIE(self.substance)
+
+        if self.concentration is not None and not isinstance(self.concentration, QuantityValue):
+            self.concentration = QuantityValue(**as_dict(self.concentration))
+
+        if self.reagent_role is not None and not isinstance(self.reagent_role, str):
+            self.reagent_role = str(self.reagent_role)
+
+        if self.supplier is not None and not isinstance(self.supplier, str):
+            self.supplier = str(self.supplier)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class DerivationProtocol(Protocol):
+    """
+    A protocol whose objective is to produce a model system's cells or structure in a target state: differentiating
+    cells from stem cells, growing an organoid from adult stem cells, or polarizing or maturing cells that are already
+    differentiated.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["DerivationProtocol"]
+    class_class_curie: ClassVar[str] = "namo:DerivationProtocol"
+    class_name: ClassVar[str] = "DerivationProtocol"
+    class_model_uri: ClassVar[URIRef] = NAMO.DerivationProtocol
+
+    id: Union[str, DerivationProtocolId] = None
+    starting_cell_type: Optional[Union[dict, "Cell"]] = None
+    target_cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
+    target_structure: Optional[Union[dict, "GrossAnatomicalStructure"]] = None
+    identity_markers: Optional[Union[str, list[str]]] = empty_list()
+    derivation_efficiency: Optional[float] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DerivationProtocolId):
+            self.id = DerivationProtocolId(self.id)
+
+        if self.starting_cell_type is not None and not isinstance(self.starting_cell_type, Cell):
+            self.starting_cell_type = Cell(**as_dict(self.starting_cell_type))
+
+        self._normalize_inlined_as_list(slot_name="target_cell_types", slot_type=Cell, key_name="id", keyed=True)
+
+        if self.target_structure is not None and not isinstance(self.target_structure, GrossAnatomicalStructure):
+            self.target_structure = GrossAnatomicalStructure(**as_dict(self.target_structure))
+
+        if not isinstance(self.identity_markers, list):
+            self.identity_markers = [self.identity_markers] if self.identity_markers is not None else []
+        self.identity_markers = [v if isinstance(v, str) else str(v) for v in self.identity_markers]
+
+        if self.derivation_efficiency is not None and not isinstance(self.derivation_efficiency, float):
+            self.derivation_efficiency = float(self.derivation_efficiency)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class TestMethodProtocol(Protocol):
+    """
+    A protocol for carrying out a test method: how the test substance is applied to the model system, how the result
+    is read, and how the readout is turned into a result for the endpoint being assessed.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["TestMethodProtocol"]
+    class_class_curie: ClassVar[str] = "namo:TestMethodProtocol"
+    class_name: ClassVar[str] = "TestMethodProtocol"
+    class_model_uri: ClassVar[URIRef] = NAMO.TestMethodProtocol
+
+    id: Union[str, TestMethodProtocolId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, TestMethodProtocolId):
+            self.id = TestMethodProtocolId(self.id)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
 class CellRatio(YAMLRoot):
     """
     Ratio specification for different cell types in co-culture systems.
@@ -2851,7 +3093,8 @@ class CellTypeProportion(YAMLRoot):
 @dataclass(repr=False)
 class FunctionalAssay(NamedThing):
     """
-    A functional assay used to assess biological capabilities.
+    A functional assay used to assess biological capabilities: a process that produces information about the model
+    system by examining it, together with the result it produced.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -3626,7 +3869,7 @@ class DescriptionScopeEnum(EnumDefinitionImpl):
         description="""The method in general: how the model is made and what it represents, independent of any one study, as a protocol, a product page or a review describes it.""")
     USE = PermissibleValue(
         text="USE",
-        description="""One study's use of a method: the cells, conditions and treatments that study used, as its paper reports them.""")
+        description="""One study's use of a method: the cells, conditions and treatments that study used, as its paper reports them. This is the scope of a study plan, which OECD's GLP Principles define as \"a document which defines the objectives and experimental design for the conduct of the study\"; in NAMO, the Study holds that and the record points to it.""")
 
     _defn = EnumDefinition(
         name="DescriptionScopeEnum",
@@ -4108,6 +4351,9 @@ slots.dataset__model_systems = Slot(uri=NAMO.model_systems, name="dataset__model
 slots.dataset__studies = Slot(uri=NAMO.studies, name="dataset__studies", curie=NAMO.curie('studies'),
                    model_uri=NAMO.dataset__studies, domain=None, range=Optional[Union[dict[Union[str, StudyId], Union[dict, Study]], list[Union[dict, Study]]]])
 
+slots.dataset__protocols = Slot(uri=NAMO.protocols, name="dataset__protocols", curie=NAMO.curie('protocols'),
+                   model_uri=NAMO.dataset__protocols, domain=None, range=Optional[Union[dict[Union[str, ProtocolId], Union[dict, Protocol]], list[Union[dict, Protocol]]]])
+
 slots.study__context_of_use = Slot(uri=NAMO.context_of_use, name="study__context_of_use", curie=NAMO.curie('context_of_use'),
                    model_uri=NAMO.study__context_of_use, domain=None, range=Optional[str])
 
@@ -4125,6 +4371,9 @@ slots.study__plan_comparators = Slot(uri=NAMO.plan_comparators, name="study__pla
 
 slots.modelSystem__models = Slot(uri=NAMO.models, name="modelSystem__models", curie=NAMO.curie('models'),
                    model_uri=NAMO.modelSystem__models, domain=None, range=Optional[Union[Union[dict, ModelsRelationship], list[Union[dict, ModelsRelationship]]]])
+
+slots.modelSystem__protocols = Slot(uri=NAMO.protocols, name="modelSystem__protocols", curie=NAMO.curie('protocols'),
+                   model_uri=NAMO.modelSystem__protocols, domain=None, range=Optional[Union[Union[str, ProtocolId], list[Union[str, ProtocolId]]]])
 
 slots.modelSystem__description_scope = Slot(uri=NAMO.description_scope, name="modelSystem__description_scope", curie=NAMO.curie('description_scope'),
                    model_uri=NAMO.modelSystem__description_scope, domain=None, range=Optional[Union[str, "DescriptionScopeEnum"]])
@@ -4356,6 +4605,66 @@ slots.quantitativeAOPModel__component_models = Slot(uri=NAMO.component_models, n
 
 slots.quantitativeAOPModel__prediction_species = Slot(uri=NAMO.prediction_species, name="quantitativeAOPModel__prediction_species", curie=NAMO.curie('prediction_species'),
                    model_uri=NAMO.quantitativeAOPModel__prediction_species, domain=None, range=Optional[Union[dict[Union[str, OrganismTaxonId], Union[dict, OrganismTaxon]], list[Union[dict, OrganismTaxon]]]])
+
+slots.protocol__objective = Slot(uri=NAMO.objective, name="protocol__objective", curie=NAMO.curie('objective'),
+                   model_uri=NAMO.protocol__objective, domain=None, range=Optional[str])
+
+slots.protocol__steps = Slot(uri=NAMO.steps, name="protocol__steps", curie=NAMO.curie('steps'),
+                   model_uri=NAMO.protocol__steps, domain=None, range=Optional[Union[dict[Union[str, ProtocolStepId], Union[dict, ProtocolStep]], list[Union[dict, ProtocolStep]]]])
+
+slots.protocol__total_duration = Slot(uri=NAMO.total_duration, name="protocol__total_duration", curie=NAMO.curie('total_duration'),
+                   model_uri=NAMO.protocol__total_duration, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.protocol__acceptance_criteria = Slot(uri=NAMO.acceptance_criteria, name="protocol__acceptance_criteria", curie=NAMO.curie('acceptance_criteria'),
+                   model_uri=NAMO.protocol__acceptance_criteria, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.protocol__based_on = Slot(uri=NAMO.based_on, name="protocol__based_on", curie=NAMO.curie('based_on'),
+                   model_uri=NAMO.protocol__based_on, domain=None, range=Optional[Union[str, ProtocolId]])
+
+slots.protocol__references = Slot(uri=NAMO.references, name="protocol__references", curie=NAMO.curie('references'),
+                   model_uri=NAMO.protocol__references, domain=None, range=Optional[Union[dict[Union[str, ReferenceId], Union[dict, Reference]], list[Union[dict, Reference]]]])
+
+slots.protocolStep__step_number = Slot(uri=NAMO.step_number, name="protocolStep__step_number", curie=NAMO.curie('step_number'),
+                   model_uri=NAMO.protocolStep__step_number, domain=None, range=int)
+
+slots.protocolStep__duration = Slot(uri=NAMO.duration, name="protocolStep__duration", curie=NAMO.curie('duration'),
+                   model_uri=NAMO.protocolStep__duration, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.protocolStep__reagents = Slot(uri=NAMO.reagents, name="protocolStep__reagents", curie=NAMO.curie('reagents'),
+                   model_uri=NAMO.protocolStep__reagents, domain=None, range=Optional[Union[dict[Union[str, ProtocolReagentId], Union[dict, ProtocolReagent]], list[Union[dict, ProtocolReagent]]]])
+
+slots.protocolStep__conditions = Slot(uri=NAMO.conditions, name="protocolStep__conditions", curie=NAMO.curie('conditions'),
+                   model_uri=NAMO.protocolStep__conditions, domain=None, range=Optional[str])
+
+slots.protocolStep__resulting_state = Slot(uri=NAMO.resulting_state, name="protocolStep__resulting_state", curie=NAMO.curie('resulting_state'),
+                   model_uri=NAMO.protocolStep__resulting_state, domain=None, range=Optional[Union[dict, Cell]])
+
+slots.protocolReagent__substance = Slot(uri=NAMO.substance, name="protocolReagent__substance", curie=NAMO.curie('substance'),
+                   model_uri=NAMO.protocolReagent__substance, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.protocolReagent__concentration = Slot(uri=NAMO.concentration, name="protocolReagent__concentration", curie=NAMO.curie('concentration'),
+                   model_uri=NAMO.protocolReagent__concentration, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.protocolReagent__reagent_role = Slot(uri=NAMO.reagent_role, name="protocolReagent__reagent_role", curie=NAMO.curie('reagent_role'),
+                   model_uri=NAMO.protocolReagent__reagent_role, domain=None, range=Optional[str])
+
+slots.protocolReagent__supplier = Slot(uri=NAMO.supplier, name="protocolReagent__supplier", curie=NAMO.curie('supplier'),
+                   model_uri=NAMO.protocolReagent__supplier, domain=None, range=Optional[str])
+
+slots.derivationProtocol__starting_cell_type = Slot(uri=NAMO.starting_cell_type, name="derivationProtocol__starting_cell_type", curie=NAMO.curie('starting_cell_type'),
+                   model_uri=NAMO.derivationProtocol__starting_cell_type, domain=None, range=Optional[Union[dict, Cell]])
+
+slots.derivationProtocol__target_cell_types = Slot(uri=NAMO.target_cell_types, name="derivationProtocol__target_cell_types", curie=NAMO.curie('target_cell_types'),
+                   model_uri=NAMO.derivationProtocol__target_cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
+
+slots.derivationProtocol__target_structure = Slot(uri=NAMO.target_structure, name="derivationProtocol__target_structure", curie=NAMO.curie('target_structure'),
+                   model_uri=NAMO.derivationProtocol__target_structure, domain=None, range=Optional[Union[dict, GrossAnatomicalStructure]])
+
+slots.derivationProtocol__identity_markers = Slot(uri=NAMO.identity_markers, name="derivationProtocol__identity_markers", curie=NAMO.curie('identity_markers'),
+                   model_uri=NAMO.derivationProtocol__identity_markers, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.derivationProtocol__derivation_efficiency = Slot(uri=NAMO.derivation_efficiency, name="derivationProtocol__derivation_efficiency", curie=NAMO.curie('derivation_efficiency'),
+                   model_uri=NAMO.derivationProtocol__derivation_efficiency, domain=None, range=Optional[float])
 
 slots.cellRatio__cell_type = Slot(uri=NAMO.cell_type, name="cellRatio__cell_type", curie=NAMO.curie('cell_type'),
                    model_uri=NAMO.cellRatio__cell_type, domain=None, range=Optional[Union[dict, Cell]])

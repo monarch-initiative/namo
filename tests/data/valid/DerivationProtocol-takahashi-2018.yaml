@@ -1,0 +1,36 @@
+# The protocol that DerivationProtocol-takahashi-2023 is a variant of, present
+# so that `based_on` points at a record rather than at nothing.
+#
+# Deliberately thin: this example is written from the 2023 paper, which cites
+# this protocol as "performed as previously described" without restating it.
+# Its steps, reagents and timings are in the 2018 paper and are not guessed at
+# here. A protocol known only by name and objective is a real case, and the
+# schema holds it.
+id: "protocol:takahashi_2018_refined_organoid"
+name: "Refined culture system for human iPS cell-derived intestinal epithelial organoids"
+description: >-
+  The differentiation and culture system for human iPS cell-derived intestinal
+  epithelial organoids published by Takahashi et al. in 2018, on which the
+  cost-reduced 2023 protocol is based. Recorded here as the base protocol of
+  that variant; its own steps are in the 2018 publication.
+type: "DerivationProtocol"
+objective: >-
+  Produce intestinal epithelial organoids from human induced pluripotent stem
+  cells.
+starting_cell_type:
+  id: "CL:0002248"
+  name: "pluripotent stem cell"
+target_cell_types:
+  - id: "CL:0002563"
+    name: "intestinal epithelial cell"
+references:
+  - id: "doi:10.1016/j.stemcr.2017.11.004"
+    title: "A Refined Culture System for Human Induced Pluripotent Stem Cell-Derived Intestinal Epithelial Organoids"
+    authors:
+      - "Takahashi Y"
+      - "Sato S"
+      - "Kurashima Y"
+      - "Yamamoto T"
+      - "Kurokawa S"
+    journal: "Stem Cell Reports"
+    year: 2018
