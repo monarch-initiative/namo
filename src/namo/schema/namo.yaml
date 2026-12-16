@@ -311,6 +311,13 @@ classes:
             process, response, or effect, assessed by a test"; "or predicted"
             is added here for in silico models, which predict an endpoint
             rather than assess one (namo#77).
+          - >-
+            These are the endpoints of one study. What a method can measure,
+            independent of any study, is a different thing, which GIVIMP's
+            second edition calls a method endpoint and illustrates with
+            "measured absorbance in a cytotoxicity assay". NAMO has no slot for
+            it; that is namo#59, and a slot added there should carry that
+            sense's own name rather than reuse this one.
       plan_comparators:
         description: >-
           human data, gold-standard assays, or high-quality animal references
@@ -331,6 +338,14 @@ classes:
         silico model has no biological, chemical or physical system; and "used
         in place of" is added, because standing in for something else is what
         makes a test system a model.
+      - >-
+        The first widening is still needed against current guidance: GIVIMP's
+        second edition (2025) repeats the GLP wording and adds only that an in
+        vitro test system is mainly biological and may have "some attributes of
+        physical-chemical test systems", so an in silico model is outside it.
+        Its addition that a test kit, including a proprietary one, is a test
+        system does apply here, and NAMO follows it: a commercial assay kit is
+        a model system.
       - >-
         A model system is not the method that uses it. A test method is the
         model system together with the readout taken from it and, where there
@@ -356,6 +371,15 @@ classes:
         description: >-
           Test system means any biological, chemical or physical system or a
           combination thereof used in a study.
+      https://doi.org/10.1787/5ba6777b-en:
+        description: >-
+          Test system: Any biological, chemical or physical system or a
+          combination thereof used in a study. In vitro test systems are mainly
+          biological systems (e.g., cells or tissues), although some of the
+          more recent developments in alternatives to conventional in vivo
+          testing (e.g., gene arrays for toxicogenomics) may also exhibit some
+          attributes of physical-chemical test systems. Test kits, including
+          proprietary test kits, should also be considered as test systems.
     attributes:
       models:
         range: ModelsRelationship
@@ -1552,7 +1576,14 @@ classes:
         Study, reached from a model system through `studies`. A standard
         operating procedure covers routine laboratory operations a protocol
         relies on, such as thawing, passaging or instrument calibration, and is
-        not modelled here.
+        not modelled here; GIVIMP's second edition defines an SOP as "A
+        documented procedure which describes how to perform testing methods or
+        assays or activities normally not specified in detail in study plans or
+        test guidelines".
+      - >-
+        GIVIMP's second edition has no glossary entry for "protocol", although
+        it is the OECD document closest to NAMO's subject, so GD 34 remains the
+        source for the term.
       - >-
         OECD GD 34 defines a protocol as the description of a test method. That
         restriction is dropped here, because a protocol for deriving a model
@@ -1806,6 +1837,12 @@ classes:
         One document often holds both kinds. A Test Guideline describes how to
         grow or reconstruct the test system and how to run the test; record
         them as two protocols, linked from the same model system.
+      - >-
+        The interpretation step is what OECD calls a prediction model, which
+        GIVIMP's second edition defines for in vitro methods as "The method by
+        which the in vitro endpoint value(s) is used to predict the in vivo
+        equivalent activity (i.e., degree of toxicity)". NAMO has no class for
+        it; for now it is stated in `acceptance_criteria`.
     alt_descriptions:
       https://doi.org/10.1787/e1f1244b-en:
         description: >-
@@ -1813,7 +1850,7 @@ classes:
           characteristics of a substance or agent. Toxicological test methods
           generate information regarding the ability of a substance or agent to
           produce a specified biological effect under specified conditions.
-          Used interchangeably with "test" and "assay".
+          Used interchangeably with “test” and “assay”.
 
   # ==========================================
   # SUPPORTING CLASSES FOR NEW TAXONOMY
@@ -2548,11 +2585,17 @@ classes:
       with the result it produced.
     comments:
       - >-
-        NAMO uses "assay" in OBI's sense, the measuring process within a test
-        method, rather than OECD GD 34's, where it is a synonym of test method
-        (namo#77). A source that calls its whole method an assay, as ToxCast
-        and the OECD Test Guidelines do, is using the term in GD 34's sense;
-        in NAMO that is a model system with a TestMethodProtocol.
+        NAMO uses "assay" in the sense of the measuring process within a test
+        method, which is OBI's sense and GIVIMP's (namo#77).
+      - >-
+        The conflation this choice avoids is not a historical one. OECD GD 34
+        (2005) makes "assay" a synonym of test method. GIVIMP's second edition
+        (2025) carries both senses at once: its "assay" is a laboratory
+        procedure for measuring a target or analyte, while its "testing
+        method" is "also known as assay". So a source that calls its whole
+        method an assay, as ToxCast and the OECD Test Guidelines do, is using
+        the term in the other sense; in NAMO that is a model system with a
+        TestMethodProtocol, not a FunctionalAssay.
     exact_mappings:
       - OBI:0000070
     alt_descriptions:
@@ -2560,6 +2603,14 @@ classes:
         description: >-
           A planned process that has the objective to produce information about
           a material entity (the evaluant) by examining it.
+      https://doi.org/10.1787/5ba6777b-en:
+        description: >-
+          Assay: A defined laboratory procedure for qualitatively or
+          quantitatively measuring the presence or amount or the functional
+          activity of a target or analyte. An assay can be considered as a
+          technical operation that consists of determination of one or more
+          characteristics of a given product, process or service according to a
+          specified procedure.
       https://doi.org/10.1787/e1f1244b-en:
         description: >-
           Test (or assay): An experimental system used to obtain information on

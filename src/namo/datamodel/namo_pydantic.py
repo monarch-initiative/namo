@@ -1328,7 +1328,13 @@ class Study(NamedThing):
     endpoints: Optional[str] = Field(default=None, description="""The biological or chemical processes, responses or effects this study assessed or predicted, such as phenotypes, function (TEER/leak, beating rate) and multi-omics. Free text; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'comments': ['OECD GD 34 defines an endpoint as "The biological or chemical '
                       'process, response, or effect, assessed by a test"; "or '
                       'predicted" is added here for in silico models, which predict an '
-                      'endpoint rather than assess one (namo#77).'],
+                      'endpoint rather than assess one (namo#77).',
+                      'These are the endpoints of one study. What a method can '
+                      'measure, independent of any study, is a different thing, which '
+                      "GIVIMP's second edition calls a method endpoint and illustrates "
+                      'with "measured absorbance in a cytotoxicity assay". NAMO has no '
+                      'slot for it; that is namo#59, and a slot added there should '
+                      "carry that sense's own name rather than reuse this one."],
          'domain_of': ['Study']} })
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
@@ -1344,7 +1350,77 @@ class ModelSystem(NamedThing):
     A biological, chemical, physical or computational system used in place of a biological system of interest, to obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used for its own sake, and not as a stand-in for another, is not a model system.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'alt_descriptions': {'https://doi.org/10.1787/9789264078536-en': {'description': 'Test '
+         'alt_descriptions': {'https://doi.org/10.1787/5ba6777b-en': {'description': 'Test '
+                                                                                     'system: '
+                                                                                     'Any '
+                                                                                     'biological, '
+                                                                                     'chemical '
+                                                                                     'or '
+                                                                                     'physical '
+                                                                                     'system '
+                                                                                     'or '
+                                                                                     'a '
+                                                                                     'combination '
+                                                                                     'thereof '
+                                                                                     'used '
+                                                                                     'in '
+                                                                                     'a '
+                                                                                     'study. '
+                                                                                     'In '
+                                                                                     'vitro '
+                                                                                     'test '
+                                                                                     'systems '
+                                                                                     'are '
+                                                                                     'mainly '
+                                                                                     'biological '
+                                                                                     'systems '
+                                                                                     '(e.g., '
+                                                                                     'cells '
+                                                                                     'or '
+                                                                                     'tissues), '
+                                                                                     'although '
+                                                                                     'some '
+                                                                                     'of '
+                                                                                     'the '
+                                                                                     'more '
+                                                                                     'recent '
+                                                                                     'developments '
+                                                                                     'in '
+                                                                                     'alternatives '
+                                                                                     'to '
+                                                                                     'conventional '
+                                                                                     'in '
+                                                                                     'vivo '
+                                                                                     'testing '
+                                                                                     '(e.g., '
+                                                                                     'gene '
+                                                                                     'arrays '
+                                                                                     'for '
+                                                                                     'toxicogenomics) '
+                                                                                     'may '
+                                                                                     'also '
+                                                                                     'exhibit '
+                                                                                     'some '
+                                                                                     'attributes '
+                                                                                     'of '
+                                                                                     'physical-chemical '
+                                                                                     'test '
+                                                                                     'systems. '
+                                                                                     'Test '
+                                                                                     'kits, '
+                                                                                     'including '
+                                                                                     'proprietary '
+                                                                                     'test '
+                                                                                     'kits, '
+                                                                                     'should '
+                                                                                     'also '
+                                                                                     'be '
+                                                                                     'considered '
+                                                                                     'as '
+                                                                                     'test '
+                                                                                     'systems.',
+                                                                      'source': 'https://doi.org/10.1787/5ba6777b-en'},
+                              'https://doi.org/10.1787/9789264078536-en': {'description': 'Test '
                                                                                           'system '
                                                                                           'means '
                                                                                           'any '
@@ -1368,6 +1444,13 @@ class ModelSystem(NamedThing):
                       'physical system; and "used in place of" is added, because '
                       'standing in for something else is what makes a test system a '
                       'model.',
+                      'The first widening is still needed against current guidance: '
+                      "GIVIMP's second edition (2025) repeats the GLP wording and adds "
+                      'only that an in vitro test system is mainly biological and may '
+                      'have "some attributes of physical-chemical test systems", so an '
+                      'in silico model is outside it. Its addition that a test kit, '
+                      'including a proprietary one, is a test system does apply here, '
+                      'and NAMO follows it: a commercial assay kit is a model system.',
                       'A model system is not the method that uses it. A test method is '
                       'the model system together with the readout taken from it and, '
                       'where there is one, the prediction model that turns that '
@@ -3178,7 +3261,14 @@ class Protocol(NamedThing):
                       'which in NAMO is a Study, reached from a model system through '
                       '`studies`. A standard operating procedure covers routine '
                       'laboratory operations a protocol relies on, such as thawing, '
-                      'passaging or instrument calibration, and is not modelled here.',
+                      'passaging or instrument calibration, and is not modelled here; '
+                      'GIVIMP\'s second edition defines an SOP as "A documented '
+                      'procedure which describes how to perform testing methods or '
+                      'assays or activities normally not specified in detail in study '
+                      'plans or test guidelines".',
+                      'GIVIMP\'s second edition has no glossary entry for "protocol", '
+                      "although it is the OECD document closest to NAMO's subject, so "
+                      'GD 34 remains the source for the term.',
                       'OECD GD 34 defines a protocol as the description of a test '
                       'method. That restriction is dropped here, because a protocol '
                       'for deriving a model system is not a test method, and such '
@@ -3363,9 +3453,9 @@ class TestMethodProtocol(Protocol):
                                                                                      'Used '
                                                                                      'interchangeably '
                                                                                      'with '
-                                                                                     '"test" '
+                                                                                     '“test” '
                                                                                      'and '
-                                                                                     '"assay".',
+                                                                                     '“assay”.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
          'comments': ['Defined here so that the two kinds of protocol NAMO needs can '
                       'be told apart (namo#77). Its own attributes, for exposure, '
@@ -3375,7 +3465,13 @@ class TestMethodProtocol(Protocol):
                       'One document often holds both kinds. A Test Guideline describes '
                       'how to grow or reconstruct the test system and how to run the '
                       'test; record them as two protocols, linked from the same model '
-                      'system.'],
+                      'system.',
+                      'The interpretation step is what OECD calls a prediction model, '
+                      "which GIVIMP's second edition defines for in vitro methods as "
+                      '"The method by which the in vitro endpoint value(s) is used to '
+                      'predict the in vivo equivalent activity (i.e., degree of '
+                      'toxicity)". NAMO has no class for it; for now it is stated in '
+                      '`acceptance_criteria`.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
@@ -3842,6 +3938,60 @@ class FunctionalAssay(NamedThing):
                                                                                                        'examining '
                                                                                                        'it.',
                                                                                         'source': 'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl'},
+                              'https://doi.org/10.1787/5ba6777b-en': {'description': 'Assay: '
+                                                                                     'A '
+                                                                                     'defined '
+                                                                                     'laboratory '
+                                                                                     'procedure '
+                                                                                     'for '
+                                                                                     'qualitatively '
+                                                                                     'or '
+                                                                                     'quantitatively '
+                                                                                     'measuring '
+                                                                                     'the '
+                                                                                     'presence '
+                                                                                     'or '
+                                                                                     'amount '
+                                                                                     'or '
+                                                                                     'the '
+                                                                                     'functional '
+                                                                                     'activity '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'target '
+                                                                                     'or '
+                                                                                     'analyte. '
+                                                                                     'An '
+                                                                                     'assay '
+                                                                                     'can '
+                                                                                     'be '
+                                                                                     'considered '
+                                                                                     'as '
+                                                                                     'a '
+                                                                                     'technical '
+                                                                                     'operation '
+                                                                                     'that '
+                                                                                     'consists '
+                                                                                     'of '
+                                                                                     'determination '
+                                                                                     'of '
+                                                                                     'one '
+                                                                                     'or '
+                                                                                     'more '
+                                                                                     'characteristics '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'given '
+                                                                                     'product, '
+                                                                                     'process '
+                                                                                     'or '
+                                                                                     'service '
+                                                                                     'according '
+                                                                                     'to '
+                                                                                     'a '
+                                                                                     'specified '
+                                                                                     'procedure.',
+                                                                      'source': 'https://doi.org/10.1787/5ba6777b-en'},
                               'https://doi.org/10.1787/e1f1244b-en': {'description': 'Test '
                                                                                      '(or '
                                                                                      'assay): '
@@ -3864,12 +4014,17 @@ class FunctionalAssay(NamedThing):
                                                                                      'with '
                                                                                      'assay.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
-         'comments': ['NAMO uses "assay" in OBI\'s sense, the measuring process within '
-                      "a test method, rather than OECD GD 34's, where it is a synonym "
-                      'of test method (namo#77). A source that calls its whole method '
-                      'an assay, as ToxCast and the OECD Test Guidelines do, is using '
-                      "the term in GD 34's sense; in NAMO that is a model system with "
-                      'a TestMethodProtocol.'],
+         'comments': ['NAMO uses "assay" in the sense of the measuring process within '
+                      "a test method, which is OBI's sense and GIVIMP's (namo#77).",
+                      'The conflation this choice avoids is not a historical one. OECD '
+                      'GD 34 (2005) makes "assay" a synonym of test method. GIVIMP\'s '
+                      'second edition (2025) carries both senses at once: its "assay" '
+                      'is a laboratory procedure for measuring a target or analyte, '
+                      'while its "testing method" is "also known as assay". So a '
+                      'source that calls its whole method an assay, as ToxCast and the '
+                      'OECD Test Guidelines do, is using the term in the other sense; '
+                      'in NAMO that is a model system with a TestMethodProtocol, not a '
+                      'FunctionalAssay.'],
          'exact_mappings': ['OBI:0000070'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
