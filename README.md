@@ -4,6 +4,13 @@
 
 New Approach Methodology Ontology and Schema
 
+NAMO describes the model systems and methods used in toxicology, drug discovery and
+biomedical research. It is built to advance the 3Rs: the Replacement, Reduction and
+Refinement of animal use, first set out by Russell and Burch in *The Principles of Humane
+Experimental Technique* (London: Methuen, 1959). Its scope is all three Rs, not replacement
+alone, so it describes animal models as well as in vitro and in silico methods. The
+[NC3Rs](https://nc3rs.org.uk/who-we-are/3rs) gives current definitions of each R.
+
 ## Documentation Website
 
 [https://monarch-initiative.github.io/namo](https://monarch-initiative.github.io/namo)

@@ -68,14 +68,32 @@ class LinkMLMeta(RootModel):
 
 linkml_meta = LinkMLMeta({'default_prefix': 'namo',
      'default_range': 'string',
-     'description': 'NAMO (New Approach Methodology Ontology) is a comprehensive '
-                    'schema for representing diverse\n'
-                    'in vitro and in silico model systems used as alternatives to '
-                    'traditional animal testing.\n'
-                    'It supports organoids, organ-on-chip systems, 3D cell '
-                    'cultures, computational models, and\n'
-                    'other New Approach Methodologies (NAMs) used in toxicology, '
-                    'drug discovery, and biomedical research.\n'
+     'description': 'NAMO (New Approach Methodology Ontology and Schema) is a '
+                    'schema for describing the model\n'
+                    'systems and methods used in toxicology, drug discovery and '
+                    'biomedical research, built to\n'
+                    'advance the 3Rs: the Replacement, Reduction and Refinement of '
+                    'animal use, first set out by\n'
+                    'Russell and Burch in *The Principles of Humane Experimental '
+                    'Technique* (London: Methuen, 1959).\n'
+                    '\n'
+                    "NAMO's scope is all three Rs, not replacement alone. In the\n"
+                    '[NC3Rs definitions](https://nc3rs.org.uk/who-we-are/3rs):\n'
+                    '\n'
+                    '- **Replacement**: avoiding or replacing the use of animals '
+                    'in areas where they otherwise\n'
+                    '  would have been used.\n'
+                    '- **Reduction**: minimising the number of animals used '
+                    'consistent with scientific aims.\n'
+                    '- **Refinement**: minimising the pain, suffering, distress or '
+                    'lasting harm that research\n'
+                    '  animals might experience.\n'
+                    '\n'
+                    'A method can serve any of the three, so NAMO describes animal '
+                    'models as well as organoids,\n'
+                    'organ-on-chip systems, 3D cell cultures, computational models '
+                    'and other New Approach\n'
+                    'Methodologies (NAMs).\n'
                     '\n'
                     '## Schema Organization\n'
                     '\n'
@@ -337,15 +355,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     '- [How to Curate Organoid '
                     'Papers](https://monarch-initiative.github.io/namo/how-to/curate-organoid-paper/)\n'
                     '- [How to Curate Organ-on-Chip '
-                    'Papers](https://monarch-initiative.github.io/namo/how-to/curate-organ-on-chip-paper/)\n'
-                    '\n'
-                    '## Community and Standards\n'
-                    '\n'
-                    'NAMO supports the 3Rs principles\n'
-                    '(Replacement, Reduction, Refinement) and contributes to the '
-                    'transition toward animal-free\n'
-                    'testing methodologies in safety assessment and biomedical '
-                    'research.\n',
+                    'Papers](https://monarch-initiative.github.io/namo/how-to/curate-organ-on-chip-paper/)\n',
      'id': 'https://w3id.org/monarch-initiative/namo',
      'imports': ['linkml:types'],
      'license': 'BSD-3-Clause',

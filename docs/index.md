@@ -2,7 +2,15 @@
 
 ## Overview
 
-The **New Approach Methodology Ontology and Schema (NAMO)** is a comprehensive data framework designed to standardize and integrate information about alternative methods to animal testing in biomedical research. Built on [LinkML](https://linkml.io/), NAMO provides a common vocabulary and data structure for describing diverse model systems, from cellular cultures and organ-on-chip devices to computational models and digital twins.
+The **New Approach Methodology Ontology and Schema (NAMO)** is a data framework for advancing the **3Rs**: the Replacement, Reduction and Refinement of animal use in research and testing, first set out by Russell and Burch in *The Principles of Humane Experimental Technique* (London: Methuen, 1959). Built on [LinkML](https://linkml.io/), NAMO provides a common vocabulary and data structure for describing model systems and methods, from animal models and cell cultures to organ-on-chip devices, computational models and digital twins.
+
+NAMO's scope is all three Rs, not replacement alone. In the [NC3Rs definitions](https://nc3rs.org.uk/who-we-are/3rs):
+
+- **Replacement**: avoiding or replacing the use of animals in areas where they otherwise would have been used.
+- **Reduction**: minimising the number of animals used consistent with scientific aims.
+- **Refinement**: minimising the pain, suffering, distress or lasting harm that research animals might experience.
+
+A method can serve any of the three, which is why NAMO describes animal models alongside non-animal ones.
 
 ## Why NAMO Matters
 
@@ -152,7 +160,7 @@ dataset = Dataset(
             organ_modeled={"id": "UBERON:0000955", "name": "brain"}
         ),
         QSARModel(
-            id="qsar_001", 
+            id="qsar_001",
             name="Hepatotoxicity Predictor",
             activity_endpoint="DILI classification"
         )

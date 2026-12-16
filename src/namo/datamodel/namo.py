@@ -1,12 +1,25 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-17T00:13:44
+# Generation date: 2026-12-17T00:49:17
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
-# description: NAMO (New Approach Methodology Ontology) is a comprehensive schema for representing diverse
-#   in vitro and in silico model systems used as alternatives to traditional animal testing.
-#   It supports organoids, organ-on-chip systems, 3D cell cultures, computational models, and
-#   other New Approach Methodologies (NAMs) used in toxicology, drug discovery, and biomedical research.
+# description: NAMO (New Approach Methodology Ontology and Schema) is a schema for describing the model
+#   systems and methods used in toxicology, drug discovery and biomedical research, built to
+#   advance the 3Rs: the Replacement, Reduction and Refinement of animal use, first set out by
+#   Russell and Burch in *The Principles of Humane Experimental Technique* (London: Methuen, 1959).
+#
+#   NAMO's scope is all three Rs, not replacement alone. In the
+#   [NC3Rs definitions](https://nc3rs.org.uk/who-we-are/3rs):
+#
+#   - **Replacement**: avoiding or replacing the use of animals in areas where they otherwise
+#     would have been used.
+#   - **Reduction**: minimising the number of animals used consistent with scientific aims.
+#   - **Refinement**: minimising the pain, suffering, distress or lasting harm that research
+#     animals might experience.
+#
+#   A method can serve any of the three, so NAMO describes animal models as well as organoids,
+#   organ-on-chip systems, 3D cell cultures, computational models and other New Approach
+#   Methodologies (NAMs).
 #
 #   ## Schema Organization
 #
@@ -179,12 +192,6 @@
 #   For detailed curation guidelines, see:
 #   - [How to Curate Organoid Papers](https://monarch-initiative.github.io/namo/how-to/curate-organoid-paper/)
 #   - [How to Curate Organ-on-Chip Papers](https://monarch-initiative.github.io/namo/how-to/curate-organ-on-chip-paper/)
-#
-#   ## Community and Standards
-#
-#   NAMO supports the 3Rs principles
-#   (Replacement, Reduction, Refinement) and contributes to the transition toward animal-free
-#   testing methodologies in safety assessment and biomedical research.
 #
 # license: BSD-3-Clause
 
