@@ -1317,7 +1317,7 @@ class Study(NamedThing):
                       'the model system names the study in `studies`, and the study '
                       'holds what was specific to that use, such as the cells, the '
                       "treatments and what was measured. That is the scope OECD's GLP "
-                      'Principles call a study plan (namo#52, namo#77).'],
+                      'Principles call a study plan, quoted below.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html',
                       'https://doi.org/10.1371/journal.pbio.3000410']})
@@ -1326,15 +1326,15 @@ class Study(NamedThing):
     biological_context: Optional[str] = Field(default=None, description="""tissue/region (anatomy), cell types, sex/age equivalents, mechanics (e.g., cyclic stretch), microenvironment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     perturbations: Optional[str] = Field(default=None, description="""exposure/dose/time; diet/drugs/toxicants""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     endpoints: Optional[str] = Field(default=None, description="""The biological or chemical processes, responses or effects this study assessed or predicted, such as phenotypes, function (TEER/leak, beating rate) and multi-omics. Free text; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'comments': ['OECD GD 34 defines an endpoint as "The biological or chemical '
-                      'process, response, or effect, assessed by a test"; "or '
-                      'predicted" is added here for in silico models, which predict an '
-                      'endpoint rather than assess one (namo#77).',
+                      'process, response, or effect, assessed by a test". This slot is '
+                      'broader by one word: an in silico model predicts an endpoint '
+                      'rather than assessing one.',
                       'These are the endpoints of one study. What a method can '
                       'measure, independent of any study, is a different thing, which '
                       "GIVIMP's second edition calls a method endpoint and illustrates "
                       'with "measured absorbance in a cytotoxicity assay". NAMO has no '
-                      'slot for it; that is namo#59, and a slot added there should '
-                      "carry that sense's own name rather than reuse this one."],
+                      'slot for that sense; a slot for it should carry its own name '
+                      'rather than reuse this one (namo#59).'],
          'domain_of': ['Study']} })
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
@@ -1438,40 +1438,36 @@ class ModelSystem(NamedThing):
                                                                                           'a '
                                                                                           'study.',
                                                                            'source': 'https://doi.org/10.1787/9789264078536-en'}},
-         'comments': ['Widened from the OECD definition of a test system in two ways, '
-                      'for the kinds of NAM NAMO has to describe (namo#77). The '
-                      'definition widened is the one quoted below from the OECD '
-                      'Principles of Good Laboratory Practice (as revised in 1997), '
-                      'ENV/MC/CHEM(98)17, OECD Series on Principles of Good Laboratory '
-                      'Practice and Compliance Monitoring No. 1, section 2.3 "Terms '
-                      'Concerning the Non-Clinical Health and Environmental Safety '
-                      'Study", item 6. It is the OECD\'s standing definition of the '
-                      "term, carried forward unchanged into the glossary of GIVIMP's "
-                      'second edition. "Computational" is added, because an in silico '
-                      'model has no biological, chemical or physical system; and "used '
-                      'in place of" is added, because standing in for something else '
-                      'is what makes a test system a model.',
+         'comments': ["This definition is broader than the OECD's test system, quoted "
+                      'below, in two ways. It covers computational systems, because an '
+                      'in silico model has no biological, chemical or physical system '
+                      'and is a model system nonetheless; and it requires standing in '
+                      'for another system, because that is what makes a test system a '
+                      'model.',
                       '"Native" marks the other side of the relation: the system the '
                       'model stands in for, as it occurs rather than as it is built to '
                       'be represented. It is the only adjective in the definition, and '
-                      'it is on the target rather than on the model, because no '
+                      'it sits on the target rather than on the model, because no '
                       'adjective holds across every kind of model system NAMO '
                       'describes. "Constructed" or "engineered" would exclude an '
                       'animal model that is a wild-type strain, and "surrogate" or '
-                      '"proxy" would only repeat "used in place of". See '
-                      'BiologicalSystem, which this term defines (namo#77).',
-                      'The first widening is still needed against current guidance. '
-                      'The second definition quoted below is from the Guidance '
+                      '"proxy" would only repeat "used in place of". The term is '
+                      'defined in BiologicalSystem.',
+                      'A commercial assay kit, including a proprietary one, is a model '
+                      "system, following GIVIMP's second edition, which counts a test "
+                      'kit as a test system.',
+                      'Where the two quoted definitions sit in their sources. The '
+                      'first is the OECD Principles of Good Laboratory Practice (as '
+                      'revised in 1997), ENV/MC/CHEM(98)17, OECD Series on Principles '
+                      'of Good Laboratory Practice and Compliance Monitoring No. 1, '
+                      'section 2.3 "Terms Concerning the Non-Clinical Health and '
+                      'Environmental Safety Study", item 6. The second is the Guidance '
                       'Document on Good In Vitro Method Practices (GIVIMP), Second '
                       'Edition, OECD Series on Testing and Assessment No. 421 (2025), '
-                      'Glossary. Note the series number: No. 286 is the 2018 first '
-                      'edition, which the second edition renumbered. It repeats the '
-                      'GLP wording and adds only that an in vitro test system is '
-                      'mainly biological and may have "some attributes of '
-                      'physical-chemical test systems", so an in silico model is '
-                      'outside it. Its addition that a test kit, including a '
-                      'proprietary one, is a test system does apply here, and NAMO '
-                      'follows it: a commercial assay kit is a model system.',
+                      'Glossary; No. 286 is the first edition, of 2018. GIVIMP carries '
+                      'the GLP sentence forward unchanged and adds that an in vitro '
+                      'test system is mainly biological and may have "some attributes '
+                      'of physical-chemical test systems".',
                       'A model system is not the method that uses it. A test method is '
                       'the model system together with the readout taken from it and, '
                       'where there is one, the prediction model that turns that '
@@ -1479,19 +1475,13 @@ class ModelSystem(NamedThing):
                       'TestMethodProtocol. Where the readout sits differs by kind of '
                       'model: separate from the system for cellular and animal models, '
                       'part of it for cell-free systems, and absent for in silico '
-                      'models, which predict an endpoint rather than measure one '
-                      '(namo#77, namo#59).',
+                      'models, which predict an endpoint rather than measure one.',
                       "One study's use of a model system is the model system together "
-                      'with the Study it is used in, reached through `studies`. There '
-                      'is no flag saying which a record is, and no pointer from a use '
-                      'to the method it uses: a record describes a model system, and '
-                      'what one study did with it belongs to that study. Two records '
-                      'that follow the same method say so by naming the same Protocol, '
-                      'which is what a shared method is. This replaces the '
-                      '`description_scope` flag and the `method` slot, whose range was '
-                      'ModelSystem although it related a use to a method, so it '
-                      'constrained nothing and could disagree with the flag (namo#52, '
-                      'namo#77).'],
+                      'with the Study it is used in, reached through `studies`. A '
+                      'record describes a model system, and what one study did with it '
+                      'belongs to that study. Two records that follow the same method '
+                      'say so by naming the same Protocol, which is what a shared '
+                      'method is.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
@@ -3276,8 +3266,8 @@ class Protocol(NamedThing):
                                                                                      'test '
                                                                                      'data.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
-         'comments': ['Three things a protocol is not (namo#77). A model system is the '
-                      'system itself, and carries the protocols that make or run it in '
+         'comments': ['Three things a protocol is not. A model system is the system '
+                      'itself, and carries the protocols that make or run it in '
                       "`protocols`. A study plan is one study's objectives and design, "
                       'which in NAMO is a Study, reached from a model system through '
                       '`studies`. A standard operating procedure covers routine '
@@ -3287,13 +3277,13 @@ class Protocol(NamedThing):
                       'procedure which describes how to perform testing methods or '
                       'assays or activities normally not specified in detail in study '
                       'plans or test guidelines".',
-                      'GIVIMP\'s second edition has no glossary entry for "protocol", '
-                      "although it is the OECD document closest to NAMO's subject, so "
-                      'GD 34 remains the source for the term.',
-                      'OECD GD 34 defines a protocol as the description of a test '
-                      'method. That restriction is dropped here, because a protocol '
-                      'for deriving a model system is not a test method, and such '
-                      'protocols are what NAMO most often needs to record (namo#9).',
+                      'The source is OECD GD 34, whose glossary is quoted below. '
+                      "GIVIMP's second edition, the OECD document closest to NAMO's "
+                      'subject, has no glossary entry for "protocol".',
+                      "This definition is broader than GD 34's, which admits only the "
+                      'description of a test method. A protocol for deriving a model '
+                      'system is not a test method, and such protocols are much of '
+                      'what NAMO has to record.',
                       "Related, but not an exact match, is EFO's growth protocol "
                       '(EFO:0003789), which covers instructions for growing a '
                       'biological sample. A protocol in this sense may also produce no '
@@ -3303,8 +3293,8 @@ class Protocol(NamedThing):
                       '`Dataset.protocols`, the way a Study is. It is not written '
                       'inside the model system because one protocol often serves '
                       'several: a staining and imaging method applied to six different '
-                      'cell systems is one protocol and six model systems (namo#77). A '
-                      'model system whose protocol is known only as prose keeps it in '
+                      'cell systems is one protocol and six model systems. A model '
+                      'system whose protocol is known only as prose keeps it in '
                       '`differentiation_method` and `culture_conditions` instead.'],
          'exact_mappings': ['OBI:0000272'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
@@ -3385,11 +3375,10 @@ class DerivationProtocol(Protocol):
                       'protocol. Isolating primary cells from tissue and immortalizing '
                       'a cell line are not derivation, because they obtain cells '
                       'rather than change what they are; `cell_source` records how a '
-                      "model's cells were obtained (namo#24, namo#77).",
+                      "model's cells were obtained.",
                       'Polarization and maturation count as derivation: a protocol '
                       'taking monocytes to M0 macrophages and then to M(LPS + IFN-γ) '
-                      'produces a cell state, and comparing such protocols is what '
-                      'namo#53 is about.',
+                      'produces a cell state.',
                       "The cells this protocol produces are the model system's "
                       "`cell_types`, and the protocol is reached from that record's "
                       '`protocols`. A derivation protocol has no model system of its '
@@ -3478,11 +3467,10 @@ class TestMethodProtocol(Protocol):
                                                                                      'and '
                                                                                      '“assay”.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
-         'comments': ['Defined here so that the two kinds of protocol NAMO needs can '
-                      'be told apart (namo#77). Its own attributes, for exposure, '
-                      'readout and the prediction model that interprets the result, '
-                      'are still to be added; a test method protocol is recorded with '
-                      "Protocol's own attributes until then.",
+         'comments': ["A test method protocol is recorded with Protocol's own "
+                      'attributes. Attributes of its own, for exposure, readout and '
+                      'the prediction model that interprets the result, are proposed '
+                      'in namo#77.',
                       'One document often holds both kinds. A Test Guideline describes '
                       'how to grow or reconstruct the test system and how to run the '
                       'test; record them as two protocols, linked from the same model '
@@ -3681,12 +3669,12 @@ class BiologicalSystem(NamedThing):
     A native biological system that a model system stands in for: the organism, organ, tissue, cell population or pathway that the model is used to obtain information about. It is the system as it occurs, not a system built or computed to represent it.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["This is the target side of the relation ModelSystem's "
-                      'definition names (namo#77). The two classes are defined against '
-                      'each other: a model system is a stand-in, and a biological '
-                      'system is what it stands in for. Nothing is both at once in a '
-                      "single ModelsRelationship, although one record's biological "
-                      "system can be another record's model system, as when an "
-                      'organoid is the system a computational model predicts.',
+                      'definition names. The two classes are defined against each '
+                      'other: a model system is a stand-in, and a biological system is '
+                      'what it stands in for. Nothing is both at once in a single '
+                      "ModelsRelationship, although one record's biological system can "
+                      "be another record's model system, as when an organoid is the "
+                      'system a computational model predicts.',
                       '"Native" is not a claim about being healthy, unperturbed or '
                       'human. A diseased human liver, an exposed population and a '
                       'wild-type mouse are each a native biological system when a '
@@ -4054,15 +4042,15 @@ class FunctionalAssay(NamedThing):
                                                                                      'assay.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
          'comments': ['NAMO uses "assay" in the sense of the measuring process within '
-                      "a test method, which is OBI's sense and GIVIMP's (namo#77).",
-                      'The conflation this choice avoids is not a historical one. OECD '
-                      'GD 34 (2005) makes "assay" a synonym of test method. GIVIMP\'s '
-                      'second edition (2025) carries both senses at once: its "assay" '
-                      'is a laboratory procedure for measuring a target or analyte, '
-                      'while its "testing method" is "also known as assay". So a '
-                      'source that calls its whole method an assay, as ToxCast and the '
-                      'OECD Test Guidelines do, is using the term in the other sense; '
-                      'in NAMO that is a model system with a TestMethodProtocol, not a '
+                      "a test method, which is OBI's sense and GIVIMP's.",
+                      'Sources differ on the term, and both senses are current. OECD '
+                      'GD 34 makes "assay" a synonym of test method. GIVIMP\'s second '
+                      'edition carries both senses at once: its "assay" is a '
+                      'laboratory procedure for measuring a target or analyte, while '
+                      'its "testing method" is "also known as assay". So a source that '
+                      'calls its whole method an assay, as ToxCast and the OECD Test '
+                      'Guidelines do, is using the term in the other sense; in NAMO '
+                      'that is a model system with a TestMethodProtocol, not a '
                       'FunctionalAssay.'],
          'exact_mappings': ['OBI:0000070'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
