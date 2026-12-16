@@ -1347,7 +1347,7 @@ class Study(NamedThing):
 
 class ModelSystem(NamedThing):
     """
-    A biological, chemical, physical or computational system used in place of a biological system of interest, to obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used for its own sake, and not as a stand-in for another, is not a model system.
+    A biological, chemical, physical or computational system used in place of a native biological system of interest, to obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used for its own sake, and not as a stand-in for another, is not a model system.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
          'alt_descriptions': {'https://doi.org/10.1787/5ba6777b-en': {'description': 'Test '
@@ -1444,6 +1444,15 @@ class ModelSystem(NamedThing):
                       'physical system; and "used in place of" is added, because '
                       'standing in for something else is what makes a test system a '
                       'model.',
+                      '"Native" marks the other side of the relation: the system the '
+                      'model stands in for, as it occurs rather than as it is built to '
+                      'be represented. It is the only adjective in the definition, and '
+                      'it is on the target rather than on the model, because no '
+                      'adjective holds across every kind of model system NAMO '
+                      'describes. "Constructed" or "engineered" would exclude an '
+                      'animal model that is a wild-type strain, and "surrogate" or '
+                      '"proxy" would only repeat "used in place of". See '
+                      'BiologicalSystem, which this term defines (namo#77).',
                       'The first widening is still needed against current guidance: '
                       "GIVIMP's second edition (2025) repeats the GLP wording and adds "
                       'only that an in vitro test system is mainly biological and may '
@@ -3656,7 +3665,25 @@ class MechanicalStimulation(NamedThing):
 
 
 class BiologicalSystem(NamedThing):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    """
+    A native biological system that a model system stands in for: the organism, organ, tissue, cell population or pathway that the model is used to obtain information about. It is the system as it occurs, not a system built or computed to represent it.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ["This is the target side of the relation ModelSystem's "
+                      'definition names (namo#77). The two classes are defined against '
+                      'each other: a model system is a stand-in, and a biological '
+                      'system is what it stands in for. Nothing is both at once in a '
+                      "single ModelsRelationship, although one record's biological "
+                      "system can be another record's model system, as when an "
+                      'organoid is the system a computational model predicts.',
+                      '"Native" is not a claim about being healthy, unperturbed or '
+                      'human. A diseased human liver, an exposed population and a '
+                      'wild-type mouse are each a native biological system when a '
+                      'model system is used to stand in for them.',
+                      'No ontology term is mapped here. OBI and BFO have no class for '
+                      'the target of a modelling relation as such, and binding this to '
+                      '"organism", "anatomical structure" or similar would be narrower '
+                      'than what the class has to hold.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
@@ -3669,7 +3696,7 @@ class BiologicalSystem(NamedThing):
 class ModelsRelationship(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    biological_system_modeled: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelsRelationship']} })
+    biological_system_modeled: Optional[str] = Field(default=None, description="""The native biological system this model system stands in for. See BiologicalSystem.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelsRelationship']} })
     is_computed: Optional[bool] = Field(default=None, description="""Indicates whether the model is computed or derived from experimental data.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelsRelationship']} })
     concordance: Optional[ConcordanceResult] = Field(default=None, description="""Metrics used to assess the concordance between the model system and the biological system, such as sensitivity, specificity, and accuracy.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelsRelationship']} })
     structured_concordance: Optional[StructuredConcordanceResult] = Field(default=None, description="""Detailed structured assessment of concordance between the model system and the biological system, with rich metadata and supporting evidence.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelsRelationship']} })

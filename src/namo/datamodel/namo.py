@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-16T00:27:15
+# Generation date: 2026-12-16T10:33:53
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -652,9 +652,9 @@ class Study(NamedThing):
 @dataclass(repr=False)
 class ModelSystem(NamedThing):
     """
-    A biological, chemical, physical or computational system used in place of a biological system of interest, to
-    obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system used
-    for its own sake, and not as a stand-in for another, is not a model system.
+    A biological, chemical, physical or computational system used in place of a native biological system of interest,
+    to obtain information about that system. What it stands in for, and how well, is recorded in `models`; a system
+    used for its own sake, and not as a stand-in for another, is not a model system.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -2487,6 +2487,11 @@ class MechanicalStimulation(NamedThing):
 
 @dataclass(repr=False)
 class BiologicalSystem(NamedThing):
+    """
+    A native biological system that a model system stands in for: the organism, organ, tissue, cell population or
+    pathway that the model is used to obtain information about. It is the system as it occurs, not a system built or
+    computed to represent it.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = NAMO["BiologicalSystem"]

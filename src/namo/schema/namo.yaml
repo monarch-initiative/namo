@@ -327,10 +327,10 @@ classes:
     is_a: NamedThing
     description: >-
       A biological, chemical, physical or computational system used in place of
-      a biological system of interest, to obtain information about that system.
-      What it stands in for, and how well, is recorded in `models`; a system
-      used for its own sake, and not as a stand-in for another, is not a model
-      system.
+      a native biological system of interest, to obtain information about that
+      system. What it stands in for, and how well, is recorded in `models`; a
+      system used for its own sake, and not as a stand-in for another, is not a
+      model system.
     comments:
       - >-
         Widened from OECD's test system in two ways, for the kinds of NAM NAMO
@@ -338,6 +338,15 @@ classes:
         silico model has no biological, chemical or physical system; and "used
         in place of" is added, because standing in for something else is what
         makes a test system a model.
+      - >-
+        "Native" marks the other side of the relation: the system the model
+        stands in for, as it occurs rather than as it is built to be
+        represented. It is the only adjective in the definition, and it is on
+        the target rather than on the model, because no adjective holds across
+        every kind of model system NAMO describes. "Constructed" or
+        "engineered" would exclude an animal model that is a wild-type strain,
+        and "surrogate" or "proxy" would only repeat "used in place of". See
+        BiologicalSystem, which this term defines (namo#77).
       - >-
         The first widening is still needed against current guidance: GIVIMP's
         second edition (2025) repeats the GLP wording and adds only that an in
@@ -2171,11 +2180,37 @@ classes:
 
   BiologicalSystem:
     is_a: NamedThing
+    description: >-
+      A native biological system that a model system stands in for: the
+      organism, organ, tissue, cell population or pathway that the model is
+      used to obtain information about. It is the system as it occurs, not a
+      system built or computed to represent it.
+    comments:
+      - >-
+        This is the target side of the relation ModelSystem's definition names
+        (namo#77). The two classes are defined against each other: a model
+        system is a stand-in, and a biological system is what it stands in
+        for. Nothing is both at once in a single ModelsRelationship, although
+        one record's biological system can be another record's model system,
+        as when an organoid is the system a computational model predicts.
+      - >-
+        "Native" is not a claim about being healthy, unperturbed or human. A
+        diseased human liver, an exposed population and a wild-type mouse are
+        each a native biological system when a model system is used to stand
+        in for them.
+      - >-
+        No ontology term is mapped here. OBI and BFO have no class for the
+        target of a modelling relation as such, and binding this to
+        "organism", "anatomical structure" or similar would be narrower than
+        what the class has to hold.
 
   ModelsRelationship:
     attributes:
       biological_system_modeled:
         range: BiologicalSystem
+        description: >-
+          The native biological system this model system stands in for. See
+          BiologicalSystem.
       is_computed:
         description: >-
           Indicates whether the model is computed or derived from experimental
