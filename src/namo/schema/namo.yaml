@@ -333,8 +333,15 @@ classes:
       model system.
     comments:
       - >-
-        Widened from OECD's test system in two ways, for the kinds of NAM NAMO
-        has to describe (namo#77). "Computational" is added, because an in
+        Widened from the OECD definition of a test system in two ways, for the
+        kinds of NAM NAMO has to describe (namo#77). The definition widened is
+        the one quoted below from the OECD Principles of Good Laboratory
+        Practice (as revised in 1997), ENV/MC/CHEM(98)17, OECD Series on
+        Principles of Good Laboratory Practice and Compliance Monitoring
+        No. 1, section 2.3 "Terms Concerning the Non-Clinical Health and
+        Environmental Safety Study", item 6. It is the OECD's standing
+        definition of the term, carried forward unchanged into the glossary of
+        GIVIMP's second edition. "Computational" is added, because an in
         silico model has no biological, chemical or physical system; and "used
         in place of" is added, because standing in for something else is what
         makes a test system a model.
@@ -348,8 +355,12 @@ classes:
         and "surrogate" or "proxy" would only repeat "used in place of". See
         BiologicalSystem, which this term defines (namo#77).
       - >-
-        The first widening is still needed against current guidance: GIVIMP's
-        second edition (2025) repeats the GLP wording and adds only that an in
+        The first widening is still needed against current guidance. The
+        second definition quoted below is from the Guidance Document on Good
+        In Vitro Method Practices (GIVIMP), Second Edition, OECD Series on
+        Testing and Assessment No. 421 (2025), Glossary. Note the series
+        number: No. 286 is the 2018 first edition, which the second edition
+        renumbered. It repeats the GLP wording and adds only that an in
         vitro test system is mainly biological and may have "some attributes of
         physical-chemical test systems", so an in silico model is outside it.
         Its addition that a test kit, including a proprietary one, is a test
