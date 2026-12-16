@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-16T11:36:22
+# Generation date: 2026-12-16T14:16:09
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -455,6 +455,10 @@ class MicrofluidicDesignId(NamedThingId):
 
 
 class MechanicalStimulationId(NamedThingId):
+    pass
+
+
+class EndpointId(NamedThingId):
     pass
 
 
@@ -2480,6 +2484,31 @@ class MechanicalStimulation(NamedThing):
 
         if self.duration_minutes is not None and not isinstance(self.duration_minutes, float):
             self.duration_minutes = float(self.duration_minutes)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class Endpoint(NamedThing):
+    """
+    A biological or chemical process, response or effect that a test method assesses, or that an in silico model
+    predicts.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["Endpoint"]
+    class_class_curie: ClassVar[str] = "namo:Endpoint"
+    class_name: ClassVar[str] = "Endpoint"
+    class_model_uri: ClassVar[URIRef] = NAMO.Endpoint
+
+    id: Union[str, EndpointId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, EndpointId):
+            self.id = EndpointId(self.id)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)

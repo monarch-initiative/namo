@@ -1267,7 +1267,7 @@ class Dataset(ConfiguredBaseModel):
 
     model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, description="""The protocol records this dataset holds, as `studies` holds its study records.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
 
 class NamedThing(ConfiguredBaseModel):
@@ -1325,17 +1325,7 @@ class Study(NamedThing):
     context_of_use: Optional[str] = Field(default=None, description="""What decision will this inform? Care? Policy? Drug approval?""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     biological_context: Optional[str] = Field(default=None, description="""tissue/region (anatomy), cell types, sex/age equivalents, mechanics (e.g., cyclic stretch), microenvironment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     perturbations: Optional[str] = Field(default=None, description="""exposure/dose/time; diet/drugs/toxicants""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
-    endpoints: Optional[str] = Field(default=None, description="""The biological or chemical processes, responses or effects this study assessed or predicted, such as phenotypes, function (TEER/leak, beating rate) and multi-omics. Free text; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'comments': ['OECD GD 34 defines an endpoint as "The biological or chemical '
-                      'process, response, or effect, assessed by a test". This slot is '
-                      'broader by one word: an in silico model predicts an endpoint '
-                      'rather than assessing one.',
-                      'These are the endpoints of one study. What a method can '
-                      'measure, independent of any study, is a different thing, which '
-                      "GIVIMP's second edition calls a method endpoint and illustrates "
-                      'with "measured absorbance in a cytotoxicity assay". NAMO has no '
-                      'slot for that sense; a slot for it should carry its own name '
-                      'rather than reuse this one (namo#59).'],
-         'domain_of': ['Study']} })
+    endpoints: Optional[str] = Field(default=None, description="""The endpoints this study assessed or predicted, as the study names them. Free text, not yet ranged over Endpoint (namo#59).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
@@ -3664,6 +3654,101 @@ class MechanicalStimulation(NamedThing):
     type: Literal["MechanicalStimulation"] = Field(default="MechanicalStimulation", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
+class Endpoint(NamedThing):
+    """
+    A biological or chemical process, response or effect that a test method assesses, or that an in silico model predicts.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'alt_descriptions': {'https://doi.org/10.1787/5ba6777b-en': {'description': 'Method '
+                                                                                     'endpoint: '
+                                                                                     'Quantitative '
+                                                                                     'or '
+                                                                                     'quantitative '
+                                                                                     'measurable '
+                                                                                     'characteristics '
+                                                                                     'that '
+                                                                                     'serve '
+                                                                                     'as '
+                                                                                     'indicators '
+                                                                                     'of '
+                                                                                     'a '
+                                                                                     'putatively '
+                                                                                     'pathologic '
+                                                                                     'process '
+                                                                                     'or '
+                                                                                     'related '
+                                                                                     'biochemical '
+                                                                                     'or '
+                                                                                     'molecular '
+                                                                                     'events, '
+                                                                                     'e.g., '
+                                                                                     'measured '
+                                                                                     'absorbance '
+                                                                                     'in '
+                                                                                     'a '
+                                                                                     'cytotoxicity '
+                                                                                     'assay '
+                                                                                     'or '
+                                                                                     'a '
+                                                                                     'skin '
+                                                                                     'irritation '
+                                                                                     'in '
+                                                                                     'vitro '
+                                                                                     'method.',
+                                                                      'source': 'https://doi.org/10.1787/5ba6777b-en'},
+                              'https://doi.org/10.1787/e1f1244b-en': {'description': 'Endpoint: '
+                                                                                     'The '
+                                                                                     'biological '
+                                                                                     'or '
+                                                                                     'chemical '
+                                                                                     'process, '
+                                                                                     'response, '
+                                                                                     'or '
+                                                                                     'effect, '
+                                                                                     'assessed '
+                                                                                     'by '
+                                                                                     'a '
+                                                                                     'test.',
+                                                                      'source': 'https://doi.org/10.1787/e1f1244b-en'}},
+         'comments': ["This definition is broader than OECD GD 34's, quoted below, in "
+                      'one respect: an in silico model predicts an endpoint rather '
+                      'than assessing one, and NAMO describes in silico models '
+                      'alongside test methods.',
+                      'Two senses are in use, and both are quoted below. An endpoint '
+                      "can be the process, response or effect itself, which is GD 34's "
+                      'sense and the one this class takes; or it can be the measurable '
+                      "characteristic that indicates it, which GIVIMP's second edition "
+                      'calls a method endpoint and illustrates with "measured '
+                      'absorbance in a cytotoxicity assay". The first is what a study '
+                      'or a method is about; the second is what an instrument reads. A '
+                      'class or slot for the second sense should carry its own name '
+                      'rather than reuse this one.',
+                      'The endpoint sense of "measurable characteristic that serves as '
+                      'an indicator" is close to a biomarker, and GIVIMP\'s wording '
+                      'for a method endpoint is a biomarker definition in all but '
+                      'name.',
+                      'Where the two quoted definitions sit in their sources. The '
+                      'first is OECD GD 34, ENV/JM/MONO(2005)14, section "Definitions '
+                      'and Glossary". The second is the Guidance Document on Good In '
+                      'Vitro Method Practices (GIVIMP), Second Edition, OECD Series on '
+                      "Testing and Assessment No. 421 (2025), Glossary. GIVIMP's entry "
+                      'reads "Quantitative or quantitative measurable '
+                      'characteristics", quoted here as published; "Qualitative or '
+                      'quantitative" appears to be intended.',
+                      'Three slots name an endpoint and none ranges over this class: '
+                      '`Study.endpoints`, `QSARModel.activity_endpoint` and '
+                      '`ModelDataSource.endpoints_measured`, each free text in the '
+                      "source's own wording. What they should range over, and which "
+                      'sense each means, is namo#59.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["Endpoint"] = Field(default="Endpoint", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
 class BiologicalSystem(NamedThing):
     """
     A native biological system that a model system stands in for: the organism, organ, tissue, cell population or pathway that the model is used to obtain information about. It is the system as it occurs, not a system built or computed to represent it.
@@ -4274,6 +4359,7 @@ CrossValidation.model_rebuild()
 MicrofluidicDesign.model_rebuild()
 ChannelDimensions.model_rebuild()
 MechanicalStimulation.model_rebuild()
+Endpoint.model_rebuild()
 BiologicalSystem.model_rebuild()
 ModelsRelationship.model_rebuild()
 ConcordanceResult.model_rebuild()
