@@ -33,7 +33,6 @@ description: >-
   defined approach to derive a point of departure for risk assessment rather
   than a hazard classification.
 type: "MLModel"
-description_scope: "METHOD"
 biological_organization_level: "SYSTEM"
 complexity_level: "HIGH"
 computational_method: >-

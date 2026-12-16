@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-15T23:51:55
+# Generation date: 2026-12-16T00:09:02
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -666,8 +666,6 @@ class ModelSystem(NamedThing):
     id: Union[str, ModelSystemId] = None
     models: Optional[Union[Union[dict, "ModelsRelationship"], list[Union[dict, "ModelsRelationship"]]]] = empty_list()
     protocols: Optional[Union[Union[str, ProtocolId], list[Union[str, ProtocolId]]]] = empty_list()
-    description_scope: Optional[Union[str, "DescriptionScopeEnum"]] = None
-    method: Optional[Union[str, ModelSystemId]] = None
     studies: Optional[Union[Union[str, StudyId], list[Union[str, StudyId]]]] = empty_list()
     references: Optional[Union[dict[Union[str, ReferenceId], Union[dict, "Reference"]], list[Union[dict, "Reference"]]]] = empty_dict()
 
@@ -679,12 +677,6 @@ class ModelSystem(NamedThing):
         if not isinstance(self.protocols, list):
             self.protocols = [self.protocols] if self.protocols is not None else []
         self.protocols = [v if isinstance(v, ProtocolId) else ProtocolId(v) for v in self.protocols]
-
-        if self.description_scope is not None and not isinstance(self.description_scope, DescriptionScopeEnum):
-            self.description_scope = DescriptionScopeEnum(self.description_scope)
-
-        if self.method is not None and not isinstance(self.method, ModelSystemId):
-            self.method = ModelSystemId(self.method)
 
         if not isinstance(self.studies, list):
             self.studies = [self.studies] if self.studies is not None else []
@@ -3860,22 +3852,6 @@ class MechanicalStimulationTypeEnum(EnumDefinitionImpl):
         name="MechanicalStimulationTypeEnum",
     )
 
-class DescriptionScopeEnum(EnumDefinitionImpl):
-    """
-    What a model system record describes: a method in general, or one study's use of it.
-    """
-    METHOD = PermissibleValue(
-        text="METHOD",
-        description="""The method in general: how the model is made and what it represents, independent of any one study, as a protocol, a product page or a review describes it.""")
-    USE = PermissibleValue(
-        text="USE",
-        description="""One study's use of a method: the cells, conditions and treatments that study used, as its paper reports them. This is the scope of a study plan, which OECD's GLP Principles define as \"a document which defines the objectives and experimental design for the conduct of the study\"; in NAMO, the Study holds that and the record points to it.""")
-
-    _defn = EnumDefinition(
-        name="DescriptionScopeEnum",
-        description="What a model system record describes: a method in general, or one study's use of it.",
-    )
-
 class CellSourceEnum(EnumDefinitionImpl):
     """
     How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's
@@ -4374,12 +4350,6 @@ slots.modelSystem__models = Slot(uri=NAMO.models, name="modelSystem__models", cu
 
 slots.modelSystem__protocols = Slot(uri=NAMO.protocols, name="modelSystem__protocols", curie=NAMO.curie('protocols'),
                    model_uri=NAMO.modelSystem__protocols, domain=None, range=Optional[Union[Union[str, ProtocolId], list[Union[str, ProtocolId]]]])
-
-slots.modelSystem__description_scope = Slot(uri=NAMO.description_scope, name="modelSystem__description_scope", curie=NAMO.curie('description_scope'),
-                   model_uri=NAMO.modelSystem__description_scope, domain=None, range=Optional[Union[str, "DescriptionScopeEnum"]])
-
-slots.modelSystem__method = Slot(uri=NAMO.method, name="modelSystem__method", curie=NAMO.curie('method'),
-                   model_uri=NAMO.modelSystem__method, domain=None, range=Optional[Union[str, ModelSystemId]])
 
 slots.modelSystem__studies = Slot(uri=NAMO.studies, name="modelSystem__studies", curie=NAMO.curie('studies'),
                    model_uri=NAMO.modelSystem__studies, domain=None, range=Optional[Union[Union[str, StudyId], list[Union[str, StudyId]]]])

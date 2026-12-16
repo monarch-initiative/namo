@@ -46,7 +46,6 @@ model_systems:
       insufficient to plot an R-R relationship", so the curve "serves only as
       an example relationship".
     type: "QuantitativeKERModel"
-    description_scope: "METHOD"
     upstream_key_event:
       name: "aromatase activity (the molecular initiating event)"
       key_event: "aop.events:36"
@@ -87,7 +86,6 @@ model_systems:
       liver lies between them. AOP-Wiki carries a non-adjacent relationship
       for this pair, which is the one cited here.
     type: "QuantitativeKERModel"
-    description_scope: "METHOD"
     upstream_key_event:
       name: "plasma E2 concentration (their KE #2)"
       key_event: "aop.events:219"
@@ -129,7 +127,6 @@ model_systems:
       -- were unavailable. The curve is nearly linear although the fitted
       model is a Hill model.
     type: "QuantitativeKERModel"
-    description_scope: "METHOD"
     upstream_key_event:
       name: "plasma Vtg concentration (their KE #4)"
       key_event: "aop.events:221"
@@ -170,7 +167,6 @@ model_systems:
       from a 9% to a 100% reduction in fecundity, rather than a single fitted
       curve.
     type: "QuantitativeKERModel"
-    description_scope: "METHOD"
     upstream_key_event:
       name: "fecundity (their KE #6)"
       key_event: "aop.events:78"
@@ -222,7 +218,6 @@ model_systems:
       record qaop:aromatase-reproductive-dysfunction-fathead-minnow-conolly
       describes.
     type: "QuantitativeAOPModel"
-    description_scope: "METHOD"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"

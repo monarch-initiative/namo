@@ -271,9 +271,22 @@ classes:
       A study is a structured investigation or analysis, often involving the
       collection and interpretation of data, to answer specific research
       questions or test hypotheses.
+    comments:
+      - >-
+        A study is also where one study's use of a model system lives: the
+        model system names the study in `studies`, and the study holds what
+        was specific to that use, such as the cells, the treatments and what
+        was measured. That is the scope OECD's GLP Principles call a study
+        plan (namo#52, namo#77).
     see_also:
       - https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html
       - https://doi.org/10.1371/journal.pbio.3000410
+    alt_descriptions:
+      https://doi.org/10.1787/9789264078536-en:
+        description: >-
+          Study plan means a document which defines the objectives and
+          experimental design for the conduct of the study, and includes any
+          amendments.
     attributes:
       context_of_use:
         description: >-
@@ -327,6 +340,17 @@ classes:
         and animal models, part of it for cell-free systems, and absent for in
         silico models, which predict an endpoint rather than measure one
         (namo#77, namo#59).
+      - >-
+        One study's use of a model system is the model system together with
+        the Study it is used in, reached through `studies`. There is no flag
+        saying which a record is, and no pointer from a use to the method it
+        uses: a record describes a model system, and what one study did with
+        it belongs to that study. Two records that follow the same method say
+        so by naming the same Protocol, which is what a shared method is. This
+        replaces the `description_scope` flag and the `method` slot, whose
+        range was ModelSystem although it related a use to a method, so it
+        constrained nothing and could disagree with the flag (namo#52,
+        namo#77).
     alt_descriptions:
       https://doi.org/10.1787/9789264078536-en:
         description: >-
@@ -342,31 +366,14 @@ classes:
         inlined: false
         description: >-
           The ids of the protocols this model system is made or run by. Each
-          protocol record stands on its own, as a method record does; see
-          Protocol.
-      description_scope:
-        range: DescriptionScopeEnum
-        description: >-
-          Whether this record describes a method in general or one study's use
-          of a method. Where a record comes from does not settle this: a review
-          can describe methods, and a paper comparing two assays can describe
-          the assays rather than its own use of them.
-      method:
-        range: ModelSystem
-        inlined: false
-        description: >-
-          For a record of one study's use, the id of the record that describes
-          the method it is a use of. The method record stands on its own; the
-          use record holds what is specific to the use, such as the cell line,
-          the differentiation day or the treatment. Leave it empty if no record
-          describes the method yet.
+          protocol record stands on its own; see Protocol.
       studies:
         range: Study
         multivalued: true
         inlined: false
         description: >-
-          For a record of one study's use, the ids of the studies it comes
-          from. Each study holds what the use was for: its context of use,
+          The ids of the studies that used this model system. Each study holds
+          what was specific to its use of it: its context of use,
           perturbations and endpoints.
       references:
         range: Reference
@@ -1542,10 +1549,10 @@ classes:
         Three things a protocol is not (namo#77). A model system is the system
         itself, and carries the protocols that make or run it in `protocols`. A
         study plan is one study's objectives and design, which in NAMO is a
-        Study, reached from a model system record whose description_scope is
-        USE. A standard operating procedure covers routine laboratory
-        operations a protocol relies on, such as thawing, passaging or
-        instrument calibration, and is not modelled here.
+        Study, reached from a model system through `studies`. A standard
+        operating procedure covers routine laboratory operations a protocol
+        relies on, such as thawing, passaging or instrument calibration, and is
+        not modelled here.
       - >-
         OECD GD 34 defines a protocol as the description of a test method. That
         restriction is dropped here, because a protocol for deriving a model
@@ -3154,30 +3161,6 @@ enums:
   # ==========================================
   # NEW ENUMS FOR ENHANCED NAM TAXONOMY
   # ==========================================
-
-  DescriptionScopeEnum:
-    description: >-
-      What a model system record describes: a method in general, or one study's
-      use of it.
-    comments:
-      - >-
-        METHOD does not mean "this record is a test method". It is the scope of
-        the description, not the kind of thing described. The clash with
-        OECD's test method is recorded in namo#77, which also asks whether
-        these values should be renamed GENERAL and STUDY_USE.
-    permissible_values:
-      METHOD:
-        description: >-
-          The method in general: how the model is made and what it represents,
-          independent of any one study, as a protocol, a product page or a
-          review describes it.
-      USE:
-        description: >-
-          One study's use of a method: the cells, conditions and treatments
-          that study used, as its paper reports them. This is the scope of a
-          study plan, which OECD's GLP Principles define as "a document which
-          defines the objectives and experimental design for the conduct of the
-          study"; in NAMO, the Study holds that and the record points to it.
 
   CellSourceEnum:
     description: >-

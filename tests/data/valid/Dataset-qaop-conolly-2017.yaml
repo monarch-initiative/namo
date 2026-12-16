@@ -48,7 +48,6 @@ model_systems:
       aromatase inhibition. Described here as Conolly et al. 2017 describe
       it; the model's own paper is Cheng et al. 2016.
     type: "KineticModel"
-    description_scope: "METHOD"
     data_sources:
       - source_name: >-
           laboratory experiments exposing fathead minnows to fadrozole
@@ -91,7 +90,6 @@ model_systems:
       per female are calculated. Described here as Conolly et al. 2017
       describe it.
     type: "KineticModel"
-    description_scope: "METHOD"
     computational_method: >-
       First-order kinetics of vitellogenin absorption into the oocyte, with a
       critical volume threshold for spawning; group spawning simulated over
@@ -137,7 +135,6 @@ model_systems:
       shows how a toxic equivalence calculation lets it predict the effects
       of a second, untested aromatase inhibitor, iprodione.
     type: "QuantitativeAOPModel"
-    description_scope: "METHOD"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     component_models:
