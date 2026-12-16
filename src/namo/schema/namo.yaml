@@ -250,10 +250,8 @@ classes:
         inlined_as_list: true
         multivalued: true
         description: >-
-          The protocols the model systems in this dataset are made or run by.
-          They sit beside the model systems rather than inside them, because
-          one protocol can be used by several model systems, each of which
-          reaches it by id through its own `protocols`.
+          The protocol records this dataset holds, as `studies` holds its
+          study records.
 
   NamedThing:
     description: >-
@@ -343,14 +341,9 @@ classes:
         multivalued: true
         inlined: false
         description: >-
-          The ids of the protocols that make or run this model system: how its
-          cells or structure are produced (DerivationProtocol), and how a test
-          method using it is carried out (TestMethodProtocol). Protocols are
-          referenced by id, not written out here, because one protocol is
-          often used by many model systems: a staining and imaging method
-          applied to six different cell systems is one protocol and six
-          records (namo#77). differentiation_method and culture_conditions
-          remain for a model system whose protocol is only known as prose.
+          The ids of the protocols this model system is made or run by. Each
+          protocol record stands on its own, as a method record does; see
+          Protocol.
       description_scope:
         range: DescriptionScopeEnum
         description: >-
@@ -1562,6 +1555,14 @@ classes:
         Related, but not an exact match, is EFO's growth protocol
         (EFO:0003789), which covers instructions for growing a biological
         sample. A protocol in this sense may also produce no sample at all.
+      - >-
+        A protocol is a record of its own, reached from a model system by id
+        through `ModelSystem.protocols` and held in `Dataset.protocols`, the
+        way a Study is. It is not written inside the model system because one
+        protocol often serves several: a staining and imaging method applied
+        to six different cell systems is one protocol and six model systems
+        (namo#77). A model system whose protocol is known only as prose keeps
+        it in `differentiation_method` and `culture_conditions` instead.
     see_also:
       - https://www.ebi.ac.uk/efo/EFO_0003789
     exact_mappings:
