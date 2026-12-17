@@ -1,0 +1,103 @@
+id: https://w3id.org/monarch-initiative/namo/nam-definitions
+name: nam_definitions
+title: NAM definitions compared
+description: >-
+  Schema for docs/background/nam-definitions.yaml, which records how different
+  organisations define "NAM" in their own words. It exists so that
+  linkml-reference-validator can check every quote against its source in
+  `just test` (_test-nam-definitions). It is not part of the NAMO schema.
+license: BSD-3-Clause
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dcterms: http://purl.org/dc/terms/
+  oa: http://www.w3.org/ns/oa#
+  namdef: https://w3id.org/monarch-initiative/namo/nam-definitions/
+default_prefix: namdef
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  DefinitionCollection:
+    tree_root: true
+    attributes:
+      sources:
+        range: DefinitionSource
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  DefinitionSource:
+    description: >-
+      One organisation's definition of NAMs, as given in one document.
+    attributes:
+      id:
+        identifier: true
+        description: A short key for the source.
+      organisation:
+        required: true
+      document:
+        required: true
+        description: >-
+          The document the definition is taken from, named as the source
+          names it.
+      url:
+        range: uri
+        required: true
+        description: Where the document can be read.
+      accessed_on:
+        range: date
+        required: true
+      cached:
+        range: boolean
+        required: true
+        description: >-
+          Whether the source's text is committed in references_cache/. False
+          for a page whose licence does not allow redistributing it; its
+          quotes are then checked against the live page.
+      purpose:
+        required: true
+        description: >-
+          What the source says NAMs are for, in summary. The quotes are the
+          evidence.
+      animals:
+        required: true
+        description: >-
+          Where the source draws the line on animal use, in summary.
+      quotes:
+        range: Quote
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  Quote:
+    description: A verbatim excerpt from the source, and what it is evidence for.
+    attributes:
+      about:
+        range: QuoteAspect
+        required: true
+      reference:
+        range: uriorcurie
+        required: true
+        description: >-
+          The source as linkml-reference-validator reads it: `url:` for a web
+          page, `file:` for a transcription held in this repository.
+        implements:
+          - dcterms:references
+      excerpt:
+        required: true
+        description: >-
+          Verbatim text from the source. `...` marks omitted text and `[ ]`
+          an editorial insertion.
+        implements:
+          - oa:exact
+
+enums:
+  QuoteAspect:
+    permissible_values:
+      PURPOSE:
+        description: What NAMs are used for.
+      ANIMALS:
+        description: Which uses of animals NAMs avoid, reduce or allow.
+      TERM:
+        description: How the source names or expands the acronym.

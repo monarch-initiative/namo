@@ -150,3 +150,11 @@ docs/schema/
 
 # Lock files linkml-term-validator leaves beside its cache
 cache/**/*.lock
+
+# references_cache/ entries that are not committed. A local file is always
+# re-read by linkml-reference-validator, so its cache entry is only a copy
+# (and is named after the absolute path). The NC3Rs and NCAC pages state no
+# licence that allows redistribution, so they are fetched live instead.
+references_cache/file_*
+references_cache/url_https___nc3rs.org.uk_*
+references_cache/url_https___acceleratecures.org_*

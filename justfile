@@ -85,7 +85,7 @@ deploy: site
 
 # Run all tests
 [group('model development')]
-test: _test-schema _test-python _test-examples _test-references
+test: _test-schema _test-python _test-examples _test-references _test-nam-definitions
 
 # Refresh the ontology definitions the schema quotes; adds them to cache/ (commit them)
 [group('model development')]
@@ -256,6 +256,18 @@ _test-references:
     total=$((total + checked))
   done <<< "$plan"
   echo "Reference titles checked across all examples: $total"
+
+# Check docs/background/nam-definitions.yaml: first against its own schema,
+# then every excerpt against the source it quotes (linkml-reference-validator,
+# with full text, unlike _test-references). Sources whose licence allows it are
+# read from the committed references_cache/; the NC3Rs and NCAC pages are not
+# committed (see .gitignore) and are fetched live.
+_test-nam-definitions:
+  uv run linkml-validate -s docs/background/nam_definitions_schema.yaml \
+    docs/background/nam-definitions.yaml
+  uv run linkml-reference-validator validate data docs/background/nam-definitions.yaml \
+    --schema docs/background/nam_definitions_schema.yaml \
+    --target-class DefinitionCollection
 
 # Run example tests. The console output (each example's input and re-emitted
 # output, in no fixed order) is a log, so it goes to tmp/, which is not tracked.

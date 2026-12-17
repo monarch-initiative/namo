@@ -1,0 +1,205 @@
+# How organisations define "NAM", in their own words. Read with
+# nam-definitions.md, which draws the comparison. Every excerpt is checked
+# against its source by linkml-reference-validator in `just test`
+# (_test-nam-definitions); the schema is nam_definitions_schema.yaml.
+sources:
+  - id: nih-complement-arie
+    organisation: NIH Common Fund, Complement-ARIE program
+    document: >-
+      RFA-RM-24-010: Complement-ARIE New Approach Methodologies (NAMs)
+      Technology Development Centers, "Key Terms, Definitions, and Uses in
+      this NOFO"
+    url: https://www.grants.nih.gov/grants/guide/rfa-files/RFA-RM-24-010.html
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: >-
+      Modelling human biology: disease models, including toxicology, in
+      biomedical research.
+    animals: >-
+      Laboratory and computer-based methods only; NAMs complement animal
+      models.
+    quotes:
+      - about: PURPOSE
+        reference: url:https://www.grants.nih.gov/grants/guide/rfa-files/RFA-RM-24-010.html
+        excerpt: >-
+          NAMs are laboratory (in vitro and in chemico) or computer-based (in
+          silico) research approaches intended to more accurately model human
+          biology, and when used alone, or in concert with others, enable
+          improved disease models, including toxicology as well as complex
+          human-relevant models
+      - about: ANIMALS
+        reference: url:https://www.grants.nih.gov/grants/guide/rfa-files/RFA-RM-24-010.html
+        excerpt: complement animal models in biomedical research
+
+  - id: nih-acd-working-group
+    organisation: NIH Advisory Committee to the Director (ACD) Working Group
+    document: >-
+      Catalyzing the Development and Use of Novel Alternative Methods, report
+      to the ACD, December 2023 (transcribed in working-group-report.md)
+    url: https://acd.od.nih.gov/working-groups/novel-alternatives.html
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: >-
+      Understanding human biology and treating human conditions; biomedical
+      research generally.
+    animals: >-
+      Non-animal methods that can reduce reliance on animal models for some
+      kinds of study.
+    quotes:
+      - about: TERM
+        reference: file:docs/background/working-group-report.md
+        excerpt: >-
+          These “Novel Alternative Methods” (NAMs, sometimes defined as New
+          Approach Methodologies, Non-Animal Methods, or New Alternative
+          Methods)
+      - about: PURPOSE
+        reference: file:docs/background/working-group-report.md
+        excerpt: >-
+          offering tremendous promise for enhancing understanding of the human
+          system and for more effectively treating human conditions
+      - about: ANIMALS
+        reference: file:docs/background/working-group-report.md
+        excerpt: >-
+          can potentially reduce reliance on animal model systems for specific
+          types of studies
+
+  - id: fda
+    organisation: US Food and Drug Administration (FDA)
+    document: New Approach Methodologies (NAMs), "Definitions"
+    url: https://www.fda.gov/science-research/science-and-research-special-topics/new-approach-methodologies-nams
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: >-
+      Safety, efficacy and quality of FDA-regulated products, including
+      pharmacodynamics and immunogenicity as well as toxicity.
+    animals: Reducing or replacing animal use.
+    quotes:
+      - about: PURPOSE
+        reference: url:https://www.fda.gov/science-research/science-and-research-special-topics/new-approach-methodologies-nams
+        excerpt: >-
+          innovative testing methods and strategies used to assess the safety,
+          efficacy, and quality of drugs, biologics, and other FDA-regulated
+          products
+      - about: PURPOSE
+        reference: url:https://www.fda.gov/science-research/science-and-research-special-topics/new-approach-methodologies-nams
+        excerpt: evaluate immunogenicity, toxicity, and pharmacodynamics in humans
+      - about: ANIMALS
+        reference: url:https://www.fda.gov/science-research/science-and-research-special-topics/new-approach-methodologies-nams
+        excerpt: reducing or replacing animal use
+
+  - id: ncac-glossary
+    organisation: National Center to Accelerate Cures (NCAC)
+    document: NAMs Glossary, "NAM (New Approach Methodology)"
+    url: https://acceleratecures.org/glossary
+    accessed_on: '2026-12-16'
+    cached: false
+    purpose: >-
+      Chemical hazard characterisation, risk assessment, pharmacology
+      profiling and drug development.
+    animals: Avoiding or reducing reliance on traditional animal testing.
+    quotes:
+      - about: PURPOSE
+        reference: url:https://acceleratecures.org/glossary
+        excerpt: >-
+          chemical hazard characterization, risk assessment, pharmacology
+          profiling, and drug development
+      - about: ANIMALS
+        reference: url:https://acceleratecures.org/glossary
+        excerpt: avoiding or reducing reliance on traditional animal testing
+
+  - id: iccvam
+    organisation: >-
+      Interagency Coordinating Committee on the Validation of Alternative
+      Methods (ICCVAM)
+    document: ICCVAM Biennial Report 2025, "ICCVAM Purpose"
+    url: https://ntp.niehs.nih.gov/iccvamreport/2025/about/01-iccvam-purpose
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: Information about chemical hazards and risk assessment.
+    animals: Any approach that supports the 3Rs.
+    quotes:
+      - about: ANIMALS
+        reference: url:https://ntp.niehs.nih.gov/iccvamreport/2025/about/01-iccvam-purpose
+        excerpt: >-
+          any technology, methodology, approach, or combination of these that
+          support the 3Rs
+      - about: PURPOSE
+        reference: url:https://ntp.niehs.nih.gov/iccvamreport/2025/about/01-iccvam-purpose
+        excerpt: >-
+          can be used to obtain information about chemical hazards and risk
+          assessments
+
+  - id: epa
+    organisation: US Environmental Protection Agency (EPA)
+    document: >-
+      EPA New Approach Methods: Efforts to Reduce Use of Vertebrate Animals in
+      Chemical Testing, "What are New Approach Methods?"
+    url: https://www.epa.gov/chemical-research/epa-new-approach-methods-efforts-reduce-use-vertebrate-animals-chemical-testing
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: Information on chemical hazard and risk assessment.
+    animals: Non-vertebrate methods; invertebrates are not excluded.
+    quotes:
+      - about: TERM
+        reference: url:https://www.epa.gov/chemical-research/epa-new-approach-methods-efforts-reduce-use-vertebrate-animals-chemical-testing
+        excerpt: The definition of NAMs has evolved over time.
+      - about: ANIMALS
+        reference: url:https://www.epa.gov/chemical-research/epa-new-approach-methods-efforts-reduce-use-vertebrate-animals-chemical-testing
+        excerpt: >-
+          any non-vertebrate animal technology, methodology, approach, or
+          combination thereof
+      - about: PURPOSE
+        reference: url:https://www.epa.gov/chemical-research/epa-new-approach-methods-efforts-reduce-use-vertebrate-animals-chemical-testing
+        excerpt: >-
+          that can be used to provide information on chemical hazard and risk
+          assessment
+
+  - id: efsa
+    organisation: European Food Safety Authority (EFSA)
+    document: New approach methodologies (NAMs), topic page
+    url: https://www.efsa.europa.eu/en/topics/new-approach-methodologies-nams
+    accessed_on: '2026-12-16'
+    cached: true
+    purpose: Hazard and risk assessment.
+    animals: Non-animal only.
+    quotes:
+      - about: ANIMALS
+        reference: url:https://www.efsa.europa.eu/en/topics/new-approach-methodologies-nams
+        excerpt: any non-animal approach, methodology, technology or combination of these
+      - about: PURPOSE
+        reference: url:https://www.efsa.europa.eu/en/topics/new-approach-methodologies-nams
+        excerpt: used in hazard and risk assessments
+
+  - id: nc3rs
+    organisation: >-
+      National Centre for the Replacement, Refinement and Reduction of Animals
+      in Research (NC3Rs)
+    document: >-
+      Replacement and NAMs – it's all in the NAMe; and The 3Rs, "Replacement"
+    url: https://nc3rs.org.uk/replacement-its-all-name
+    accessed_on: '2026-12-16'
+    cached: false
+    purpose: >-
+      The NC3Rs' own usage: assessing chemical or drug toxicity. It keeps
+      "non-animal methods" as the wider term.
+    animals: >-
+      Full and partial replacement; partial replacement admits animals not
+      considered capable of suffering.
+    quotes:
+      - about: TERM
+        reference: url:https://nc3rs.org.uk/replacement-its-all-name
+        excerpt: >-
+          The two most common uses of NAMs are to refer to non-animal methods
+          and new approach methodologies.
+      - about: PURPOSE
+        reference: url:https://nc3rs.org.uk/replacement-its-all-name
+        excerpt: >-
+          We use the term new approach methodologies specifically to refer to
+          full and partial replacement approaches for assessing chemical or
+          drug toxicity
+      - about: ANIMALS
+        reference: url:https://nc3rs.org.uk/who-we-are/3rs
+        excerpt: >-
+          Partial replacement includes the use of some animals that, based on
+          current scientific thinking, are not considered capable of
+          experiencing suffering.
