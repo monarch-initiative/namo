@@ -7,14 +7,30 @@ description: |
   advance the 3Rs: the Replacement, Reduction and Refinement of animal use, first set out by
   Russell and Burch in *The Principles of Humane Experimental Technique* (London: Methuen, 1959).
 
-  NAMO's scope is all three Rs, not replacement alone. In the
-  [NC3Rs definitions](https://nc3rs.org.uk/who-we-are/3rs):
+  NAMO's scope is all three Rs, not replacement alone. Each is given below as Russell and
+  Burch defined it, quoted by Hubrecht and Carter
+  ([Animals 2019](https://doi.org/10.3390/ani9100754)), and as the
+  [NC3Rs](https://nc3rs.org.uk/who-we-are/3rs) defines it today:
 
-  - **Replacement**: avoiding or replacing the use of animals in areas where they otherwise
-    would have been used.
-  - **Reduction**: minimising the number of animals used consistent with scientific aims.
-  - **Refinement**: minimising the pain, suffering, distress or lasting harm that research
-    animals might experience.
+  - **Replacement**
+    - Russell and Burch: "The substitution for conscious living higher animals of insentient
+      material"
+    - NC3Rs: "Avoiding or replacing the use of animals in areas where they otherwise would
+      have been used."
+  - **Reduction**
+    - Russell and Burch: "Reduction in the number of animals used to obtain information of
+      given amount and precision"
+    - NC3Rs: "Minimising the number of animals used consistent with scientific aims."
+  - **Refinement**
+    - Russell and Burch: "Any decrease in the severity of inhumane procedures applied to those
+      animals, which still have to be used."
+    - NC3Rs: "Minimising the pain, suffering, distress or lasting harm that research animals
+      might experience."
+
+  Refinement, in both versions, concerns animals that are still used, and Russell and Burch's
+  Replacement admits lower animals in place of "conscious living higher animals". The history
+  of the 3Rs, and how organisations define NAMs, are set out in
+  [How organisations define NAMs](https://monarch-initiative.github.io/namo/background/nam-definitions/).
 
   A method can serve any of the three, so NAMO describes animal models as well as organoids,
   organ-on-chip systems, 3D cell cultures, computational models and other New Approach

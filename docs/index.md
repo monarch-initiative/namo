@@ -4,13 +4,15 @@
 
 The **New Approach Methodology Ontology and Schema (NAMO)** is a data framework for advancing the **3Rs**: the Replacement, Reduction and Refinement of animal use in research and testing, first set out by Russell and Burch in *The Principles of Humane Experimental Technique* (London: Methuen, 1959). Built on [LinkML](https://linkml.io/), NAMO provides a common vocabulary and data structure for describing model systems and methods, from animal models and cell cultures to organ-on-chip devices, computational models and digital twins.
 
-NAMO's scope is all three Rs, not replacement alone. In the [NC3Rs definitions](https://nc3rs.org.uk/who-we-are/3rs):
+NAMO's scope is all three Rs, not replacement alone. Each is given below as Russell and Burch defined it, quoted by Hubrecht and Carter ([*Animals* 2019](https://doi.org/10.3390/ani9100754)), and as the [NC3Rs](https://nc3rs.org.uk/who-we-are/3rs) defines it today:
 
-- **Replacement**: avoiding or replacing the use of animals in areas where they otherwise would have been used.
-- **Reduction**: minimising the number of animals used consistent with scientific aims.
-- **Refinement**: minimising the pain, suffering, distress or lasting harm that research animals might experience.
+| | Russell and Burch (1959) | NC3Rs (current) |
+|---|---|---|
+| **Replacement** | "The substitution for conscious living higher animals of insentient material" | "Avoiding or replacing the use of animals in areas where they otherwise would have been used." |
+| **Reduction** | "Reduction in the number of animals used to obtain information of given amount and precision" | "Minimising the number of animals used consistent with scientific aims." |
+| **Refinement** | "Any decrease in the severity of inhumane procedures applied to those animals, which still have to be used." | "Minimising the pain, suffering, distress or lasting harm that research animals might experience." |
 
-A method can serve any of the three, which is why NAMO describes animal models alongside non-animal ones.
+Refinement, in both versions, concerns animals that are still used, and Russell and Burch's Replacement admits lower animals in place of "conscious living higher animals". A method can serve any of the three, which is why NAMO describes animal models alongside non-animal ones. The history of the 3Rs, from Marshall Hall's principles of 1831 to the NC3Rs, is set out in [How organisations define NAMs](background/nam-definitions.md).
 
 ## Why NAMO Matters
 

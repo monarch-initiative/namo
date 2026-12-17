@@ -26,6 +26,40 @@ classes:
         multivalued: true
         inlined_as_list: true
         required: true
+      three_rs:
+        range: Quote
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The 3Rs as Russell and Burch first defined them, and what has been
+          said of how those definitions have changed.
+      history:
+        range: HistoricalEvent
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          Dated events in the history of the 3Rs, in date order.
+
+  HistoricalEvent:
+    description: One dated event in the history of the 3Rs.
+    attributes:
+      id:
+        identifier: true
+        description: A short key for the event.
+      date:
+        required: true
+        pattern: "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        description: >-
+          When the event happened, to the precision the source gives (YYYY,
+          YYYY-MM or YYYY-MM-DD).
+      summary:
+        required: true
+        description: The event, in summary. The quotes are the evidence.
+      quotes:
+        range: Quote
+        multivalued: true
+        inlined_as_list: true
+        required: true
 
   DefinitionSource:
     description: >-
@@ -114,6 +148,10 @@ enums:
         description: How the source names or expands the acronym.
       DATE:
         description: Evidence for the source's `date`.
+      DEFINITION:
+        description: A definition of one of the 3Rs.
+      HISTORY:
+        description: Evidence for a historical event or change.
   DateBasis:
     permissible_values:
       ORGANISATION_LAUNCHED:

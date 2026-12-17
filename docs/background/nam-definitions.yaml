@@ -6,6 +6,137 @@
 # Sources are in chronological order of `date`. A web page gives a date it
 # was last updated or reviewed, not when its definition first appeared, so
 # `date_basis` says which date each one is.
+#
+# The 3Rs as Russell and Burch defined them, and their history, are quoted
+# from Hubrecht and Carter, "The 3Rs and Humane Experimental Technique:
+# Implementing Change", Animals 2019 (open access, CC BY), unless another
+# reference is given. The 1959 book itself has not been checked.
+three_rs:
+  - about: DEFINITION
+    reference: DOI:10.3390/ani9100754
+    excerpt: >-
+      Replacement: The substitution for conscious living higher animals of
+      insentient material
+  - about: DEFINITION
+    reference: DOI:10.3390/ani9100754
+    excerpt: >-
+      Reduction: Reduction in the number of animals used to obtain information
+      of given amount and precision
+  - about: DEFINITION
+    reference: DOI:10.3390/ani9100754
+    excerpt: >-
+      Refinement: Any decrease in the severity of inhumane procedures applied
+      to those animals, which still have to be used.
+  - about: DEFINITION
+    reference: url:https://nc3rs.org.uk/who-we-are/3rs
+    excerpt: >-
+      Avoiding or replacing the use of animals in areas where they otherwise
+      would have been used.
+  - about: DEFINITION
+    reference: url:https://nc3rs.org.uk/who-we-are/3rs
+    excerpt: Minimising the number of animals used consistent with scientific aims.
+  - about: DEFINITION
+    reference: url:https://nc3rs.org.uk/who-we-are/3rs
+    excerpt: >-
+      Minimising the pain, suffering, distress or lasting harm that research
+      animals might experience.
+  - about: HISTORY
+    reference: DOI:10.3390/ani9100754
+    excerpt: >-
+      Russell and Burch described them in this order reflecting the order in
+      which they should be addressed
+  - about: HISTORY
+    reference: DOI:10.3390/ani9100754
+    excerpt: >-
+      The Three Rs have remained much the same since their original
+      publication, although there have been minor changes of emphasis and of
+      definition.
+
+history:
+  - id: marshall-hall-principles
+    date: '1831'
+    summary: >-
+      Marshall Hall sets out five principles for physiological experiment
+      that embody much of the 3Rs, and repeats them in 1847.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          in 1831, in an introduction to his volume on the circulation of the
+          blood ... describes five principles for the prosecution of
+          physiology, which embodies much of the Three Rs
+  - id: london-medical-gazette
+    date: '1839'
+    summary: >-
+      An editorial in the London Medical Gazette advises against using live
+      animals where other evidence would do.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          The concept that animal use should be avoided (later encompassed by
+          the Principles of Reduction and Replacement) also appears in an 1839
+          editorial in the London Medical Gazette
+  - id: baas-bma-principles
+    date: '1871'
+    summary: >-
+      The British Association for the Advancement of Science and the British
+      Medical Association adopt principles to reduce harm.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          In 1871, the General Committee of The British Association for the
+          Advancement of Science and the British Medical Association adopted
+          principles aimed at the reduction of harm (Refinement)
+  - id: russell-appointed
+    date: '1954-07'
+    summary: >-
+      The Universities Federation for Animal Welfare (UFAW) appoints William
+      Russell to research humane methods; Rex Burch later joins him.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          in July 1954, UFAW appointed Dr William Russell to “undertake
+          research into the history and progress of the introduction of humane
+          methods into biological research with a view to encouraging further
+          such progress.”
+  - id: ufaw-symposium
+    date: '1957-05'
+    summary: >-
+      First formal presentation of the 3Rs, at a UFAW symposium.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          the first formal presentation of the Three Rs, albeit concentrating
+          on opportunities for Reduction, was as a presentation at a UFAW
+          Symposium, held in May 1957, on Humane Technique in the Laboratory
+  - id: principles-published
+    date: '1959'
+    summary: >-
+      Russell and Burch publish The Principles of Humane Experimental
+      Technique, the first statement of the 3Rs in print.
+    quotes:
+      - about: HISTORY
+        reference: DOI:10.3390/ani9100754
+        excerpt: >-
+          In 1959, Russell and Burch published The Principles of Humane
+          Experimental Technique ... in which they clearly laid out the Three
+          Rs for the first time in print.
+  - id: nc3rs-launched
+    date: '2004'
+    summary: >-
+      The NC3Rs is launched, the first government-funded national centre for
+      the 3Rs. See the nc3rs source below for the evidence.
+    quotes:
+      - about: HISTORY
+        reference: url:https://nc3rs.org.uk/who-we-are/our-mission
+        excerpt: >-
+          The NC3Rs was launched in 2004 in response to the House of Lords
+          Select Committee report on Animals in Scientific Procedures
+
 sources:
   - id: nc3rs
     organisation: >-
