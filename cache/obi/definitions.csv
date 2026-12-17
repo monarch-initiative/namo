@@ -1,2 +1,3 @@
 id,definition,retrieved
 OBI:0000070,A planned process that has the objective to produce information about a material entity (the evaluant) by examining it.,2026-12-17T01:32:39+00:00
+OBI:0000272,"A plan specification which has sufficient level of detail and quantitative information to communicate it between investigation agents, so that different investigation agents will reliably be able to independently reproduce the process.",2026-12-17T01:32:39+00:00

@@ -16,6 +16,7 @@ CL:0000160,goblet cell,2026-11-13T17:14:46.107340
 CL:0000164,enteroendocrine cell,2026-11-16T09:08:10.943603
 CL:0000182,hepatocyte,2026-11-13T17:14:44.137946
 CL:0000183,contractile cell,2026-11-13T17:14:52.062322
+CL:0000223,endodermal cell,2026-12-15T23:28:41.489602
 CL:0000235,macrophage,2026-11-13T17:14:52.115543
 CL:0000312,keratinocyte,2026-11-13T17:14:56.097214
 CL:0000451,dendritic cell,2026-11-13T17:14:52.113742
@@ -40,6 +41,7 @@ CL:0002138,endothelial cell of lymphatic vessel,2026-11-13T17:14:44.142596
 CL:0002139,endothelial cell of vascular tree,2026-11-13T17:14:51.030338
 CL:0002145,multiciliated columnar cell of tracheobronchial tree,2026-11-13T17:14:51.050143
 CL:0002204,tuft cell,2026-11-16T09:08:10.948167
+CL:0002248,pluripotent stem cell,2026-12-15T23:28:41.481851
 CL:0002250,intestinal crypt stem cell,2026-11-13T17:14:46.112211
 CL:0002293,epithelial cell of thymus,2026-11-13T17:14:55.081962
 CL:0002305,epithelial cell of distal tubule,2026-11-16T09:08:17.163543

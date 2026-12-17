@@ -1,0 +1,194 @@
+# A derivation protocol: human iPS cells to intestinal organoids, in the
+# cost-reduced form Takahashi et al. 2023 report. It is the protocol behind
+# Organoid-example-takahashi-2023, which reaches it through `protocols` and
+# whose `differentiation_method` holds the same thing as prose.
+#
+# It is a variant, so `based_on` points at the refined culture system the same
+# group published in 2018, which this protocol changes in two places: type I
+# collagen gel in place of Matrigel, and L-WRNH conditioned medium in place of
+# purchased growth factors. The steps below are the ones the 2023 paper gives
+# in its Methods; the 2018 protocol's own steps are not reproduced here.
+id: "protocol:takahashi_2023_hipso_derivation"
+name: "Cost-reduced human iPS cell to intestinal organoid differentiation"
+description: >-
+  Directed differentiation of human iPS cells (TkDN4-M) to intestinal
+  organoids, through definitive endoderm and mid/hindgut spheroids, with the
+  cost-reduction strategies this paper introduces: organoids are embedded in
+  reconstituted type I collagen gel rather than Matrigel, and expanded in
+  conditioned medium from L cells stably expressing R-spondin1, Noggin, Wnt3a
+  and HGF (L-WRNH) rather than in purchased recombinant factors.
+type: "DerivationProtocol"
+objective: >-
+  Produce human intestinal organoids, and the intestinal epithelial cells they
+  can be dispersed into, at a cost that allows large-scale culture and compound
+  screening.
+starting_cell_type:
+  id: "CL:0002248"
+  name: "pluripotent stem cell"
+target_cell_types:
+  - id: "CL:0002563"
+    name: "intestinal epithelial cell"
+target_structure:
+  id: "UBERON:0000160"
+  name: "intestine"
+based_on: "protocol:takahashi_2018_refined_organoid"
+total_duration:
+  has_numeric_value: 21.0
+  has_unit: "UO:0000033"
+steps:
+  - id: "protocol:takahashi_2023_hipso_derivation/step-1"
+    name: "Definitive endoderm induction, day 1"
+    step_number: 1
+    description: >-
+      Subconfluent iPS cells are treated in RPMI 1640 with activin A and
+      Wnt3a, with no serum on the first day.
+    duration:
+      has_numeric_value: 24.0
+      has_unit: "UO:0000032"
+    reagents:
+      - id: "protocol:takahashi_2023_hipso_derivation/step-1/activin-a"
+        name: "Activin A"
+        description: >-
+          Named in the paper as activin A. PR has no term for the activin A
+          dimer itself, so `substance` is left empty.
+        concentration:
+          has_numeric_value: 100.0
+          has_unit: "UO:0000275"
+        reagent_role: "Drives definitive endoderm specification"
+      - id: "protocol:takahashi_2023_hipso_derivation/step-1/wnt3a"
+        name: "Human Wnt3a"
+        substance: "PR:000017443"
+        concentration:
+          has_numeric_value: 20.0
+          has_unit: "UO:0000275"
+        reagent_role: "Activates Wnt signalling alongside activin A"
+      - id: "protocol:takahashi_2023_hipso_derivation/step-1/l-glutamine"
+        name: "L-glutamine"
+        substance: "CHEBI:18050"
+        concentration:
+          has_numeric_value: 2.0
+          has_unit: "UO:0000063"
+        reagent_role: "Medium supplement, in every step of endoderm induction"
+    conditions: >-
+      RPMI 1640 basal medium.
+  - id: "protocol:takahashi_2023_hipso_derivation/step-2"
+    name: "Definitive endoderm induction, days 2 and 3"
+    step_number: 2
+    description: >-
+      Activin A is continued with FGF2 added, in 0.2% defined FBS for 24 hours
+      and then 2% defined FBS for a further 24 hours.
+    duration:
+      has_numeric_value: 48.0
+      has_unit: "UO:0000032"
+    reagents:
+      - id: "protocol:takahashi_2023_hipso_derivation/step-2/activin-a"
+        name: "Activin A"
+        concentration:
+          has_numeric_value: 100.0
+          has_unit: "UO:0000275"
+        reagent_role: "Continues definitive endoderm specification"
+      - id: "protocol:takahashi_2023_hipso_derivation/step-2/fgf2"
+        name: "Human FGF2"
+        substance: "PR:000007489"
+        concentration:
+          has_numeric_value: 8.0
+          has_unit: "UO:0000275"
+        reagent_role: "Added once endoderm induction is under way"
+    conditions: >-
+      RPMI 1640 with 0.2% defined FBS for the first 24 hours, then 2% defined
+      FBS for the second.
+    resulting_state:
+      id: "CL:0000223"
+      name: "endodermal cell"
+  - id: "protocol:takahashi_2023_hipso_derivation/step-3"
+    name: "Mid- and hindgut differentiation"
+    step_number: 3
+    description: >-
+      Definitive endoderm cells are cultured with FGF4 and Wnt3a, both at a
+      high concentration, until free-floating spheroids appear.
+    duration:
+      has_numeric_value: 4.0
+      has_unit: "UO:0000033"
+    reagents:
+      - id: "protocol:takahashi_2023_hipso_derivation/step-3/fgf4"
+        name: "Human FGF4"
+        substance: "PR:000007495"
+        concentration:
+          has_numeric_value: 500.0
+          has_unit: "UO:0000275"
+        reagent_role: "Posteriorises the endoderm towards mid- and hindgut"
+      - id: "protocol:takahashi_2023_hipso_derivation/step-3/wnt3a"
+        name: "Human Wnt3a"
+        substance: "PR:000017443"
+        concentration:
+          has_numeric_value: 500.0
+          has_unit: "UO:0000275"
+        reagent_role: "Posteriorises the endoderm towards mid- and hindgut"
+    conditions: >-
+      RPMI 1640 with 2% defined FBS, for up to four days.
+  - id: "protocol:takahashi_2023_hipso_derivation/step-4"
+    name: "Three-dimensional expansion in collagen gel"
+    step_number: 4
+    description: >-
+      Free-floating spheroids are collected and transferred to a
+      three-dimensional gel, refed every two to three days for 14 days. This
+      is where the cost reduction sits: reconstituted type I collagen gel in
+      place of Matrigel, and L-WRNH conditioned medium in place of purchased
+      R-spondin1, Noggin and Wnt3a.
+    duration:
+      has_numeric_value: 14.0
+      has_unit: "UO:0000033"
+    reagents:
+      - id: "protocol:takahashi_2023_hipso_derivation/step-4/collagen-gel"
+        name: "Reconstituted type I collagen gel"
+        description: >-
+          The matrix the organoids are embedded in. A gel, with no single
+          ontology term, so `substance` is empty.
+        reagent_role: >-
+          Three-dimensional matrix, replacing Matrigel as the cost reduction
+      - id: "protocol:takahashi_2023_hipso_derivation/step-4/wrnh-cm"
+        name: "L-WRNH conditioned medium"
+        description: >-
+          Supernatant of L cells stably expressing human R-spondin1, human
+          Noggin, mouse Wnt3a and human HGF, prepared from 1.4 x 10^6 cells
+          per 35 mm plate over 72 hours. A conditioned medium, so no term
+          identifies it; the factors it supplies have PR terms of their own.
+        concentration:
+          has_numeric_value: 25.0
+          has_unit: "UO:0000165"
+        reagent_role: >-
+          Supplies R-spondin1, Noggin, Wnt3a and HGF in place of purchased
+          recombinant factors
+      - id: "protocol:takahashi_2023_hipso_derivation/step-4/egf"
+        name: "Mouse or human EGF"
+        substance: "PR:000060269"
+        concentration:
+          has_numeric_value: 50.0
+          has_unit: "UO:0000275"
+        reagent_role: "Supports organoid proliferation"
+    conditions: >-
+      Advanced DMEM/F-12 with HEPES, GlutaMAX and bovine serum albumin, in a
+      5% CO2 incubator at 37 degrees Celsius, with the medium replaced every
+      two to three days.
+    resulting_state:
+      id: "CL:0002563"
+      name: "intestinal epithelial cell"
+identity_markers:
+  - "Intestinal epithelial marker gene expression, by qRT-PCR"
+  - "Organoid morphology in the gel"
+acceptance_criteria:
+  - >-
+    Organoid proliferation and marker gene expression comparable to the same
+    organoids grown in Matrigel, which is the comparison this paper makes to
+    justify the substitution.
+references:
+  - id: "doi:10.1038/s41598-023-32438-2"
+    title: "Drug cytotoxicity screening using human intestinal organoids propagated with extensive cost-reduction strategies"
+    authors:
+      - "Takahashi Y"
+      - "Inoue Y"
+      - "Sato S"
+      - "Okabe T"
+      - "Kojima H"
+    journal: "Scientific Reports"
+    year: 2023

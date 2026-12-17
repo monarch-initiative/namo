@@ -1,5 +1,10 @@
-# A method record and a record of one study's use of it (issue #52). The use
-# points to the method with `method` and to its study with `studies`.
+# Two records of the same kind of model system, and one study's use of one of
+# them (issue #52). The first is a general description, drawn from a review.
+# The second is a patient-derived instance, which names the study it comes from
+# in `studies`; that study holds what was specific to the use. Nothing flags
+# either record as a method or a use, and neither points at the other: a use is
+# a model system together with its study, and two records following the same
+# method say so by naming the same Protocol (issue #77).
 model_systems:
   - id: "organoid:retinal-organoid-ipsc"
     name: "iPSC-derived retinal organoid"
@@ -9,7 +14,6 @@ model_systems:
       differentiation, including of retinal ganglion cells and photoreceptors,
       and to model retinal disease.
     type: "Organoid"
-    description_scope: "METHOD"
     biological_organization_level: "TISSUE"
     organ_modeled:
       id: "UBERON:0000966"
@@ -37,8 +41,6 @@ model_systems:
       intronic CEP290 c.2991+1655A>G mutation, treated with the
       splice-modulating oligonucleotide QR-110 across a dose series.
     type: "Organoid"
-    description_scope: "USE"
-    method: "organoid:retinal-organoid-ipsc"
     studies:
       - "study:dulla-2018-qr110"
     biological_organization_level: "TISSUE"
