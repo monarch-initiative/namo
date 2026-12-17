@@ -121,7 +121,7 @@ metamodel has a field for each case, so NAMO adds no slots of its own:
 
 | To record | Use | Example |
 |---|---|---|
-| The resource the `description` was taken from | `source` (one value) | The GLP Principles on `ModelSystem`; OECD GD 34 on `Protocol` and `Endpoint`; `OBI:0000070` on `FunctionalAssay` |
+| The resource the `description` was taken from | `source` (one value) | The GLP Principles on `ModelSystem`; OECD GD 34 on `Endpoint` |
 | A standard the element itself follows | `conforms_to` | None yet |
 | Related reading, such as a reporting guideline or exchange format for models of this kind | `see_also` | The SBML-qual and CoLoMoTo papers on `LogicalModel` |
 | Another definition of the same thing, from a primary source | `alt_descriptions`, keyed by where it came from | The definition from 10.1093/eurheartj/ehaa159 on `DigitalTwin` |
