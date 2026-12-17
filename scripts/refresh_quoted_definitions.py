@@ -12,7 +12,7 @@ reworded one, then commit the cache.
     uv run python scripts/refresh_quoted_definitions.py
 
 OECD and other publisher quotes are not handled here: their sources serve no
-retrievable full text, so they cannot be fetched (namo#109).
+retrievable full text, so they cannot be fetched (namo#110).
 """
 
 import csv

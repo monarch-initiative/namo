@@ -11,7 +11,7 @@ with `just refresh-quoted-definitions` and commit it.
 
 Quotes from publishers are not checked here. OECD serves no retrievable full
 text for its guidance documents, so the quotes from GD 34, the GLP Principles
-and GIVIMP cannot be fetched and compared; namo#109 covers pinning those
+and GIVIMP cannot be fetched and compared; namo#110 covers pinning those
 sources locally instead.
 """
 

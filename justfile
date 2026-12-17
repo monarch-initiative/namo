@@ -93,7 +93,7 @@ refresh-quoted-definitions:
   # Fetches each ontology definition the schema quotes in alt_descriptions, as
   # tests/test_quoted_definitions.py checks them offline in `just test`. Run it
   # after quoting a definition, or to see whether a release has reworded one,
-  # then commit cache/. Publisher quotes are not fetched; see namo#109.
+  # then commit cache/. Publisher quotes are not fetched; see namo#110.
   uv run python scripts/refresh_quoted_definitions.py
 
 # Check ontology terms in the schema and examples; adds new lookups to cache/ (commit them)
