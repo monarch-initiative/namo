@@ -87,6 +87,15 @@ deploy: site
 [group('model development')]
 test: _test-schema _test-python _test-examples _test-references
 
+# Refresh the ontology definitions the schema quotes; adds them to cache/ (commit them)
+[group('model development')]
+refresh-quoted-definitions:
+  # Fetches each ontology definition the schema quotes in alt_descriptions, as
+  # tests/test_quoted_definitions.py checks them offline in `just test`. Run it
+  # after quoting a definition, or to see whether a release has reworded one,
+  # then commit cache/. Publisher quotes are not fetched; see namo#109.
+  uv run python scripts/refresh_quoted_definitions.py
+
 # Check ontology terms in the schema and examples; adds new lookups to cache/ (commit them)
 [group('model development')]
 validate-terms:
