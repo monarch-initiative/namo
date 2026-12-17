@@ -39,6 +39,7 @@ model_systems:
       built on and tebuconazole the independent chemical it was challenged
       with.
     type: "AnimalModel"
+    description_scope: "USE"
     species:
       id: "NCBITaxon:7955"
       name: "Danio rerio"
@@ -58,6 +59,7 @@ model_systems:
       synthesis by ovarian granulosa cells, and AOP-Wiki carries no
       relationship for the pair, so key_event_relationship is empty.
     type: "QuantitativeKERModel"
+    description_scope: "METHOD"
     upstream_key_event:
       name: "aromatase inhibition"
       key_event: "aop.events:36"
@@ -93,6 +95,7 @@ model_systems:
       function with a steep exponent. AOP-Wiki carries a non-adjacent
       relationship for this pair, which is cited.
     type: "QuantitativeKERModel"
+    description_scope: "METHOD"
     upstream_key_event:
       name: "plasma E2 concentration"
       key_event: "aop.events:219"
@@ -127,6 +130,7 @@ model_systems:
       The proportion of mature oocytes against plasma vitellogenin
       concentration, fitted as a linear function.
     type: "QuantitativeKERModel"
+    description_scope: "METHOD"
     upstream_key_event:
       name: "plasma VTG concentration"
       key_event: "aop.events:221"
@@ -161,6 +165,7 @@ model_systems:
       fecundity and does not reach AOP 25's adverse outcome, population growth
       rate.
     type: "QuantitativeKERModel"
+    description_scope: "METHOD"
     upstream_key_event:
       name: "proportion of mature oocytes"
       key_event: "aop.events:309"
@@ -199,6 +204,7 @@ model_systems:
       counterpart, which is why `key_event` is optional on
       KeyEventReference.
     type: "QuantitativeKERModel"
+    description_scope: "METHOD"
     upstream_key_event:
       name: "proportion of mature oocytes"
       key_event: "aop.events:309"
@@ -238,6 +244,7 @@ model_systems:
       system, which is why this record and its quantitative key event
       relationships name the same source.
     type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"
@@ -309,6 +316,7 @@ model_systems:
       (Table S9). The fathead minnow data and base values come from Doering
       et al. 2019, not from this study.
     type: "QuantitativeAOPModel"
+    description_scope: "METHOD"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"

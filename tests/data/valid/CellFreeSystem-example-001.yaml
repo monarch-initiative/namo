@@ -19,6 +19,7 @@ description: >-
   effect and a direct explanation for dominant inheritance of a heterozygous
   variant.
 type: "CellFreeSystem"
+description_scope: "METHOD"
 biological_organization_level: "SUBCELLULAR"
 complexity_level: "MODERATE"
 test_system_components:

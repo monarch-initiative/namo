@@ -16,6 +16,7 @@ description: >-
   in chemico first tier of photosafety testing and underlies OECD Test
   Guideline 495.
 type: "PhysicochemicalAssay"
+description_scope: "METHOD"
 complexity_level: "LOW"
 test_system_components:
   - "Test substance in aqueous buffer"

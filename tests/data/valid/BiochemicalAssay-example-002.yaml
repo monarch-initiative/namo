@@ -15,6 +15,7 @@ description: >-
   activity to 70% of wild type. The protein is expressed in cells but measured
   as purified protein with no cells present, so it is a cell-free system.
 type: "BiochemicalAssay"
+description_scope: "METHOD"
 biological_organization_level: "SUBCELLULAR"
 complexity_level: "LOW"
 test_system_components:
