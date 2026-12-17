@@ -1,0 +1,122 @@
+# A deep learning algorithm that detects and quantifies histopathological
+# findings in whole-slide images of rat liver, from a nonclinical safety
+# setting.
+#
+# Why it is here (monarch-initiative/namo#109): it is the review's worked
+# example of an AI model that does not stand in for an animal study but sits
+# inside one, reading the slides that study produced. Recording it next to
+# MLModel-tox-gan-chen-2022.yaml shows the two ways the review says AI meets
+# animal models -- replacing the data, or reading it -- and shows that
+# `data_sources` distinguishes them: here the animal study is the source of
+# every image the model is given, at prediction time and not only at training
+# time, so the same in vivo system appears under two roles.
+#
+# Sources and their limits. Everything recorded here is as stated in Behl et
+# al. 2026 (DOI:10.1177/10915818261494578), which was read in full. Shimazaki
+# et al. 2022, the primary paper, was not read. The review gives one
+# performance figure, "correctly classifying approximately 75% of specimens
+# across several lesion categories", with no statement of what was counted or
+# over how many specimens, so it is recorded as the review's words in free
+# text and not as a number. Which rat strain, laboratory and imaging platform
+# were used is not recorded either: the review says only that each was single
+# and specific, which is the point it draws from them.
+#
+# Gaps this example ran into, beyond those in MLModel-tox-gan-chen-2022.yaml:
+#   - MLModel has no slot for a model's limits of generalizability. The
+#     review's central caution about this model -- that it was developed in
+#     one institution, one rat strain, one slide preparation workflow and one
+#     imaging platform, and so may degrade elsewhere -- has to go in
+#     `prediction_scope`, mixed in with what the model predicts.
+#   - Nothing records that a human expert validates the output before it is
+#     used, which is the review's condition on models of this kind. It is said
+#     in `description`.
+id: "mlmodel:rat-liver-wsi-lesion-classification"
+name: "Deep learning classification and quantification of rat liver histopathological lesions in whole-slide images"
+description: >-
+  A deep learning algorithm that detects, classifies and quantifies multiple
+  histopathological findings in whole-slide images of rat liver from
+  nonclinical safety studies. The review reports that it correctly classified
+  approximately 75% of specimens across several lesion categories and that its
+  outputs correlated with expert pathologist diagnoses; that performance was
+  strongest for lesions with clearly defined morphological boundaries, such as
+  vacuolation and single-cell necrosis; and that findings with gradual or
+  ambiguous transitions, such as hepatocellular hypertrophy, were less
+  reliably detected, which matters because such findings are prevalent in
+  repeat-dose toxicity studies. The review positions models of this kind as
+  adjuncts to, rather than replacements for, expert pathology evaluation, with
+  the pathologist validating the output.
+type: "MLModel"
+biological_organization_level: "TISSUE"
+complexity_level: "MODERATE"
+computational_method: >-
+  Deep learning on whole-slide images, for lesion detection, classification
+  and quantification. The review names no architecture.
+software_platform: >-
+  Not stated in the review; it records only that one imaging platform was used
+  throughout, which is part of why the result may not carry to other
+  laboratories.
+ml_algorithm: "DEEP_LEARNING"
+feature_types:
+  - "IMAGING"
+model_interpretability: "BLACK_BOX"
+data_sources:
+  - source_name: >-
+      rat liver whole-slide images from a single institution's nonclinical
+      safety studies, with one rat strain, slide preparation workflow and
+      imaging platform; no record for that animal model exists here, so
+      source_model is empty
+    role: "MODEL_BUILDING"
+    endpoints_measured:
+      - "histopathological lesions in liver, by category"
+    species:
+      id: "NCBITaxon:10116"
+      name: "Rattus norvegicus"
+  - source_name: >-
+      the rat liver whole-slide images of each study the model is applied to
+    role: "PREDICTION_INPUT"
+    endpoints_measured:
+      - "liver histopathology, as whole-slide images"
+    species:
+      id: "NCBITaxon:10116"
+      name: "Rattus norvegicus"
+prediction_scope: >-
+  Detection, classification and quantification of histopathological findings
+  in rat liver whole-slide images, under conditions close to those it was
+  developed in. The review's caution is about generalizability rather than
+  accuracy: the work was conducted within a single institutional setting,
+  using a specific rat strain, slide preparation workflow and imaging
+  platform, and the review states that models trained under such narrowly
+  defined conditions are difficult to deploy across the diversity of datasets
+  met in regulatory toxicology without significant performance degradation.
+  Within those conditions, its reliability differs by finding: better for
+  lesions with clearly defined morphological boundaries than for those with
+  gradual transitions.
+references:
+  - id: "PMID:35516841"
+    title: "Deep learning-based image-analysis algorithm for classification and quantification of multiple histopathological lesions in rat liver"
+    authors:
+      - "Shimazaki T"
+      - "Deshpande A"
+      - "Hajra A"
+      - "Thomas T"
+      - "Muta K"
+      - "Yamada N"
+      - "Yasui Y"
+      - "Shoda T"
+    journal: "Journal of Toxicologic Pathology"
+    year: 2022
+  - id: "DOI:10.1177/10915818261494578"
+    title: "Artificial Intelligence and Machine Learning in Drug Discovery and Development: Is Imperfect AI Better than an Animal Model?"
+    authors:
+      - "Behl M"
+      - "Auerbach SS"
+      - "Hosseini-Gerami L"
+      - "Schafer K"
+      - "Singh B"
+      - "Hartung T"
+      - "McDuffie JE"
+      - "Humfrey W"
+      - "McDonagh JL"
+      - "Roberts R"
+    journal: "International Journal of Toxicology"
+    year: 2026
