@@ -9,11 +9,40 @@ Each organisation defines NAMs for its own remit. A regulator of chemicals defin
 
 ## Background
 
-Russell and Burch set out the 3Rs in *The Principles of Humane Experimental Technique* (London: Methuen, 1959).
+Unless another source is named, the history and the original definitions below are quoted from Hubrecht and Carter, "The 3Rs and Humane Experimental Technique: Implementing Change", *Animals* 2019 ([doi:10.3390/ani9100754](https://doi.org/10.3390/ani9100754)). The 1959 book itself has not been checked.
 
-The NC3Rs, the UK's National Centre for the Replacement, Refinement and Reduction of Animals in Research, came 45 years later. "The NC3Rs was launched in 2004 in response to the House of Lords Select Committee report on Animals in Scientific Procedures, which recommended the establishment of a national centre to increase the focus on the 3Rs" ([NC3Rs, Our mission](https://nc3rs.org.uk/who-we-are/our-mission)). It was "the first government-funded national centre set up to focus on the Three Rs" (Hubrecht and Carter, *Animals* 2019, [doi:10.3390/ani9100754](https://doi.org/10.3390/ani9100754)).
+### The 3Rs as first defined
 
-Apart from the undated NC3Rs page, the documents compared here date from the end of 2023 onward. Their definitions have not stood still: EPA says of its own that "The definition of NAMs has evolved over time."
+Russell and Burch defined the 3Rs in *The Principles of Humane Experimental Technique* (London: Methuen, 1959):
+
+| | Russell and Burch (1959) | [NC3Rs](https://nc3rs.org.uk/who-we-are/3rs) (current) |
+|---|---|---|
+| **Replacement** | "The substitution for conscious living higher animals of insentient material" | "Avoiding or replacing the use of animals in areas where they otherwise would have been used." |
+| **Reduction** | "Reduction in the number of animals used to obtain information of given amount and precision" | "Minimising the number of animals used consistent with scientific aims." |
+| **Refinement** | "Any decrease in the severity of inhumane procedures applied to those animals, which still have to be used." | "Minimising the pain, suffering, distress or lasting harm that research animals might experience." |
+
+"Russell and Burch described them in this order reflecting the order in which they should be addressed", and "The Three Rs have remained much the same since their original publication, although there have been minor changes of emphasis and of definition."
+
+Two points in the originals bear on NAMO's scope:
+
+- **Replacement** substitutes "insentient material" for "conscious living higher animals", so lower animals can count as replacements. The NC3Rs' partial replacement and EPA's non-vertebrate line follow from this; a strict non-animal reading does not.
+- **Refinement** applies to animals "which still have to be used". Animal use is inside the 3Rs by definition.
+
+### Timeline
+
+The ideas are older than the name.
+
+| Date | Event |
+|---|---|
+| 1831 | Marshall Hall, "in an introduction to his volume on the circulation of the blood … describes five principles for the prosecution of physiology, which embodies much of the Three Rs". He restated them in 1847. |
+| 1839 | "The concept that animal use should be avoided (later encompassed by the Principles of Reduction and Replacement) also appears in an 1839 editorial in the London Medical Gazette". |
+| 1871 | "the General Committee of The British Association for the Advancement of Science and the British Medical Association adopted principles aimed at the reduction of harm (Refinement)". |
+| July 1954 | The Universities Federation for Animal Welfare (UFAW) "appointed Dr William Russell to “undertake research into the history and progress of the introduction of humane methods into biological research with a view to encouraging further such progress.”" Rex Burch, a microbiologist, joined him. |
+| May 1957 | "the first formal presentation of the Three Rs, albeit concentrating on opportunities for Reduction, was as a presentation at a UFAW Symposium, held in May 1957, on Humane Technique in the Laboratory". |
+| 1959 | "Russell and Burch published The Principles of Humane Experimental Technique … in which they clearly laid out the Three Rs for the first time in print." |
+| 2004 | "The NC3Rs was launched in 2004 in response to the House of Lords Select Committee report on Animals in Scientific Procedures, which recommended the establishment of a national centre to increase the focus on the 3Rs" ([NC3Rs, Our mission](https://nc3rs.org.uk/who-we-are/our-mission)). It was "the first government-funded national centre set up to focus on the Three Rs". |
+
+Apart from the undated NC3Rs page, the definitions of NAMs compared below date from the end of 2023 onward, 64 years after *The Principles* and nearly two centuries after Marshall Hall. They have not stood still: EPA says of its own that "The definition of NAMs has evolved over time."
 
 ## Comparison
 

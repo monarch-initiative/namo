@@ -259,17 +259,17 @@ _test-references:
 
 # Check docs/background/nam-definitions.yaml: against its own schema, then
 # every excerpt against the source it quotes (linkml-reference-validator, with
-# full text, unlike _test-references), then that the sources are in date
-# order. Sources whose licence allows it are read from the committed
-# references_cache/; the NC3Rs and NCAC pages are not committed (see
-# .gitignore) and are fetched live.
+# full text, unlike _test-references), then that its history and its sources
+# are each in date order. Sources whose licence allows it are read from the
+# committed references_cache/; the NC3Rs and NCAC pages are not committed
+# (see .gitignore) and are fetched live.
 _test-nam-definitions:
   uv run linkml-validate -s docs/background/nam_definitions_schema.yaml \
     docs/background/nam-definitions.yaml
   uv run linkml-reference-validator validate data docs/background/nam-definitions.yaml \
     --schema docs/background/nam_definitions_schema.yaml \
     --target-class DefinitionCollection
-  uv run python -c 'import sys, yaml; d = [s["date"] for s in yaml.safe_load(open(sys.argv[1]))["sources"]]; sys.exit(0 if d == sorted(d) else "nam-definitions.yaml: sources are not in date order: " + ", ".join(d))' docs/background/nam-definitions.yaml
+  uv run python -c 'import sys, yaml; f = yaml.safe_load(open(sys.argv[1])); bad = [k for k in ("history", "sources") if [x["date"] for x in f.get(k, [])] != sorted(x["date"] for x in f.get(k, []))]; sys.exit("nam-definitions.yaml: not in date order: " + ", ".join(bad) if bad else 0)' docs/background/nam-definitions.yaml
 
 # Run example tests. The console output (each example's input and re-emitted
 # output, in no fixed order) is a log, so it goes to tmp/, which is not tracked.
