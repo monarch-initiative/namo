@@ -2366,8 +2366,14 @@ classes:
         method an assay, as ToxCast and the OECD Test Guidelines do, is using
         the term in the other sense; in NAMO that is a model system, not a
         FunctionalAssay.
-    source: http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl
-    exact_mappings:
+      - >-
+        This class is not mapped to OBI:0000070, although its definition is
+        drawn from it and quotes it below. OBI's assay is the planned process
+        alone, while this class carries `assay_result`, `reference_value` and
+        `units` as well, so it is a measurement together with its result.
+        Whether the result belongs here, and whether a name such as functional
+        measurement or functional readout would say what it holds, is namo#113.
+    close_mappings:
       - OBI:0000070
     alt_descriptions:
       http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl:

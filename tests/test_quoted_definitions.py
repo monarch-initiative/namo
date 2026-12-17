@@ -54,7 +54,8 @@ def quoted_ontology_definitions():
             prefix = key[len(OBO_PURL) :].split("/")[0].upper()
             mappings = [
                 m
-                for m in (class_def.get("exact_mappings") or [])
+                for key in ("exact_mappings", "close_mappings")
+                for m in (class_def.get(key) or [])
                 if m.startswith(f"{prefix}:")
             ]
             found.append(
@@ -95,8 +96,8 @@ def test_schema_quotes_an_ontology_definition():
 def test_quoted_definition_matches_the_ontology(class_name, prefix, curie, quoted):
     assert curie is not None, (
         f"{class_name} quotes a {prefix} definition in alt_descriptions but does not "
-        f"have exactly one exact_mapping into {prefix}, so there is no way to tell "
-        f"which term the quote is of"
+        f"have exactly one exact_ or close_mapping into {prefix}, so there is no way "
+        f"to tell which term the quote is of"
     )
 
     cached = cached_definitions(prefix)

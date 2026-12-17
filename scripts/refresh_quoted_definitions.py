@@ -43,14 +43,15 @@ def quoted_ontology_definitions(schema: dict) -> list[tuple[str, str, str, str]]
             prefix = key[len(OBO_PURL) :].split("/")[0].upper()
             mappings = [
                 m
-                for m in (class_def.get("exact_mappings") or [])
+                for key in ("exact_mappings", "close_mappings")
+                for m in (class_def.get(key) or [])
                 if m.startswith(f"{prefix}:")
             ]
             if len(mappings) != 1:
                 raise SystemExit(
                     f"error: {class_name} quotes {prefix} in alt_descriptions but has "
-                    f"{len(mappings)} exact_mappings into {prefix}; exactly one is needed "
-                    f"to say which term the quote defines"
+                    f"{len(mappings)} exact_ or close_mappings into {prefix}; exactly one "
+                    f"is needed to say which term the quote defines"
                 )
             found.append(
                 (class_name, prefix, mappings[0], (value or {}).get("description", ""))

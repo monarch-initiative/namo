@@ -3841,6 +3841,7 @@ class FunctionalAssay(NamedThing):
                                                                                      'with '
                                                                                      'assay.',
                                                                       'source': 'https://doi.org/10.1787/e1f1244b-en'}},
+         'close_mappings': ['OBI:0000070'],
          'comments': ['NAMO uses "assay" in the sense of the measuring process within '
                       "a test method, which is OBI's sense and GIVIMP's.",
                       'Sources differ on the term, and both senses are current. OECD '
@@ -3850,10 +3851,15 @@ class FunctionalAssay(NamedThing):
                       'its "testing method" is "also known as assay". So a source that '
                       'calls its whole method an assay, as ToxCast and the OECD Test '
                       'Guidelines do, is using the term in the other sense; in NAMO '
-                      'that is a model system, not a FunctionalAssay.'],
-         'exact_mappings': ['OBI:0000070'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'source': 'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl'})
+                      'that is a model system, not a FunctionalAssay.',
+                      'This class is not mapped to OBI:0000070, although its '
+                      "definition is drawn from it and quotes it below. OBI's assay is "
+                      'the planned process alone, while this class carries '
+                      '`assay_result`, `reference_value` and `units` as well, so it is '
+                      'a measurement together with its result. Whether the result '
+                      'belongs here, and whether a name such as functional measurement '
+                      'or functional readout would say what it holds, is namo#113.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     assay_type: Optional[str] = Field(default=None, description="""Type of functional assay (e.g., TEER, permeability, metabolic activity).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
     assay_result: Optional[float] = Field(default=None, description="""Quantitative result of the assay.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
