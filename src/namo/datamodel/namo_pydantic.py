@@ -1325,7 +1325,7 @@ class Study(NamedThing):
     context_of_use: Optional[str] = Field(default=None, description="""What decision will this inform? Care? Policy? Drug approval?""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     biological_context: Optional[str] = Field(default=None, description="""tissue/region (anatomy), cell types, sex/age equivalents, mechanics (e.g., cyclic stretch), microenvironment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     perturbations: Optional[str] = Field(default=None, description="""exposure/dose/time; diet/drugs/toxicants""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
-    endpoints: Optional[str] = Field(default=None, description="""The endpoints this study assessed or predicted, as the study names them. Free text, not yet ranged over Endpoint (namo#59).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
+    endpoints: Optional[str] = Field(default=None, description="""The endpoints this study assessed or predicted, as the study names them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     plan_comparators: Optional[str] = Field(default=None, description="""human data, gold-standard assays, or high-quality animal references""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })

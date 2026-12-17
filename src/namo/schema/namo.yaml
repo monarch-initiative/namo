@@ -298,7 +298,7 @@ classes:
       endpoints:
         description: >-
           The endpoints this study assessed or predicted, as the study names
-          them. Free text, not yet ranged over Endpoint (namo#59).
+          them.
       plan_comparators:
         description: >-
           human data, gold-standard assays, or high-quality animal references
