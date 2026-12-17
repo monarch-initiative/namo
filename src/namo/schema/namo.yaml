@@ -358,6 +358,7 @@ classes:
         a model system, and what one study did with it belongs to that study.
         Two records that follow the same method say so by naming the same
         Protocol, which is what a shared method is.
+    source: https://doi.org/10.1787/9789264078536-en
     alt_descriptions:
       https://doi.org/10.1787/9789264078536-en:
         description: >-
@@ -1593,6 +1594,7 @@ classes:
         to six different cell systems is one protocol and six model systems.
         A model system whose protocol is known only as prose keeps
         it in `differentiation_method` and `culture_conditions` instead.
+    source: https://doi.org/10.1787/e1f1244b-en
     see_also:
       - https://www.ebi.ac.uk/efo/EFO_0003789
     exact_mappings:
@@ -2195,6 +2197,7 @@ classes:
         `ModelDataSource.endpoints_measured`, each free text in the source's
         own wording. What they should range over, and which sense each means,
         is namo#59.
+    source: https://doi.org/10.1787/e1f1244b-en
     alt_descriptions:
       https://doi.org/10.1787/e1f1244b-en:
         description: >-
@@ -2661,6 +2664,7 @@ classes:
         method an assay, as ToxCast and the OECD Test Guidelines do, is using
         the term in the other sense; in NAMO that is a model system with a
         TestMethodProtocol, not a FunctionalAssay.
+    source: http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl
     exact_mappings:
       - OBI:0000070
     alt_descriptions:

@@ -1472,7 +1472,8 @@ class ModelSystem(NamedThing):
                       'belongs to that study. Two records that follow the same method '
                       'say so by naming the same Protocol, which is what a shared '
                       'method is.'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'source': 'https://doi.org/10.1787/9789264078536-en'})
 
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -3288,7 +3289,8 @@ class Protocol(NamedThing):
                       '`differentiation_method` and `culture_conditions` instead.'],
          'exact_mappings': ['OBI:0000272'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://www.ebi.ac.uk/efo/EFO_0003789']})
+         'see_also': ['https://www.ebi.ac.uk/efo/EFO_0003789'],
+         'source': 'https://doi.org/10.1787/e1f1244b-en'})
 
     objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
                       "the protocol's steps are taken in order to bring about."],
@@ -3739,7 +3741,8 @@ class Endpoint(NamedThing):
                       '`ModelDataSource.endpoints_measured`, each free text in the '
                       "source's own wording. What they should range over, and which "
                       'sense each means, is namo#59.'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'source': 'https://doi.org/10.1787/e1f1244b-en'})
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
@@ -4138,7 +4141,8 @@ class FunctionalAssay(NamedThing):
                       'that is a model system with a TestMethodProtocol, not a '
                       'FunctionalAssay.'],
          'exact_mappings': ['OBI:0000070'],
-         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'source': 'http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl'})
 
     assay_type: Optional[str] = Field(default=None, description="""Type of functional assay (e.g., TEER, permeability, metabolic activity).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
     assay_result: Optional[float] = Field(default=None, description="""Quantitative result of the assay.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalAssay']} })
