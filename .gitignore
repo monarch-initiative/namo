@@ -158,3 +158,5 @@ cache/**/*.lock
 references_cache/file_*
 references_cache/url_https___nc3rs.org.uk_*
 references_cache/url_https___acceleratecures.org_*
+# Downloaded PDFs; the text the validator checks is in the .md entry beside it.
+references_cache/files/

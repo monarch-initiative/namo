@@ -48,6 +48,17 @@ classes:
       accessed_on:
         range: date
         required: true
+      date:
+        required: true
+        pattern: "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        description: >-
+          The date the source gives, to the precision it gives it (YYYY,
+          YYYY-MM or YYYY-MM-DD). Sources are listed in order of this date.
+          A DATE quote is the evidence for it.
+      date_basis:
+        range: DateBasis
+        required: true
+        description: What kind of date `date` is.
       cached:
         range: boolean
         required: true
@@ -101,3 +112,27 @@ enums:
         description: Which uses of animals NAMs avoid, reduce or allow.
       TERM:
         description: How the source names or expands the acronym.
+      DATE:
+        description: Evidence for the source's `date`.
+  DateBasis:
+    permissible_values:
+      ORGANISATION_LAUNCHED:
+        description: >-
+          When the organisation was launched. Used when the document quoted
+          is undated.
+      PUBLISHED:
+        description: The date of the report or document.
+      POSTED:
+        description: The date the notice was posted.
+      REPORT_PERIOD:
+        description: The end of the period a periodic report covers.
+      LAST_UPDATED:
+        description: The date a web page says it was last updated.
+      LAST_REVIEWED:
+        description: The date a web page says it was last reviewed.
+      CONTENT_CURRENT_AS_OF:
+        description: The date a web page says its content is current as of.
+      UNDATED_CITES_EVENTS_OF:
+        description: >-
+          The document gives no date; `date` is the latest event it
+          describes, so it was revised no earlier than that.
