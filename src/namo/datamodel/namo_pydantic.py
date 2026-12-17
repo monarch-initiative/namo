@@ -3292,8 +3292,11 @@ class Protocol(NamedThing):
          'see_also': ['https://www.ebi.ac.uk/efo/EFO_0003789'],
          'source': 'https://doi.org/10.1787/e1f1244b-en'})
 
-    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
-                      "the protocol's steps are taken in order to bring about."],
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['IAO:0000005'],
+         'comments': ["What a protocol's steps are taken in order to bring about is "
+                      'what IAO calls an objective specification. The mapping is '
+                      "close, not exact: IAO's class is the information entity, while "
+                      'this slot holds a statement of it.'],
          'domain_of': ['Protocol']} })
     steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
     total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
@@ -3312,8 +3315,12 @@ class ProtocolStep(NamedThing):
     """
     One step of a protocol: something done at a point in the sequence, with its own reagents, conditions and duration.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['An action specification in the IAO sense (IAO:0000007): one of '
-                      'the actions a plan specification tells its reader to take.'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['IAO:0000007'],
+         'comments': ['A step is what IAO calls an action specification: one of the '
+                      'actions a plan specification tells its reader to take. The '
+                      'mapping is close, not exact: this class adds the reagents, '
+                      "conditions and duration of the action, which IAO's class does "
+                      'not carry.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     step_number: int = Field(default=..., description="""Where this step falls in the sequence, counting from 1. Two steps carried out at the same time share a number.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolStep']} })
@@ -3392,8 +3399,11 @@ class DerivationProtocol(Protocol):
          'domain_of': ['DerivationProtocol']} })
     identity_markers: Optional[list[str]] = Field(default=None, description="""The markers read to confirm that the cells reached the target state, such as a transcript, a surface protein or a reporter. What counts as success is in `acceptance_criteria`; this is what gets measured.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DerivationProtocol']} })
     derivation_efficiency: Optional[float] = Field(default=None, description="""The percentage of cells that reach the target state when the protocol is followed, where the source reports it.""", ge=0, le=100, json_schema_extra = { "linkml_meta": {'domain_of': ['DerivationProtocol']} })
-    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
-                      "the protocol's steps are taken in order to bring about."],
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['IAO:0000005'],
+         'comments': ["What a protocol's steps are taken in order to bring about is "
+                      'what IAO calls an objective specification. The mapping is '
+                      "close, not exact: IAO's class is the information entity, while "
+                      'this slot holds a statement of it.'],
          'domain_of': ['Protocol']} })
     steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
     total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
@@ -3475,8 +3485,11 @@ class TestMethodProtocol(Protocol):
                       '`acceptance_criteria`.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'comments': ['An objective specification in the IAO sense (IAO:0000005): what '
-                      "the protocol's steps are taken in order to bring about."],
+    objective: Optional[str] = Field(default=None, description="""What following this protocol is meant to achieve, such as producing macrophages in a given polarization state, or classifying a substance for a hazard endpoint.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['IAO:0000005'],
+         'comments': ["What a protocol's steps are taken in order to bring about is "
+                      'what IAO calls an objective specification. The mapping is '
+                      "close, not exact: IAO's class is the information entity, while "
+                      'this slot holds a statement of it.'],
          'domain_of': ['Protocol']} })
     steps: Optional[list[ProtocolStep]] = Field(default=None, description="""The protocol's steps, in order. Each step carries its own duration, conditions and reagents.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
     total_duration: Optional[QuantityValue] = Field(default=None, description="""How long the whole protocol takes, as a value with a unit, such as 21 days. Give the units in `has_unit`; do not assume days.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })

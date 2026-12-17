@@ -105,3 +105,16 @@ def test_protocol_based_on_is_a_protocol_record(protocol):
     assert protocol["based_on"] in protocols, (
         f"no Protocol record has the id {protocol['based_on']}"
     )
+
+
+@pytest.mark.parametrize("protocol", protocols_with("based_on"))
+def test_protocol_is_not_based_on_itself(protocol):
+    """A protocol is not its own base.
+
+    `range: Protocol` cannot say that a protocol may not point at itself, and a
+    record that did would describe a variant of nothing. One step of a cycle is
+    all this catches; a longer cycle would need the graph walked.
+    """
+    assert protocol["based_on"] != protocol["id"], (
+        f"{protocol['id']} names itself in `based_on`"
+    )

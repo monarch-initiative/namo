@@ -1619,10 +1619,14 @@ classes:
           What following this protocol is meant to achieve, such as producing
           macrophages in a given polarization state, or classifying a substance
           for a hazard endpoint.
+        close_mappings:
+          - IAO:0000005
         comments:
           - >-
-            An objective specification in the IAO sense (IAO:0000005): what the
-            protocol's steps are taken in order to bring about.
+            What a protocol's steps are taken in order to bring about is what
+            IAO calls an objective specification. The mapping is close, not
+            exact: IAO's class is the information entity, while this slot holds
+            a statement of it.
       steps:
         range: ProtocolStep
         multivalued: true
@@ -1664,10 +1668,14 @@ classes:
     description: >-
       One step of a protocol: something done at a point in the sequence, with
       its own reagents, conditions and duration.
+    close_mappings:
+      - IAO:0000007
     comments:
       - >-
-        An action specification in the IAO sense (IAO:0000007): one of the
-        actions a plan specification tells its reader to take.
+        A step is what IAO calls an action specification: one of the actions a
+        plan specification tells its reader to take. The mapping is close, not
+        exact: this class adds the reagents, conditions and duration of the
+        action, which IAO's class does not carry.
     attributes:
       step_number:
         range: integer
