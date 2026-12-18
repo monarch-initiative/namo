@@ -95,3 +95,36 @@ jobs:
               "schema. Run 'just test' and commit what it regenerates."
             exit 1
           fi
+
+  # The notes in changes/ against the schema diff (namo#108). Not part of
+  # `just test`, because it needs the whole git history and gh. On a pull
+  # request it also checks that pull request's own note against its diff.
+  change-notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install just
+        run: uv tool install rust-just
+
+      - name: Install project
+        run: uv sync --dev --locked
+
+      - name: Check the change notes against the schema diff
+        run: just check-changes ${{ github.event.pull_request.number }}
+        env:
+          GH_TOKEN: ${{ github.token }}
