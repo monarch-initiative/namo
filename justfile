@@ -96,6 +96,16 @@ refresh-quoted-definitions:
   # then commit cache/. Publisher quotes are not fetched; see namo#110.
   uv run python scripts/refresh_quoted_definitions.py
 
+# List the schema changes between two commits: removals first, then changes, then additions
+[group('model development')]
+schema-diff old new="HEAD":
+  # Compares what a record sees: classes, the slots each class ends up with and
+  # their ranges, enums and their values, mappings and prefixes. A reworded
+  # description is listed, but whether it changes what the element covers is
+  # for a person to say. Example: `just schema-diff fe2ee69`. For JSON, run
+  # the script directly: uv run python scripts/schema_diff.py --help
+  uv run python scripts/schema_diff.py {{old}} {{new}}
+
 # Check ontology terms in the schema and examples; adds new lookups to cache/ (commit them)
 [group('model development')]
 validate-terms:
