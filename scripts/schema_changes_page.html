@@ -67,7 +67,10 @@
   .kind.added { color: var(--added); background: var(--added-bg); }
   code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .els code { display: inline-block; background: var(--chip-bg); border-radius: 4px; padding: 0 5px; margin: 0 3px 3px 0; font-weight: 600; }
-  tr.removed .els code { text-decoration: line-through; }
+  .els code.removed { color: var(--removed); background: var(--removed-bg); text-decoration: line-through; }
+  .els code.changed { color: var(--changed); background: var(--changed-bg); }
+  .els code.added { color: var(--added); background: var(--added-bg); }
+  td .kind { margin: 0 3px 3px 0; }
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .flag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
           border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 4px; color: var(--changed); }
@@ -129,11 +132,11 @@ const MATCH = { action: needsAction, unwritten: e => needsAction(e) && !e.migrat
 DATA.entries.forEach((e, i) => { e.i = i; });
 
 const COLS = [
-  { key: "kind", label: "Change", filter: e => e.kind, options: Object.entries(KINDS),
+  { key: "kind", label: "Change", filter: true, match: (e, v) => e.kinds.includes(v), options: Object.entries(KINDS),
     sort: (a, b) => SEVERITY[a.kind] - SEVERITY[b.kind],
-    cell: e => `<span class="kind ${e.kind}">${KINDS[e.kind]}</span>` },
+    cell: e => e.kinds.map(k => `<span class="kind ${k}">${KINDS[k]}</span>`).join(" ") },
   { key: "els", label: "Elements", cls: "c-els", sort: (a, b) => a.elements[0].localeCompare(b.elements[0]),
-    cell: e => `<div class="els">${e.elements.map(x => `<code>${esc(x)}</code>`).join("")}</div>` },
+    cell: e => `<div class="els">${e.elements.map(x => `<code class="${e.element_kinds[x]}" title="${KINDS[e.element_kinds[x]]}">${esc(x)}</code>`).join("")}</div>` },
   { key: "sum", label: "Summary", cls: "c-sum",
     cell: e => `<div class="clamp">${e.narrows ? `<span class="flag">narrows</span>` : ""}${e.noted ? "" : `<span class="flag plain">no note</span>`}${esc(e.summary)}</div>` },
   { key: "mig", label: "Migration", cls: "c-mig", filter: true, match: (e, v) => MATCH[v](e), options: Object.entries(ACTIONS),
@@ -181,11 +184,11 @@ function render() {
   shown.sort((x, y) => state.dir * col.sort(x, y) || SEVERITY[x.kind] - SEVERITY[y.kind] || x.i - y.i);
   COLS.forEach(c => { const el = $(`arrow-${c.key}`); if (el) el.textContent = c.key === state.sort ? (state.dir > 0 ? "▲" : "▼") : ""; });
 
-  const n = k => inRange.filter(e => e.kind === k).length;
+  const n = k => inRange.filter(e => e.kinds.includes(k)).length;
   const act = inRange.filter(needsAction).length;
   $("count").innerHTML = b <= a
     ? `Choose a later commit under “Moving to” than under “My records validate at”.`
-    : `<span>Showing <b>${shown.length}</b> of ${inRange.length} changes in this range</span>
+    : `<span>Showing <b>${shown.length}</b> of ${inRange.length} entries in this range</span>
        ${Object.entries(KINDS).map(([k, l]) => `<button class="link" data-kind="${k}">${n(k)} ${l.toLowerCase()}</button>`).join(" ")}
        <button class="link" data-act="1">${act} need action</button>
        ${shown.length ? `<button class="link" id="expand">${shown.every(e => state.open.has(e.i)) ? "Collapse all" : "Expand all"}</button>` : ""}

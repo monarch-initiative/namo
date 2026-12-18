@@ -142,7 +142,19 @@ def entries_for(pr: dict, items: list[dict]) -> tuple[list[dict], list[str]]:
             hits += by_element.get(el, [])
         used.update(hits)
         found = [items[i] for i in hits]
-        kind = min((c["change"] for c in found), key=SEVERITY.get, default="changed")
+        # An entry groups elements by reason, so one entry can mix change types,
+        # as a replacement does. Each element keeps its own type; an element
+        # with several diff items takes the most severe.
+        element_kinds = {
+            el: min(
+                (items[i]["change"] for i in by_element.get(el, [])),
+                key=SEVERITY.get,
+                default="changed",
+            )
+            for el in n["elements"]
+        }
+        kinds = sorted(set(element_kinds.values()), key=SEVERITY.get)
+        kind = kinds[0]
         if kind == "removed" and not n.get("migration"):
             problems.append(
                 f"#{pr['pr']}: the entry for {', '.join(n['elements'])} covers a removal but has no migration"
@@ -151,6 +163,8 @@ def entries_for(pr: dict, items: list[dict]) -> tuple[list[dict], list[str]]:
             {
                 **pr,
                 "kind": kind,
+                "kinds": kinds,
+                "element_kinds": element_kinds,
                 "elements": n["elements"],
                 "summary": n["summary"],
                 "reason": n.get("reason", ""),
@@ -171,6 +185,8 @@ def entries_for(pr: dict, items: list[dict]) -> tuple[list[dict], list[str]]:
             {
                 **pr,
                 "kind": c["change"],
+                "kinds": [c["change"]],
+                "element_kinds": {c["element"]: c["change"]},
                 "elements": [c["element"]],
                 "summary": item_text(c),
                 "reason": "",
@@ -261,8 +277,9 @@ def new(args) -> int:
         print("This branch changes nothing in the schema; no note is needed.")
         return 0
     lines = [
-        f"# Note for pull request #{args.pr}. Group elements that changed for one reason into",
-        "# one entry, delete what needs no explanation, and replace every TODO.",
+        f"# Note for pull request #{args.pr}. One entry per reason: merge the entries for",
+        "# elements that changed for the same reason, including a replacement that removes",
+        "# some elements and adds others. Then replace every TODO.",
         "changes:",
     ]
     for c in items:

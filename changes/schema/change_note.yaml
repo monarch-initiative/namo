@@ -38,9 +38,11 @@ classes:
 
   ChangeEntry:
     description: >-
-      One change, keyed to the schema elements it touched. Several elements
-      that change together for one reason, such as a slot and its enum, share
-      an entry.
+      One reason for change, keyed to the schema elements it touched. Elements
+      that changed for the same reason share an entry, whatever each change
+      was: a slot and its enum removed together, or a replacement that
+      removes some elements and adds others. Elements that changed for
+      different reasons get separate entries, even in one pull request.
     attributes:
       elements:
         description: >-

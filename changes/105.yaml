@@ -8,6 +8,15 @@ changes:
   - elements: [FunctionalAssay]
     summary: FunctionalAssay is a process that examines the model system, with its result
     reason: It is not a model system. It now has OBI:0000070 (assay) as a close mapping.
-  - elements: [Endpoint, BiologicalSystem]
-    summary: Endpoint added, and BiologicalSystem defined
-    reason: 'No slot ranges over Endpoint yet; that is #59.'
+  - elements: [Endpoint]
+    summary: Endpoint added
+    reason: >-
+      A class for the process, response or effect that a test method assesses
+      or an in silico model predicts. No slot ranges over Endpoint yet; that
+      is #59.
+  - elements: [BiologicalSystem]
+    summary: BiologicalSystem has a definition
+    reason: >-
+      The native system that a model system stands in for. It is defined
+      against ModelSystem: a model system is a stand-in, and a biological
+      system is what it stands in for.
