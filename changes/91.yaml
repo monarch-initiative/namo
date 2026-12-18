@@ -1,0 +1,19 @@
+changes:
+  - elements: [MetabolicModel]
+    summary: MetabolicModel covers only constraint-based models of a metabolic network
+    reason: A model with rate equations is a KineticModel, whatever it models.
+    narrows: true
+    migration: Retype kinetic models of metabolism as KineticModel.
+  - elements: [DigitalTwin]
+    summary: DigitalTwin is limited to a model of one individual
+    reason: >-
+      A digital twin is built or updated from one individual's own data. A model
+      of a typical member of a population, such as a whole-body PBPK model of
+      pregnancy, is not a digital twin.
+    narrows: true
+  - elements: [BiomechanicalModel, PBPKModel]
+    summary: BiomechanicalModel and PBPKModel descriptions reworded
+    reason: Their primary-source definitions are now quoted beside them in alt_descriptions.
+  - elements: [RuleBasedModel, BayesianNetworkModel, ComputationalFluidDynamicsModel, CompartmentalPKModel]
+    summary: Four in silico classes added
+    reason: Kinds of in silico model the schema had no class for. RuleBasedModel is a subclass of KineticModel.

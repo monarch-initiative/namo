@@ -85,7 +85,7 @@ deploy: site
 
 # Run all tests
 [group('model development')]
-test: _test-schema _test-python _test-examples _test-references _test-nam-definitions
+test: _test-schema _test-python _test-examples _test-references _test-nam-definitions _test-change-notes
 
 # Refresh the ontology definitions the schema quotes; adds them to cache/ (commit them)
 [group('model development')]
@@ -95,6 +95,27 @@ refresh-quoted-definitions:
   # after quoting a definition, or to see whether a release has reworded one,
   # then commit cache/. Publisher quotes are not fetched; see namo#110.
   uv run python scripts/refresh_quoted_definitions.py
+
+# Scaffold changes/PR.yaml, the note for this branch's schema changes (prototype, namo#108)
+[group('model development')]
+change-note pr:
+  # Lists each element this branch changes against origin/main, with TODO for
+  # the summary, reason and, on a removal, the migration. Group elements that
+  # changed for one reason into one entry and delete what needs no note.
+  uv run python scripts/schema_changes.py new {{pr}}
+
+# Check the notes in changes/ against the schema diff of each merged pull request (needs gh)
+[group('model development')]
+check-changes:
+  # Fails on a note naming an element its pull request did not change, and on
+  # a removal with no note or no migration. Needs gh and the git history back
+  # to the baseline, so it is not part of `just test`.
+  uv run python scripts/schema_changes.py check
+
+# Rebuild docs/schema-changes.md from changes/ and the schema diff (needs gh)
+[group('model development')]
+schema-changes-page:
+  uv run python scripts/schema_changes.py build
 
 # List the schema changes between two commits: removals first, then changes, then additions
 [group('model development')]
@@ -220,6 +241,14 @@ _update-template:
 # Update LinkML to latest version
 _update-linkml:
   uv add linkml --upgrade-package linkml
+
+# Validate the schema change notes in changes/ against their format (offline)
+_test-change-notes:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  notes=$(ls changes/[0-9]*.yaml 2>/dev/null || true)
+  [ -z "$notes" ] && exit 0
+  uv run linkml-validate -s changes/schema/change_note.yaml -C ChangeNote $notes
 
 # Test schema generation
 _test-schema:

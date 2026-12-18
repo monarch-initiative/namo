@@ -1,0 +1,23 @@
+changes:
+  - elements: [description_scope, DescriptionScopeEnum]
+    summary: description_scope and DescriptionScopeEnum removed
+    reason: >-
+      The flag marked whether a record described a method or one study's use of
+      it. A record now describes a model system; one study's use of it is the
+      model system together with the Study it names in studies.
+    migration: >-
+      Drop the field. A record whose scope was USE needs a Study record and an
+      entry in studies. A record whose scope was METHOD needs no replacement.
+  - elements: [method]
+    summary: ModelSystem.method removed
+    reason: >-
+      Its range was ModelSystem while it related a use to the method it used,
+      so it constrained nothing.
+    migration: Two records that follow the same method name the same Protocol in protocols.
+  - elements: [Protocol, DerivationProtocol, TestMethodProtocol, ProtocolStep, ProtocolReagent, protocols, GO, IAO, PR]
+    summary: Protocol classes added
+    reason: >-
+      How a model system was made and how a test was run, as records of their
+      own. Model systems point at protocols by id through protocols;
+      Dataset.protocols holds the records. GO, IAO and PR are for the protocol
+      classes' mappings and sources.
