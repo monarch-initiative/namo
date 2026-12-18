@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- Template for docs/schema-changes/index.html. PROTOTYPE (namo#108).
+     `just schema-changes-page` replaces __DATA__ with the changelog's JSON. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAMO Schema Changes</title>
+<style>
+  :root {
+    --bg: #f6f7fa; --surface: #ffffff; --fg: #1d2430; --muted: #5b6575; --line: #e3e7ee;
+    --row-hover: #f3f5f9; --detail-bg: #f9fafc; --accent: #2f5fb3;
+    --chip-bg: #eef2f8; --banner-bg: #2f4a8f; --banner-fg: #ffffff; --banner-muted: #d6def0;
+    --removed: #b3261e; --removed-bg: #fbe9e7; --changed: #8a5300; --changed-bg: #fdf1dc;
+    --added: #23692b; --added-bg: #e6f4e7; --mig-bg: #fdf1dc; --mig-fg: #7a4b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101318; --surface: #14171c; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2a303a;
+      --row-hover: #1b2028; --detail-bg: #181c23; --accent: #8fb3ff;
+      --chip-bg: #232a35; --banner-bg: #1c2a4d; --banner-fg: #eef2fb; --banner-muted: #a9b6d3;
+      --removed: #f2a49c; --removed-bg: #3a1c1a; --changed: #f3c77a; --changed-bg: #3a2c12;
+      --added: #9bd5a0; --added-bg: #183221; --mig-bg: #3a2c12; --mig-fg: #f3c77a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header.banner { background: var(--banner-bg); color: var(--banner-fg); padding: 16px 0 18px; }
+  header.banner .inner, main, footer { max-width: 1680px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  header.banner nav { font-size: 13px; margin-bottom: 4px; }
+  header.banner nav a { color: var(--banner-fg); }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .subtitle { color: var(--banner-muted); margin: 0; max-width: 90ch; }
+  main { padding-top: 16px; padding-bottom: 40px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 10px; }
+  .controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+  select, input[type="search"] {
+    font: inherit; color: inherit; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%;
+  }
+  input[type="search"] { flex: 1 1 240px; }
+  .controls .grow { flex: 1 1 260px; }
+  .controls .grow input { width: 100%; }
+  .count { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; color: var(--muted); margin: 0 0 8px; }
+  .count b { color: var(--fg); }
+  button.link { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  tr.filters th { padding-top: 0; font-weight: 400; }
+  tr.filters select { font-size: 12px; padding: 2px 4px; width: 100%; }
+  button.sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+  button.sort .arrow { display: inline-block; width: 1em; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr.summary { cursor: pointer; }
+  tr.summary:hover { background: var(--row-hover); }
+  .toggle { font: inherit; background: none; border: 0; color: var(--muted); cursor: pointer; width: 18px; padding: 0; }
+  .toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .chev { display: inline-block; transition: transform .12s; }
+  .kind { display: inline-block; border-radius: 4px; padding: 0 7px; font-size: 12px; font-weight: 700; }
+  .kind.removed { color: var(--removed); background: var(--removed-bg); }
+  .kind.changed { color: var(--changed); background: var(--changed-bg); }
+  .kind.added { color: var(--added); background: var(--added-bg); }
+  code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .els code { display: inline-block; background: var(--chip-bg); border-radius: 4px; padding: 0 5px; margin: 0 3px 3px 0; font-weight: 600; }
+  tr.removed .els code { text-decoration: line-through; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .flag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+          border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 4px; color: var(--changed); }
+  .flag.plain { color: var(--muted); }
+  .none { color: var(--muted); }
+  td.c-els { width: 22%; }
+  td.c-sum { width: 30%; }
+  td.c-mig { width: 30%; }
+  td.c-date, td.c-pr { white-space: nowrap; }
+  tr.detail td { background: var(--detail-bg); padding: 10px 14px 14px 34px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 16px; margin: 0; }
+  dt { color: var(--muted); font-size: 12px; }
+  dd { margin: 0; }
+  dd ul { margin: 0; padding-left: 18px; }
+  .mig { background: var(--mig-bg); color: var(--mig-fg); border-radius: 4px; padding: 4px 8px; }
+  a { color: var(--accent); }
+  footer { padding-bottom: 28px; color: var(--muted); font-size: 12px; }
+  footer p { max-width: 100ch; }
+  @media (max-width: 700px) {
+    tr.detail td { padding-left: 14px; }
+    dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="banner"><div class="inner">
+  <nav><a href="../">Documentation</a> &middot; <a href="__REPO__">Repository</a> &middot; <a href="__REPO__/tree/main/changes">Change notes</a></nav>
+  <h1>NAMO schema changes</h1>
+  <p class="subtitle">Changes to the NAMO schema that affect records written against it: classes, slots, enums, mappings, prefixes and definitions. Changes to NAM records are tracked in nams-registry.</p>
+</div></header>
+<main>
+  <div class="controls">
+    <label>My records validate at <select id="from"></select></label>
+    <label>Moving to <select id="to"></select></label>
+    <label class="grow"><input id="q" type="search" placeholder="Find an element, or words in a summary, reason or migration" aria-label="Find"></label>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr id="headers"></tr><tr class="filters" id="filters"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+</main>
+<footer><p>What changed comes from a diff of the schema between consecutive merged pull requests. The summary, reason and migration come from each pull request's note in <code>changes/</code>. Dates, commits, titles and issues come from git and GitHub. Generated by <code>just schema-changes-page</code>; do not edit this page.</p></footer>
+<script>
+const DATA = __DATA__;
+const REPO = "__REPO__";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DASH = `<span class="none" aria-label="None">&ndash;</span>`;
+const KINDS = { removed: "Removed", changed: "Changed", added: "Added" };
+const SEVERITY = { removed: 0, changed: 1, added: 2 };
+const order = DATA.commits.map(c => c.commit);
+const pos = sha => order.indexOf(sha);
+const needsAction = e => e.kind === "removed" || !!e.migration || e.narrows;
+const ACTIONS = { action: "Needs action", unwritten: "Needs action, none written", none: "Nothing to do" };
+const MATCH = { action: needsAction, unwritten: e => needsAction(e) && !e.migration, none: e => !needsAction(e) };
+
+DATA.entries.forEach((e, i) => { e.i = i; });
+
+const COLS = [
+  { key: "kind", label: "Change", filter: e => e.kind, options: Object.entries(KINDS),
+    sort: (a, b) => SEVERITY[a.kind] - SEVERITY[b.kind],
+    cell: e => `<span class="kind ${e.kind}">${KINDS[e.kind]}</span>` },
+  { key: "els", label: "Elements", cls: "c-els", sort: (a, b) => a.elements[0].localeCompare(b.elements[0]),
+    cell: e => `<div class="els">${e.elements.map(x => `<code>${esc(x)}</code>`).join("")}</div>` },
+  { key: "sum", label: "Summary", cls: "c-sum",
+    cell: e => `<div class="clamp">${e.narrows ? `<span class="flag">narrows</span>` : ""}${e.noted ? "" : `<span class="flag plain">no note</span>`}${esc(e.summary)}</div>` },
+  { key: "mig", label: "Migration", cls: "c-mig", filter: true, match: (e, v) => MATCH[v](e), options: Object.entries(ACTIONS),
+    cell: e => e.migration ? `<div class="clamp">${esc(e.migration)}</div>`
+      : needsAction(e) ? `<span class="flag">not written</span>` : DASH },
+  { key: "pr", label: "Pull request", cls: "c-pr", filter: e => String(e.pr),
+    options: [...new Map(DATA.entries.map(e => [String(e.pr), `#${e.pr}`])).entries()],
+    sort: (a, b) => a.pr - b.pr,
+    cell: e => `<a href="${REPO}/pull/${e.pr}" target="_blank" rel="noopener">#${e.pr}</a>` },
+  { key: "date", label: "Merged", cls: "c-date", sort: (a, b) => a.date.localeCompare(b.date) || pos(a.commit) - pos(b.commit),
+    cell: e => esc(e.date) },
+];
+
+const state = { sort: "date", dir: -1, filters: {}, open: new Set() };
+const $ = id => document.getElementById(id);
+const opts = DATA.commits.map(c => `<option value="${esc(c.commit)}">${esc(c.label)}</option>`).join("");
+$("from").innerHTML = opts; $("to").innerHTML = opts;
+$("from").value = order[0]; $("to").value = order[order.length - 1];
+
+$("headers").innerHTML = `<th></th>` + COLS.map(c => `<th>${c.sort
+  ? `<button class="sort" data-sort="${c.key}">${c.label}<span class="arrow" id="arrow-${c.key}"></span></button>` : c.label}</th>`).join("");
+$("filters").innerHTML = `<th></th>` + COLS.map(c => `<th>${c.filter
+  ? `<select data-filter="${c.key}" aria-label="Filter ${c.label}"><option value="">All</option>${c.options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>` : ""}</th>`).join("");
+
+function detail(e) {
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  return `<dl>
+    ${row("Reason", esc(e.reason))}
+    ${row("Migration", e.migration ? `<div class="mig">${esc(e.migration)}</div>` : "")}
+    ${row("Schema diff", `<ul>${e.diff.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`)}
+    ${row("Pull request", `<a href="${REPO}/pull/${e.pr}" target="_blank" rel="noopener">#${e.pr}</a> ${esc(e.title)}`)}
+    ${row("Issues", e.issues.map(i => `<a href="${REPO}/issues/${i}" target="_blank" rel="noopener">#${i}</a>`).join(", "))}
+    ${row("Commit", `<a href="${REPO}/commit/${esc(e.commit)}" target="_blank" rel="noopener"><code>${esc(e.commit)}</code></a>`)}
+  </dl>`;
+}
+
+function render() {
+  const a = pos($("from").value), b = pos($("to").value);
+  const term = $("q").value.trim().toLowerCase();
+  const inRange = DATA.entries.filter(e => { const i = pos(e.commit); return i > a && i <= b; });
+  const shown = inRange.filter(e =>
+    COLS.every(c => !c.filter || !state.filters[c.key] || (c.match ? c.match(e, state.filters[c.key]) : c.filter(e) === state.filters[c.key])) &&
+    (!term || [...e.elements, e.summary, e.reason, e.migration].some(s => (s || "").toLowerCase().includes(term))));
+  const col = COLS.find(c => c.key === state.sort);
+  shown.sort((x, y) => state.dir * col.sort(x, y) || SEVERITY[x.kind] - SEVERITY[y.kind] || x.i - y.i);
+  COLS.forEach(c => { const el = $(`arrow-${c.key}`); if (el) el.textContent = c.key === state.sort ? (state.dir > 0 ? "▲" : "▼") : ""; });
+
+  const n = k => inRange.filter(e => e.kind === k).length;
+  const act = inRange.filter(needsAction).length;
+  $("count").innerHTML = b <= a
+    ? `Choose a later commit under “Moving to” than under “My records validate at”.`
+    : `<span>Showing <b>${shown.length}</b> of ${inRange.length} changes in this range</span>
+       ${Object.entries(KINDS).map(([k, l]) => `<button class="link" data-kind="${k}">${n(k)} ${l.toLowerCase()}</button>`).join(" ")}
+       <button class="link" data-act="1">${act} need action</button>
+       ${shown.length ? `<button class="link" id="expand">${shown.every(e => state.open.has(e.i)) ? "Collapse all" : "Expand all"}</button>` : ""}
+       ${Object.values(state.filters).some(Boolean) || term ? `<button class="link" id="clear">Clear filters</button>` : ""}`;
+
+  $("rows").innerHTML = (b <= a ? [] : shown).map(e => {
+    const open = state.open.has(e.i);
+    return `<tr class="summary ${e.kind}" data-i="${e.i}">
+      <td><button class="toggle" aria-expanded="${open}" aria-label="Details"><span class="chev">›</span></button></td>
+      ${COLS.map(c => `<td class="${c.cls || ""}">${c.cell(e)}</td>`).join("")}
+    </tr>${open ? `<tr class="detail"><td colspan="${COLS.length + 1}">${detail(e)}</td></tr>` : ""}`;
+  }).join("") || `<tr><td colspan="${COLS.length + 1}" class="none">No change in this range matches.</td></tr>`;
+  $("rows")._shown = shown;
+}
+
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  const s = t.closest("button.sort");
+  if (s) { const k = s.dataset.sort; state.dir = state.sort === k ? -state.dir : (k === "date" ? -1 : 1); state.sort = k; return render(); }
+  if (t.closest("[data-kind]")) { setFilter("kind", t.closest("[data-kind]").dataset.kind); return; }
+  if (t.closest("[data-act]")) { setFilter("mig", "action"); return; }
+  if (t.id === "clear") { state.filters = {}; $("q").value = ""; document.querySelectorAll("[data-filter]").forEach(x => { x.value = ""; }); return render(); }
+  if (t.id === "expand") {
+    const shown = $("rows")._shown, all = shown.every(e => state.open.has(e.i));
+    shown.forEach(e => all ? state.open.delete(e.i) : state.open.add(e.i));
+    return render();
+  }
+  const tr = t.closest("tr.summary");
+  if (tr && !t.closest("a")) {
+    const i = +tr.dataset.i;
+    state.open.has(i) ? state.open.delete(i) : state.open.add(i);
+    render();
+  }
+});
+function setFilter(key, value) {
+  state.filters[key] = value;
+  const sel = document.querySelector(`[data-filter="${key}"]`);
+  if (sel) sel.value = value;
+  render();
+}
+document.addEventListener("change", ev => {
+  const f = ev.target.dataset && ev.target.dataset.filter;
+  if (f) state.filters[f] = ev.target.value;
+  render();
+});
+$("q").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
