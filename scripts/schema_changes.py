@@ -201,7 +201,7 @@ def entries_for(pr: dict, items: list[dict]) -> tuple[list[dict], list[str]]:
     return entries, problems
 
 
-def collect(baseline: str, head: str):
+def collect(baseline: str, head: str, open_pr: int | None = None):
     prs = merged_prs(baseline, head)
     commits = [
         {
@@ -230,7 +230,13 @@ def collect(baseline: str, head: str):
         prev_snap = snap
     noted = {e["pr"] for e in entries if e["noted"]}
     for path in NOTES.glob("*.yaml"):
-        if path.stem.isdigit() and int(path.stem) not in {p["pr"] for p in prs}:
+        # The open pull request under check adds its own note before it is
+        # merged; check() checks that note against the branch instead.
+        if (
+            path.stem.isdigit()
+            and int(path.stem) not in {p["pr"] for p in prs}
+            and int(path.stem) != open_pr
+        ):
             problems.append(
                 f"changes/{path.name}: no pull request #{path.stem} merged in this range (open, or before {baseline})"
             )
@@ -256,7 +262,7 @@ def build(args) -> int:
 
 
 def check(args) -> int:
-    _, problems, _ = collect(args.baseline, args.head)
+    _, problems, _ = collect(args.baseline, args.head, open_pr=args.pr)
     if args.pr:
         # The open pull request is not merged, so collect() does not see it:
         # check its note against this branch's diff from main.
