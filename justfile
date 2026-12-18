@@ -76,7 +76,7 @@ clean: _clean_project
 
 # (Re-)Generate project and documentation locally
 [group('model development')]
-site: gen-project gen-doc
+site: gen-project gen-doc schema-changes-page
 
 # Deploy documentation site to Github Pages
 [group('deployment')]
@@ -106,11 +106,13 @@ change-note pr:
 
 # Check the notes in changes/ against the schema diff of each merged pull request (needs gh)
 [group('model development')]
-check-changes:
+check-changes pr="":
   # Fails on a note naming an element its pull request did not change, and on
-  # a removal with no note or no migration. Needs gh and the git history back
-  # to the baseline, so it is not part of `just test`.
-  uv run python scripts/schema_changes.py check
+  # a removal with no note or no migration. Give the number of an open pull
+  # request to check its note against this branch's diff from origin/main too.
+  # Needs gh and the git history back to the baseline, so it is not part of
+  # `just test`; CI runs it as its own job on pull requests.
+  uv run python scripts/schema_changes.py check {{ if pr != "" { "--pr " + pr } else { "" } }}
 
 # Build docs/schema-changes/index.html from changes/ and the schema diff (needs gh)
 [group('model development')]
@@ -164,7 +166,7 @@ gen-doc: _gen-yaml
 # Build docs and run test server (optional: port and/or address)
 # Usage: just testdoc [port] or just testdoc [address:port]
 [group('model development')]
-testdoc server_config="": gen-doc (_serve server_config)
+testdoc server_config="": gen-doc schema-changes-page (_serve server_config)
 
 # Generate the Python data models (dataclasses & pydantic)
 gen-python:

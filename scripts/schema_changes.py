@@ -217,7 +217,10 @@ def collect(baseline: str, head: str):
         e, pr_problems = entries_for(p, items)
         entries += e
         problems += pr_problems
-        if items:
+        # A pull request with a note stays in the range list even when its
+        # schema diff is empty, so that its entries can be shown; `check`
+        # reports the elements such a note names.
+        if items or (NOTES / f"{p['pr']}.yaml").exists():
             commits.append(
                 {
                     "commit": p["commit"],
@@ -245,7 +248,7 @@ def build(args) -> int:
     )
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     page = TEMPLATE.read_text().replace("__REPO__", f"https://github.com/{GITHUB}")
-    PAGE.write_text(page.replace("__DATA__", payload))
+    PAGE.write_text(page.replace("/*__DATA__*/null", payload, 1))
     print(f"Wrote {PAGE.relative_to(REPO)}: {len(data['entries'])} entries")
     for p in problems:
         print(f"warning: {p}")
@@ -254,6 +257,13 @@ def build(args) -> int:
 
 def check(args) -> int:
     _, problems, _ = collect(args.baseline, args.head)
+    if args.pr:
+        # The open pull request is not merged, so collect() does not see it:
+        # check its note against this branch's diff from main.
+        base = git("merge-base", args.main, args.head)
+        items = schema_diff.diff(snapshot(base), snapshot(args.head))
+        _, pr_problems = entries_for({"pr": args.pr}, items)
+        problems += pr_problems
     for path in sorted(NOTES.glob("*.yaml")):
         for n in load_note(int(path.stem)) if path.stem.isdigit() else []:
             if n.get("narrows") and not n.get("migration"):
@@ -282,17 +292,17 @@ def new(args) -> int:
         "# some elements and adds others. Then replace every TODO.",
         "changes:",
     ]
+    by_element: dict[str, list[dict]] = {}
     for c in items:
-        lines += [
-            f"  - elements: [{c['element']}]",
-            f"    # {item_text(c)}",
-            "    summary: TODO",
-            "    reason: TODO",
-        ]
-        if c["change"] == "removed":
+        by_element.setdefault(c["element"], []).append(c)
+    for element, changes in by_element.items():
+        lines.append(f"  - elements: [{element}]")
+        lines += [f"    # {item_text(c)}" for c in changes]
+        lines += ["    summary: TODO", "    reason: TODO"]
+        if any(c["change"] == "removed" for c in changes):
             lines.append("    migration: TODO")
     path.write_text("\n".join(lines) + "\n")
-    print(f"Wrote {path.relative_to(REPO)} with {len(items)} entries to fill in.")
+    print(f"Wrote {path.relative_to(REPO)} with {len(by_element)} entries to fill in.")
     return 0
 
 
@@ -303,6 +313,13 @@ def main() -> int:
         p = sub.add_parser(name)
         p.add_argument("--baseline", default=BASELINE)
         p.add_argument("--head", default="HEAD")
+        if name == "check":
+            p.add_argument(
+                "--pr",
+                type=int,
+                help="also check changes/PR.yaml against this branch's diff from --main",
+            )
+            p.add_argument("--main", default="origin/main")
     p = sub.add_parser("new")
     p.add_argument("pr", type=int)
     args = parser.parse_args()
