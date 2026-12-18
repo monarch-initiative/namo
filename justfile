@@ -112,7 +112,7 @@ check-changes:
   # to the baseline, so it is not part of `just test`.
   uv run python scripts/schema_changes.py check
 
-# Rebuild docs/schema-changes.md from changes/ and the schema diff (needs gh)
+# Build docs/schema-changes/index.html from changes/ and the schema diff (needs gh)
 [group('model development')]
 schema-changes-page:
   uv run python scripts/schema_changes.py build

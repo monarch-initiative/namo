@@ -147,6 +147,7 @@ dmypy.json
 
 docs/elements/
 docs/schema/
+docs/schema-changes/
 
 # Lock files linkml-term-validator leaves beside its cache
 cache/**/*.lock

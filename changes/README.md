@@ -9,7 +9,8 @@ how records should migrate, and whether a reworded definition now covers less
 
 What changed, the date, the merge commit and linked issues are not written
 here. `just schema-changes-page` takes them from the schema diff, git and
-GitHub and builds `docs/schema-changes.md`.
+GitHub and builds the full-width page `docs/schema-changes/index.html`. The
+page is not committed; the docs deployment builds it.
 
     just change-note 123        # scaffold changes/123.yaml from this branch's diff
     just check-changes          # notes against the diff (needs gh and git history)

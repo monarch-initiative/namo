@@ -22,6 +22,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # The schema changelog diffs the schema at every merged pull request.
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -42,6 +45,13 @@ jobs:
       # not committed, so they are built here before MkDocs reads them.
       - name: Generate schema docs
         run: just gen-doc
+
+      # docs/schema-changes/index.html is generated from changes/, the schema
+      # diff and GitHub, and is not committed either.
+      - name: Build the schema changelog
+        run: just schema-changes-page
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Build with MkDocs
         run: uv run mkdocs build
