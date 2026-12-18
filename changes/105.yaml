@@ -1,0 +1,13 @@
+changes:
+  - elements: [ModelSystem]
+    summary: ModelSystem has a definition
+    reason: >-
+      A system used in place of a native biological system of interest, to
+      obtain information about that system. A system used for its own sake, and
+      not as a stand-in for another, is not a model system.
+  - elements: [FunctionalAssay]
+    summary: FunctionalAssay is a process that examines the model system, with its result
+    reason: It is not a model system. It now has OBI:0000070 (assay) as a close mapping.
+  - elements: [Endpoint, BiologicalSystem]
+    summary: Endpoint added, and BiologicalSystem defined
+    reason: No slot ranges over Endpoint yet; that is #59.

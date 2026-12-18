@@ -1,0 +1,13 @@
+changes:
+  - elements: [CellLineModel]
+    summary: CellLineModel removed
+    reason: >-
+      A cell line is a way of obtaining cells, not a culture format, and the
+      class held it only for 2D cultures.
+    migration: >-
+      Type the record by its culture format (for most former CellLineModel
+      records, TwoDCellCulture) and set cell_source to IMMORTALIZED_CELL_LINE.
+      passage_range and authentication_method carry over unchanged.
+  - elements: [passage_range, authentication_method]
+    summary: passage_range and authentication_method on every cellular and microphysiological class
+    reason: They were on CellLineModel only, but apply to any culture of a cell line.

@@ -1,0 +1,15 @@
+changes:
+  - elements: [cell_source, CellSourceEnum]
+    summary: cell_source takes CellSourceEnum values and is multivalued
+    reason: >-
+      It was free text, so "which models use primary cells" was a text search.
+      It is now one shared slot on CellularSystem and MicrophysiologicalSystem;
+      OrganOnChip no longer declares its own.
+    migration: >-
+      Map the free text to PRIMARY, ADULT_STEM_CELL_DERIVED, PSC_DERIVED (or its
+      children IPSC_DERIVED and ESC_DERIVED) or IMMORTALIZED_CELL_LINE, and move
+      any other detail, such as the donor, tissue or supplier, to
+      cell_source_description.
+  - elements: [cell_source_description]
+    summary: cell_source_description holds free-text detail about where the cells came from
+    reason: The detail that the enum cannot hold, kept beside it.

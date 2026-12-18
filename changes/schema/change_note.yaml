@@ -1,0 +1,73 @@
+id: https://w3id.org/namo/change-note
+name: change_note
+title: NAMO change note
+description: >-
+  PROTOTYPE: the fields here are a first draft, to be revised (namo#108).
+
+  A note on the schema changes one pull request made: only what a diff of the
+  schema cannot show. One file per pull request, at changes/<PR number>.yaml.
+  What changed, the date, the commit and the linked issues are not stored here;
+  `just schema-changes-page` takes them from the schema diff, git and GitHub.
+
+  Scaffold a note with `just change-note PR`, which fills in the changed
+  elements, then write the summary, reason and any migration.
+license: MIT
+default_range: string
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  change_note: https://w3id.org/namo/change-note/
+default_prefix: change_note
+
+imports:
+  - linkml:types
+
+classes:
+
+  ChangeNote:
+    tree_root: true
+    description: The note for one pull request.
+    attributes:
+      changes:
+        description: One entry per change a reader should understand on its own.
+        range: ChangeEntry
+        multivalued: true
+        inlined_as_list: true
+        required: true
+        minimum_cardinality: 1
+
+  ChangeEntry:
+    description: >-
+      One change, keyed to the schema elements it touched. Several elements
+      that change together for one reason, such as a slot and its enum, share
+      an entry.
+    attributes:
+      elements:
+        description: >-
+          The elements this entry explains, named as `just schema-diff` names
+          them: a class, slot, enum or prefix name, or Enum.VALUE for an enum
+          value. `just check-changes` fails on a name the diff does not list
+          for this pull request.
+        multivalued: true
+        required: true
+        minimum_cardinality: 1
+        pattern: '^[A-Za-z_][A-Za-z0-9_.]*$'
+      summary:
+        description: One line, shown as the entry's heading.
+        required: true
+        pattern: '^(?!TODO)'
+      reason:
+        description: Why the change was made.
+        required: true
+        pattern: '^(?!TODO)'
+      migration:
+        description: >-
+          What a record that used the old form should do instead. Required by
+          `just check-changes` on any entry that covers a removal.
+        pattern: '^(?!TODO)'
+      narrows:
+        description: >-
+          True when a reworded definition now covers less than it did, so that
+          some records typed against the older reading no longer fit. The diff
+          shows only that the wording changed.
+        range: boolean

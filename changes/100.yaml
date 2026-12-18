@@ -1,0 +1,12 @@
+changes:
+  - elements: [data_sources, ModelDataSource, DataSourceRoleEnum]
+    summary: data_sources names the model systems an in silico model's data came from
+    reason: >-
+      An in silico model is built from data that other model systems produced.
+      Each ModelDataSource says which, and what it was used for.
+  - elements: [QuantitativeKERModel, QuantitativeAOPModel, KeyEventReference, QAOPTypeEnum, QAOPCoverageEnum, ResponseRelationshipTypeEnum, aop, aop.events, aop.relationships]
+    summary: Quantitative KER and AOP models
+    reason: >-
+      A quantitative AOP is assembled from quantitative key event relationships;
+      these classes record that assembly and point at AOP-Wiki through the aop
+      prefixes.

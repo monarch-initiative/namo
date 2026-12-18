@@ -34,12 +34,19 @@ nav:
       - Curate Organoid Papers: how-to/curate-organoid-paper.md
       - Curate Organ-on-Chip Papers: how-to/curate-organ-on-chip-paper.md
   - Schema: elements/index.md
+  - Schema Changes: schema-changes.md
   - Publications:
       - NAMO Manuscript: manuscript/namo_ontology_manuscript.md
   - About: about.md
 
 exclude_docs: |
   /templates-linkml/
+
+# docs/schema-changes.md (namo#108)
+extra_css:
+  - stylesheets/schema-changes.css
+extra_javascript:
+  - javascripts/schema-changes.js
 
 site_url: https://monarch-initiative.github.io/namo
 repo_url: https://github.com/monarch-initiative/namo
