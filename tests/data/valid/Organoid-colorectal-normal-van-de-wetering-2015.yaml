@@ -5,23 +5,43 @@
 # donor_disease stays empty although the donors had colorectal carcinoma:
 # donor_disease is the disease of the tissue the cells came from, not of the
 # donor.
+#
+# The cached reference (PMID:25957691) is the abstract. The article in PMC is
+# an author manuscript, free to read but not licensed for redistribution, so
+# its full text is not cached. Beyond the abstract, this record draws on the
+# Results sections "Establishment of a living CRC biobank" (19 normal
+# cultures; Wnt3A and R-spondin1 are essential to grow them) and "RNA Analysis
+# of normal and tumor-derived organoids", and the Experimental procedures
+# sections "Human Tissues" and "Organoid culture":
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC6428276/
 id: "organoid:van_de_wetering_2015_normal"
 name: "Colorectal cancer patient normal-tissue organoids"
 description: >-
-  Organoids generated from the normal tissue adjacent to the tumour, for
-  most of the colorectal carcinoma patients in the living organoid biobank
-  of van de Wetering et al. 2015.
+  Organoids grown from healthy crypts in the normal colon adjacent to the
+  tumour: 19 cultures from the colorectal carcinoma patients of the living
+  organoid biobank of van de Wetering et al. 2015. Unlike the tumour
+  organoids, they need Wnt3A and R-spondin1 to grow, and they cluster
+  tightly together by gene expression.
 type: "Organoid"
 organ_modeled:
-  id: "UBERON:0012652"
-  name: "colorectum"
+  id: "UBERON:0001155"
+  name: "colon"
+three_d_architecture: "ORGANOID"
+matrix_composition: "Basement membrane extract (BME)"
+culture_conditions: >-
+  Human intestinal stem cell medium: Wnt, R-spondin and Noggin conditioned
+  media, B27, N-acetylcysteine, nicotinamide, EGF, gastrin, A83-01, SB202190
+  and prostaglandin E2.
 cell_source:
   - ADULT_STEM_CELL_DERIVED
-cell_source_description: "Normal tissue adjacent to the tumour, from colorectal carcinoma patients"
+cell_source_description: >-
+  Healthy crypts from the normal tissue of the resected colon segment,
+  adjacent to the tumour, isolated as described by Sato et al. 2011.
 donor_tissue_state:
   - HEALTHY
 references:
-  - id: "doi:10.1016/j.cell.2015.03.053"
-    title: "Prospective derivation of a living organoid biobank of colorectal cancer patients"
+  - id: "PMID:25957691"
+    title: "Prospective derivation of a living organoid biobank of colorectal cancer patients."
     journal: "Cell"
     year: 2015
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6428276/"
