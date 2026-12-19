@@ -1,0 +1,33 @@
+changes:
+  - elements:
+      - CellSourceEnum.SOMATIC_TISSUE_DERIVED
+      - CellSourceEnum.PRIMARY
+      - CellSourceEnum.ADULT_STEM_CELL_DERIVED
+    summary: SOMATIC_TISSUE_DERIVED is the parent of PRIMARY and ADULT_STEM_CELL_DERIVED
+    reason: >-
+      A source that says only that cells came from adult tissue does not say
+      whether a resident stem or progenitor population was expanded first, so
+      a curator had to choose between PRIMARY and ADULT_STEM_CELL_DERIVED or
+      leave cell_source unset. The parent records what the source supports, as
+      PSC_DERIVED does for pluripotent cells, and a query for somatic-derived
+      models asks for it and its descendants. Existing values stay valid.
+  - elements:
+      - donor_tissue_state
+      - DonorTissueStateEnum
+      - donor_disease
+      - Disease
+      - DiseaseEnum
+      - MONDO
+      - cell_source
+      - cell_source_description
+      - CellSourceEnum
+      - CellSourceEnum.IMMORTALIZED_CELL_LINE
+    summary: Whether the donor tissue was healthy or diseased, and its disease, are typed slots
+    reason: >-
+      Disease state was prose in cell_source_description, so tumour-derived
+      models could not be queried. donor_tissue_state says healthy or diseased,
+      and donor_disease names the disease as a MONDO term, so tumour-derived
+      models are those with a donor_disease under MONDO:0005070 (neoplasm).
+      Both describe the tissue the cells came from, not what the model is for.
+      Records that give the disease state in cell_source_description stay
+      valid; moving it to the new slots makes it queryable.
