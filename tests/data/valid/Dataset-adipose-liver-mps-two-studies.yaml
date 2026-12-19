@@ -23,7 +23,9 @@
 #   system, these are two model systems that follow one design.
 #
 # organ_modeled is left unset: it holds one organ, and this system connects
-# two, white adipose tissue (UBERON:0001347) and liver (UBERON:0002107).
+# two, white adipose tissue (UBERON:0001347) and liver (UBERON:0002107). Nor
+# does OrganOnChip's definition, or the SYSTEM level, quite fit a two-organ
+# system (namo#134).
 #
 # How these were found. DisMech curates the chip four times, under Type 2
 # Diabetes Mellitus and Metabolic Dysfunction-Associated Steatotic Liver
@@ -82,7 +84,7 @@ studies:
       Adipocyte-to-hepatocyte ratios up to 30:1; iPSC-derived M1
       (proinflammatory) macrophages added to the adipose compartment;
       metformin (10 mM), rosiglitazone (1 µM), dexamethasone (0.5 µM) and
-      the GLP-1 receptor agonist semaglutide.
+      the GLP-1 receptor agonist semaglutide (1 µM).
     endpoints: >-
       Hepatic glucose production and its suppression by insulin, hepatocyte
       lipid content, and fatty acid transfer from adipocytes to

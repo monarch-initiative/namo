@@ -28,6 +28,14 @@ SCHEMA = REPO / "src" / "namo" / "schema" / "namo.yaml"
 CACHE = REPO / "cache"
 
 OBO_PURL = "http://purl.obolibrary.org/obo/"
+# A quote defines the term a class maps to, whatever kind of mapping it is: a
+# broad mapping, as Study's to OBI's investigation, still says which term.
+MAPPING_KINDS = (
+    "exact_mappings",
+    "close_mappings",
+    "broad_mappings",
+    "narrow_mappings",
+)
 
 REFRESH = "run `just refresh-quoted-definitions` and commit cache/"
 
@@ -54,7 +62,7 @@ def quoted_ontology_definitions():
             prefix = key[len(OBO_PURL) :].split("/")[0].upper()
             mappings = [
                 m
-                for key in ("exact_mappings", "close_mappings")
+                for key in MAPPING_KINDS
                 for m in (class_def.get(key) or [])
                 if m.startswith(f"{prefix}:")
             ]

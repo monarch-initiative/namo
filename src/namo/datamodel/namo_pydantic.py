@@ -1445,7 +1445,7 @@ class Study(NamedThing):
                                                                                           'any '
                                                                                           'amendments.',
                                                                            'source': 'https://doi.org/10.1787/9789264078536-en'}},
-         'close_mappings': ['OBI:0000066'],
+         'broad_mappings': ['OBI:0000066'],
          'comments': ["A study is where one study's use of a model system lives: the "
                       'model system names the study in `studies`, and the study holds '
                       'what was specific to that use. The relation runs both ways in '
@@ -1457,14 +1457,13 @@ class Study(NamedThing):
                       'study of a test item intended for submission to regulatory '
                       "authorities. NAMO's includes the academic and drug discovery "
                       "studies most model systems are reported in. OBI's investigation "
-                      'is a close rather than exact match because it includes the '
-                      'planning and documentation of the study, which NAMO records '
-                      "only as the study's publications."],
+                      "is broader than NAMO's study: an investigation need not use a "
+                      'model system, and a NAMO study is one that does.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html',
                       'https://doi.org/10.1371/journal.pbio.3000410']})
 
-    references: Optional[list[Reference]] = Field(default=None, description="""The publications that report this study. A model system's own references describe the system; a study's report what was done with it. (namo#106)""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""The publications that report this study. A model system's own references describe the system; a study's report what was done with it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
     context_of_use: Optional[str] = Field(default=None, description="""What decision will this inform? Care? Policy? Drug approval?""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     biological_context: Optional[str] = Field(default=None, description="""tissue/region (anatomy), cell types, sex/age equivalents, mechanics (e.g., cyclic stretch), microenvironment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     perturbations: Optional[str] = Field(default=None, description="""exposure/dose/time; diet/drugs/toxicants""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })

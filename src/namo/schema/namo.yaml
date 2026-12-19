@@ -307,13 +307,13 @@ classes:
         Principles, both quoted below. GLP's study is narrower: a study of a
         test item intended for submission to regulatory authorities. NAMO's
         includes the academic and drug discovery studies most model systems
-        are reported in. OBI's investigation is a close rather than exact
-        match because it includes the planning and documentation of the
-        study, which NAMO records only as the study's publications.
+        are reported in. OBI's investigation is broader than NAMO's study: an
+        investigation need not use a model system, and a NAMO study is one
+        that does.
     see_also:
       - https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html
       - https://doi.org/10.1371/journal.pbio.3000410
-    close_mappings:
+    broad_mappings:
       - OBI:0000066
     alt_descriptions:
       http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl:
@@ -338,7 +338,7 @@ classes:
         description: >-
           The publications that report this study. A model system's own
           references describe the system; a study's report what was done with
-          it. (namo#106)
+          it.
       context_of_use:
         description: >-
           What decision will this inform? Care? Policy? Drug approval?
