@@ -1,11 +1,27 @@
+# The cells come from one patient, from tissue in two states (namo#124):
+# ovarian tumour cells from tumour tissue, and fibroblasts from healthy
+# peritoneum removed in the same surgery. So donor_tissue_state takes both
+# values, and donor_disease names the tumour's disease. The record cannot
+# say which cell type came from which tissue; that pairing is an open
+# question on namo#24.
+#
+# The cell fields follow the patient-derived co-culture (UF-403) in
+# Flörkemeier et al. 2024: Results, "Simultaneous seeding of primary ovarian
+# tumour cells and fibroblasts of the same patient", and Materials and
+# methods, "Cell culture conditions". The paper also co-cultures the
+# OvCar8 and A2780 lines with Detroit 551 skin fibroblasts; that is a
+# separate model and is not recorded here. The paper has no endothelial
+# cells and no transcriptomic comparison: the values under `models` are
+# illustrative, written to exercise the concordance classes, and are not
+# taken from the paper.
 id: "spheroid:001"
 name: "3D Multicellular Ovarian Cancer Spheroid Model"
 description: >-
-  A three-dimensional multicellular tumor spheroid model that recapitulates the
-  complex heterogeneity of ovarian cancer tumors. The spheroid contains cancer cells,
-  cancer-associated fibroblasts, and endothelial cells to mimic the tumor
-  microenvironment. Used for high-throughput drug screening and studying
-  drug resistance mechanisms in ovarian cancer.
+  A spheroid of primary ovarian tumour cells co-cultured with primary
+  peritoneal fibroblasts from the same patient, grown in ultra-low attachment
+  plates for 96 hours, as a model of the tumour and its fibroblast
+  microenvironment for drug testing. The fibroblasts appear to form a dense
+  inner core, with the tumour cells adhering to the outside.
 type: "ThreeDCellCulture"
 biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 spatial_context: "3D tumor microenvironment with hypoxic core and proliferative outer layers"
@@ -14,15 +30,22 @@ three_d_architecture: "SPHEROID"
 matrix_composition: "Self-assembled cell aggregates in ultra-low attachment conditions"
 size_range: "200-500 micrometers diameter"
 cell_types:
-  - id: "CL:0002418"
-    name: "epithelial cell of ovary"
-  - id: "CL:2000063"
-    name: "ovarian fibroblast"
-  - id: "CL:0000071"
-    name: "blood vessel endothelial cell"
+  - id: "CL:0001064"
+    name: "malignant cell"
+  - id: "CL:0000057"
+    name: "fibroblast"
 cell_source:
   - PRIMARY
-cell_source_description: "Primary ovarian cancer cells, cancer-associated fibroblasts, and endothelial cells"
+cell_source_description: >-
+  Primary ovarian tumour cells and primary peritoneal fibroblasts from the
+  same advanced-stage ovarian cancer patient (UF-403), isolated during
+  surgery at first diagnosis.
+donor_tissue_state:
+  - DISEASED
+  - HEALTHY
+donor_disease:
+  - id: "MONDO:0008170"
+    name: "ovarian cancer"
 references:
   - id: "doi:10.1038/s41598-024-73680-6"
     title: "Multicellular ovarian cancer spheroids: novel 3D model to mimic tumour complexity"
@@ -134,27 +157,27 @@ models:
         coverage_percentage: 75.0
         single_cell_method: "Flow cytometry with cancer cell markers"
         represented_cell_types:
-          - id: "CL:0002418"
-            name: "epithelial cell of ovary"
-          - id: "CL:2000063"
-            name: "ovarian fibroblast"
+          - id: "CL:0001064"
+            name: "malignant cell"
+          - id: "CL:0000057"
+            name: "fibroblast"
+        missing_cell_types:
           - id: "CL:0000071"
             name: "blood vessel endothelial cell"
-        missing_cell_types:
           - id: "CL:0000576"
             name: "monocyte"
           - id: "CL:0000084"
             name: "T cell"
         cell_type_proportions:
           - cell_type:
-              id: "CL:0002418"
-              name: "epithelial cell of ovary"
+              id: "CL:0001064"
+              name: "malignant cell"
             model_proportion: 0.70
             biological_proportion: 0.65
             proportion_ratio: 1.08
           - cell_type:
-              id: "CL:2000063"
-              name: "ovarian fibroblast"
+              id: "CL:0000057"
+              name: "fibroblast"
             model_proportion: 0.20
             biological_proportion: 0.25
             proportion_ratio: 0.80
