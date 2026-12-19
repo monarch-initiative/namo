@@ -1694,7 +1694,7 @@ class CellularSystem(NAMModel):
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://miaca.sourceforge.net/']})
 
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1734,7 +1734,7 @@ class TwoDCellCulture(CellularSystem):
     substrate_type: Optional[str] = Field(default=None, description="""Type of culture substrate (e.g., plastic, glass, coated surfaces)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     confluence_level: Optional[float] = Field(default=None, description="""Typical confluence level maintained (0.0-1.0)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
     passage_protocol: Optional[str] = Field(default=None, description="""Standard passaging protocol and frequency""", json_schema_extra = { "linkml_meta": {'domain_of': ['TwoDCellCulture']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1774,7 +1774,7 @@ class ThreeDCellCulture(CellularSystem):
     three_d_architecture: Optional[ThreeDArchitectureEnum] = Field(default=None, description="""Type of 3D architecture (spheroid, organoid, scaffold-based, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     matrix_composition: Optional[str] = Field(default=None, description="""Composition of extracellular matrix or scaffold material""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     size_range: Optional[str] = Field(default=None, description="""Typical size range of 3D structures""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1814,7 +1814,7 @@ class CoCulture(CellularSystem):
     coculture_configuration: Optional[CocultureConfigurationEnum] = Field(default=None, description="""Configuration of co-culture (direct contact, transwell, conditioned media)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
     cell_ratios: Optional[list[CellRatio]] = Field(default=None, description="""Ratios of different cell types in the co-culture""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
     interaction_mechanisms: Optional[list[str]] = Field(default=None, description="""Mechanisms of cell-cell interaction (paracrine, direct contact, mechanical)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoCulture']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1860,7 +1860,7 @@ class Organoid(ThreeDCellCulture):
     three_d_architecture: Optional[ThreeDArchitectureEnum] = Field(default=None, description="""Type of 3D architecture (spheroid, organoid, scaffold-based, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     matrix_composition: Optional[str] = Field(default=None, description="""Composition of extracellular matrix or scaffold material""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
     size_range: Optional[str] = Field(default=None, description="""Typical size range of 3D structures""", json_schema_extra = { "linkml_meta": {'domain_of': ['ThreeDCellCulture']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1903,7 +1903,7 @@ class MicrophysiologicalSystem(NAMModel):
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://www.iso.org/standard/74157.html']})
 
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1949,7 +1949,7 @@ class OrganOnChip(MicrophysiologicalSystem):
                        'obligation_level': 'REQUIRED',
                        'range': 'AnatomicalStructureEnum'}],
          'domain_of': ['Organoid', 'OrganOnChip']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1997,7 +1997,7 @@ class TissueOnChip(MicrophysiologicalSystem):
          'domain_of': ['TissueOnChip']} })
     tissue_architecture: Optional[str] = Field(default=None, description="""Description of tissue-level architecture and organization""", json_schema_extra = { "linkml_meta": {'domain_of': ['TissueOnChip']} })
     barrier_functions: Optional[list[str]] = Field(default=None, description="""Tissue barrier functions modeled (epithelial, endothelial, etc.)""", json_schema_extra = { "linkml_meta": {'domain_of': ['TissueOnChip']} })
-    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'CellTypeEnum'}],
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })

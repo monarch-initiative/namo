@@ -3019,6 +3019,12 @@ slots:
     inlined_as_list: true
     description: >-
       The cell types present in the model system, as Cell Ontology terms.
+      Always list every cell type here, whatever else the record holds:
+      cell_types says what cells the model has, and is what a query by cell
+      type reads. cell_populations is added only when those cells came from
+      more than one source or tissue, and says which came from where; it
+      repeats each cell type with its origin rather than replacing this
+      list.
     bindings:
       - binds_value_of: id
         range: CellTypeEnum

@@ -8,6 +8,14 @@
 # fibroblasts carry them, but the source does not describe the tissue as
 # diseased.
 #
+# The record lists two cell_types and no cell_populations. Both cell types
+# came from one source, the progenitors converted from the fibroblasts and
+# the neurons differentiated from the progenitors, so the system-level
+# cell_source already says where every cell came from. Compare
+# CoCulture-tumour-organoid-autologous-pbmc-dijkstra-2018, whose cell types
+# came from different sources and tissues and so are listed as populations
+# as well.
+#
 # Found through DisMech, which curates it as an experimental model of
 # Leukoencephalopathy With Thalamus And Brainstem Involvement And High
 # Lactate (kb/disorders/, experimental_models). Every fact below was checked
