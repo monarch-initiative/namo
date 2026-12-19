@@ -76,6 +76,7 @@
   .flag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
           border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 4px; color: var(--changed); }
   .flag.plain { color: var(--muted); }
+  .count .warn { color: var(--changed); margin-right: 8px; }
   .none { color: var(--muted); }
   td.c-els { width: 22%; }
   td.c-sum { width: 30%; }
@@ -157,6 +158,27 @@ const opts = DATA.commits.map(c => `<option value="${esc(c.commit)}">${esc(c.lab
 $("from").innerHTML = opts; $("to").innerHTML = opts;
 $("from").value = order[0]; $("to").value = order[order.length - 1];
 
+// The range can be given in the link, as ?from=<commit>&to=<commit>, so a
+// link opens on one stretch of history. A commit may be written short or
+// full. Choosing a commit updates the link, so it can be copied and shared.
+const params = new URLSearchParams(location.search);
+const unknown = [];
+const commitFor = v => {
+  const want = (v || "").trim().toLowerCase();
+  if (want.length < 4) return null;
+  return order.find(c => c.startsWith(want) || want.startsWith(c)) || null;
+};
+for (const id of ["from", "to"]) {
+  if (!params.has(id)) continue;
+  const c = commitFor(params.get(id));
+  if (c) $(id).value = c; else unknown.push(params.get(id));
+}
+function updateLink() {
+  const p = new URLSearchParams(location.search);
+  p.set("from", $("from").value); p.set("to", $("to").value);
+  history.replaceState(null, "", `${location.pathname}?${p}${location.hash}`);
+}
+
 $("headers").innerHTML = `<th></th>` + COLS.map(c => `<th>${c.sort
   ? `<button class="sort" data-sort="${c.key}">${c.label}<span class="arrow" id="arrow-${c.key}"></span></button>` : c.label}</th>`).join("");
 $("filters").innerHTML = `<th></th>` + COLS.map(c => `<th>${c.filter
@@ -187,13 +209,16 @@ function render() {
 
   const n = k => inRange.filter(e => e.kinds.includes(k)).length;
   const act = inRange.filter(needsAction).length;
-  $("count").innerHTML = b <= a
+  const notFound = unknown.length
+    ? `<span class="warn">Not in the list of commits, so not used: ${unknown.map(u => `<code>${esc(u)}</code>`).join(", ")}.</span> `
+    : "";
+  $("count").innerHTML = notFound + (b <= a
     ? `Choose a later commit under “Moving to” than under “My records validate at”.`
     : `<span>Showing <b>${shown.length}</b> of ${inRange.length} entries in this range</span>
        ${Object.entries(KINDS).map(([k, l]) => `<button class="link" data-kind="${k}">${n(k)} ${l.toLowerCase()}</button>`).join(" ")}
        <button class="link" data-act="1">${act} need action</button>
        ${shown.length ? `<button class="link" id="expand">${shown.every(e => state.open.has(e.i)) ? "Collapse all" : "Expand all"}</button>` : ""}
-       ${Object.values(state.filters).some(Boolean) || term ? `<button class="link" id="clear">Clear filters</button>` : ""}`;
+       ${Object.values(state.filters).some(Boolean) || term ? `<button class="link" id="clear">Clear filters</button>` : ""}`);
 
   $("rows").innerHTML = (b <= a ? [] : shown).map(e => {
     const open = state.open.has(e.i);
@@ -233,6 +258,7 @@ function setFilter(key, value) {
 document.addEventListener("change", ev => {
   const f = ev.target.dataset && ev.target.dataset.filter;
   if (f) state.filters[f] = ev.target.value;
+  if (ev.target.id === "from" || ev.target.id === "to") { unknown.length = 0; updateLink(); }
   render();
 });
 $("q").addEventListener("input", render);

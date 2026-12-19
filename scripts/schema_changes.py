@@ -210,7 +210,7 @@ def collect(baseline: str, head: str, open_pr: int | None = None):
     commits = [
         {
             "commit": git("rev-parse", "--short=7", baseline),
-            "label": f"{baseline} (nams-registry pin)",
+            "label": f"{baseline} (where the change notes start)",
         }
     ]
     entries, problems = [], []
