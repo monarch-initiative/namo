@@ -1,5 +1,5 @@
 changes:
-  - elements: [description_scope, DescriptionScopeEnum]
+  - elements: [description_scope, DescriptionScopeEnum, studies]
     summary: description_scope and DescriptionScopeEnum removed
     reason: >-
       The flag marked whether a record described a method or one study's use of

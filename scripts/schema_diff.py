@@ -15,12 +15,12 @@ The comparison is what a record sees, not the YAML text:
 - mappings on classes (exact, close, narrow, broad and related);
 - prefixes.
 
-A changed class or enum description is listed as reworded. Whether a rewording
-changes what the element covers, so that records must change, is for a person
-to say; the diff cannot tell.
+A changed description of a class, slot, enum or enum value is listed as
+reworded. Whether a rewording changes what the element covers, so that records
+must change, is for a person to say; the diff cannot tell.
 
-Slot descriptions, `alt_descriptions`, `structured_aliases`, comments and
-examples are not compared.
+`alt_descriptions`, `structured_aliases`, comments and examples are not
+compared.
 """
 
 import argparse
@@ -58,6 +58,7 @@ def slot_shape(slot) -> dict:
         "range": rng,
         "multivalued": bool(slot.multivalued),
         "required": bool(slot.required),
+        "description": (slot.description or "").strip(),
     }
 
 
@@ -78,9 +79,13 @@ def snapshot(sv: SchemaView) -> dict:
         snap["enums"][name] = {
             "description": (enum.description or "").strip(),
             "values": {
-                k: {"is_a": v.is_a, "meaning": v.meaning}
+                k: {
+                    "is_a": v.is_a,
+                    "meaning": v.meaning,
+                    "description": (v.description or "").strip(),
+                }
                 if v
-                else {"is_a": None, "meaning": None}
+                else {"is_a": None, "meaning": None, "description": ""}
                 for k, v in (enum.permissible_values or {}).items()
             },
         }
@@ -106,7 +111,8 @@ def diff(old: dict, new: dict) -> list[dict]:
 
     # Pool slot changes across the classes that share them, so that one change
     # to a shared slot is one entry, not one per class.
-    slot_added, slot_removed, slot_changed = (
+    slot_added, slot_removed, slot_changed, slot_reworded = (
+        defaultdict(list),
         defaultdict(list),
         defaultdict(list),
         defaultdict(list),
@@ -137,6 +143,10 @@ def diff(old: dict, new: dict) -> list[dict]:
                 if a["slots"][s][k] != b["slots"][s][k]:
                     key = (s, k, str(a["slots"][s][k]), str(b["slots"][s][k]))
                     slot_changed[key].append(name)
+            before, after = a["slots"][s]["description"], b["slots"][s]["description"]
+            if before != after:
+                label = "description reworded" if before else "description added"
+                slot_reworded[(s, label)].append(name)
 
     for s, classes in sorted(slot_added.items()):
         add("added", s, "slot", on=sorted(classes))
@@ -144,6 +154,8 @@ def diff(old: dict, new: dict) -> list[dict]:
         add("removed", s, "slot", on=sorted(classes))
     for (s, k, before, after), classes in sorted(slot_changed.items()):
         add("changed", s, k, before=before, after=after, on=sorted(classes))
+    for (s, label), classes in sorted(slot_reworded.items()):
+        add("changed", s, label, on=sorted(classes))
 
     for name in sorted(set(old["enums"]) & set(new["enums"])):
         a, b = old["enums"][name]["values"], new["enums"][name]["values"]
@@ -155,6 +167,14 @@ def diff(old: dict, new: dict) -> list[dict]:
             for k, label in (("is_a", "parent value"), ("meaning", "meaning")):
                 if a[v][k] != b[v][k]:
                     add("changed", f"{name}.{v}", label, before=a[v][k], after=b[v][k])
+            if a[v]["description"] != b[v]["description"]:
+                add(
+                    "changed",
+                    f"{name}.{v}",
+                    "description reworded"
+                    if a[v]["description"]
+                    else "description added",
+                )
         if old["enums"][name]["description"] != new["enums"][name]["description"]:
             add("changed", name, "description reworded")
     return out

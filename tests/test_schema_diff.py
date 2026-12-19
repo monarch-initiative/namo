@@ -38,6 +38,7 @@ classes:
     attributes:
       source:
         range: string
+        description: Where it came from.
       scope:
         range: string
   Kept:
@@ -62,6 +63,7 @@ classes:
       source:
         range: Source
         multivalued: true
+        description: How it was obtained.
       note:
         range: string
   Kept:
@@ -73,7 +75,8 @@ classes:
 enums:
   Source:
     permissible_values:
-      A: {}
+      A:
+        description: The first.
       C:
         is_a: A
 """
@@ -99,6 +102,8 @@ def test_each_kind_of_change_is_reported(tmp_path):
         ("removed", "scope", "slot"),
         ("changed", "source", "range"),
         ("changed", "source", "multivalued"),
+        ("changed", "source", "description reworded"),
+        ("changed", "Source.A", "description added"),
         ("added", "Source.C", "enum value"),
         ("removed", "Source.B", "enum value"),
     }
