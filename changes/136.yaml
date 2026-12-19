@@ -1,0 +1,24 @@
+changes:
+  - elements:
+      - DigitalTwinScopeEnum.POPULATION
+    summary: twin_scope has no POPULATION value
+    reason: >-
+      A DigitalTwin is a model of one individual (namo#91), so a population is
+      not a scope one can have. The value had been kept as deprecated, but NAMO
+      has no deprecation process: an element it drops is removed outright, with
+      a migration here (namo#108).
+    migration: >-
+      Retype a model with twin_scope POPULATION as the kind of model it is,
+      such as a PBPKModel or a KineticModel, and drop its twin_scope.
+  - elements:
+      - phenotype_ontology
+    summary: PhenotypeOverlap no longer names the phenotype ontology
+    reason: >-
+      The phenotype slots are bound to PhenotypeEnum and ranged over
+      PhenotypicFeature, so the prefix of each phenotype id already says which
+      ontology it is from, and a record can mix ontologies. The slot had been
+      kept as deprecated, but NAMO has no deprecation process (namo#108,
+      namo#20).
+    migration: >-
+      Delete phenotype_ontology. The ontology of each phenotype is the prefix
+      of its id, such as HP or MP.
