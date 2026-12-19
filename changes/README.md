@@ -1,7 +1,5 @@
 # Schema change notes
 
-**Prototype (namo#108).** The note format is a first draft and will change.
-
 One file per pull request that changes the schema, named `<PR number>.yaml`,
 holding only what a diff of the schema cannot show: why each change was made,
 how records should migrate, and whether a reworded definition now covers less

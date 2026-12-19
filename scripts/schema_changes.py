@@ -1,6 +1,6 @@
 """Build, check and scaffold the schema changelog from notes and the schema diff.
 
-PROTOTYPE (namo#108). Three commands:
+For namo#108. Three commands:
 
     uv run python scripts/schema_changes.py build   # writes docs/schema-changes/index.html
     uv run python scripts/schema_changes.py check   # notes against the diff
@@ -159,6 +159,10 @@ def entries_for(pr: dict, items: list[dict]) -> tuple[list[dict], list[str]]:
             problems.append(
                 f"#{pr['pr']}: the entry for {', '.join(n['elements'])} covers a removal but has no migration"
             )
+        if n.get("narrows") and not n.get("migration"):
+            problems.append(
+                f"#{pr['pr']}: the entry for {', '.join(n['elements'])} narrows but has no migration"
+            )
         entries.append(
             {
                 **pr,
@@ -270,12 +274,6 @@ def check(args) -> int:
         items = schema_diff.diff(snapshot(base), snapshot(args.head))
         _, pr_problems = entries_for({"pr": args.pr}, items)
         problems += pr_problems
-    for path in sorted(NOTES.glob("*.yaml")):
-        for n in load_note(int(path.stem)) if path.stem.isdigit() else []:
-            if n.get("narrows") and not n.get("migration"):
-                print(
-                    f"warning: changes/{path.name}: {', '.join(n['elements'])} narrows but gives no migration"
-                )
     for p in problems:
         print(f"error: {p}")
     print("Notes and diff agree." if not problems else f"{len(problems)} problem(s).")

@@ -96,7 +96,7 @@ refresh-quoted-definitions:
   # then commit cache/. Publisher quotes are not fetched; see namo#110.
   uv run python scripts/refresh_quoted_definitions.py
 
-# Scaffold changes/PR.yaml, the note for this branch's schema changes (prototype, namo#108)
+# Scaffold changes/PR.yaml, the note for this branch's schema changes (namo#108)
 [group('model development')]
 change-note pr:
   # Lists each element this branch changes against origin/main, with TODO for
