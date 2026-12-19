@@ -1,0 +1,13 @@
+changes:
+  - elements:
+      - Study
+      - references
+    summary: Study has a sourced definition and holds the publications that report it
+    reason: >-
+      Study had NAMO's own definition and no references, so a study's paper
+      could only sit on the model system it used. The definition is now drawn
+      from OBI's investigation, mapped as a close match, and the OECD GLP
+      Principles' study, and is broader than GLP's, which covers only studies
+      of a test item for regulatory submission. Worked examples show one study
+      using three model systems and one model system used by two studies.
+      Existing records stay valid.
