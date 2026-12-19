@@ -1,6 +1,6 @@
 """Build, check and scaffold the schema changelog from notes and the schema diff.
 
-For namo#108. Three commands:
+See namo#108. Three commands:
 
     uv run python scripts/schema_changes.py build   # writes docs/schema-changes/index.html
     uv run python scripts/schema_changes.py check   # notes against the diff

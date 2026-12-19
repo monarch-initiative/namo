@@ -107,8 +107,9 @@ change-note pr:
 # Check the notes in changes/ against the schema diff of each merged pull request (needs gh)
 [group('model development')]
 check-changes pr="":
-  # Fails on a note naming an element its pull request did not change, and on
-  # a removal with no note or no migration. Give the number of an open pull
+  # Fails on a note naming an element its pull request did not change, on a
+  # removal with no note or no migration, and on a narrowing with no
+  # migration. Give the number of an open pull
   # request to check its note against this branch's diff from origin/main too.
   # Needs gh and the git history back to the baseline, so it is not part of
   # `just test`; CI runs it as its own job on pull requests.

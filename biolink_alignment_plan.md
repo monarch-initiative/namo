@@ -421,7 +421,7 @@ Biolink `phenotypic feature` spans HP/MP/UPHENO, so compose:
           relationship_types: [rdfs:subClassOf]
 ```
 
-This makes `PhenotypeOverlap.phenotype_ontology` (free text documenting "HPO, MP") redundant — flag for deprecation.
+This makes `PhenotypeOverlap.phenotype_ontology` (free text documenting "HPO, MP") redundant — flag for deprecation. (Removed in #136.)
 
 ### 4e. Bind the four unbound cell-type slots
 

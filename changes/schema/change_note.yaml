@@ -64,9 +64,10 @@ classes:
         description: >-
           What a record that used the old form should do instead. Required on
           any entry that covers a removal, which `just check-changes` checks,
-          and on any entry that narrows, which tests/test_change_notes.py
-          checks (LinkML cannot make one field required by the value of
-          another boolean field, so the schema cannot): a narrowed
+          and on any entry that narrows, which both `just check-changes` and
+          tests/test_change_notes.py check (LinkML cannot make one field
+          required by the value of another boolean field, so the schema
+          cannot): a narrowed
           definition can leave old records typed as something they no longer
           are, as a removal leaves them invalid.
         pattern: '^(?!TODO)'
