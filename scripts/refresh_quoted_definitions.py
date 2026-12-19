@@ -29,8 +29,16 @@ CACHE = REPO / "cache"
 OAK_CONFIG = REPO / "conf" / "oak_config.yaml"
 
 # An alt_descriptions key is an ontology release when it is an OBO PURL. The
-# term it defines is the class's own exact_mapping into that ontology.
+# term it defines is the class's own mapping into that ontology.
 OBO_PURL = "http://purl.obolibrary.org/obo/"
+# A quote defines the term a class maps to, whatever kind of mapping it is: a
+# broad mapping, as Study's to OBI's investigation, still says which term.
+MAPPING_KINDS = (
+    "exact_mappings",
+    "close_mappings",
+    "broad_mappings",
+    "narrow_mappings",
+)
 
 
 def quoted_ontology_definitions(schema: dict) -> list[tuple[str, str, str, str]]:
@@ -43,14 +51,14 @@ def quoted_ontology_definitions(schema: dict) -> list[tuple[str, str, str, str]]
             prefix = key[len(OBO_PURL) :].split("/")[0].upper()
             mappings = [
                 m
-                for key in ("exact_mappings", "close_mappings")
+                for key in MAPPING_KINDS
                 for m in (class_def.get(key) or [])
                 if m.startswith(f"{prefix}:")
             ]
             if len(mappings) != 1:
                 raise SystemExit(
                     f"error: {class_name} quotes {prefix} in alt_descriptions but has "
-                    f"{len(mappings)} exact_ or close_mappings into {prefix}; exactly one "
+                    f"{len(mappings)} mappings into {prefix}; exactly one "
                     f"is needed to say which term the quote defines"
                 )
             found.append(

@@ -1,11 +1,19 @@
 # One study that uses three model systems (namo#106). De Franco et al. 2020
 # tested YIPF5 loss of function in three human beta-cell systems: EndoC-betaH1
-# cells silenced with siRNA, hESC-derived islet-like aggregates with YIPF5
-# knocked out or the patient mutation knocked in, and islet-like aggregates
-# from patient iPSCs. Each system is a record of its own and names the one
-# study in `studies`; the study holds what was particular to it, and the
-# paper is the study's reference. A model system's own references describe
+# cells, islet-like aggregates differentiated from H1 hESCs, and islet-like
+# aggregates from patient iPSCs. Each system is a record of its own and names
+# the one study in `studies`; the study holds what was particular to it, and
+# the paper is the study's reference. A model system's own references describe
 # the system, such as Ravassard et al. 2011 for EndoC-betaH1.
+#
+# Where the system ends and the study begins. What the study did to the cells
+# is the study's: the YIPF5 siRNA in EndoC-betaH1 cells, the CRISPR/Cas9
+# knockout and the p.(Ile98Ser) knock-in made in H1 cells, and the ER
+# stressors, all under `perturbations`. What the cells came with is the
+# system's: the patients' own YIPF5 p.(Ile98Ser) genotype, which is why the
+# patient iPSC aggregates are a system of their own. The adipose tissue-liver
+# example draws the line the same way for the macrophages its study adds.
+# The control lines are the study's comparators, in `plan_comparators`.
 #
 # How these were found. DisMech curates each system as a separate model of
 # Microcephaly, Epilepsy, and Diabetes Syndrome 2
@@ -27,11 +35,10 @@
 # blood carries it, but the source does not describe the tissue as diseased.
 
 model_systems:
-  - id: "twodcellculture:endoc-betah1-yipf5-sirna"
-    name: "YIPF5-silenced EndoC-betaH1 human beta cells"
+  - id: "twodcellculture:endoc-betah1"
+    name: "EndoC-betaH1 human beta cells"
     description: >-
-      The human beta-cell line EndoC-betaH1 grown as a monolayer, with YIPF5
-      partially silenced by siRNA.
+      The human beta-cell line EndoC-betaH1 grown as a monolayer.
     type: "TwoDCellCulture"
     biological_organization_level: "CELLULAR"
     cell_types:
@@ -48,14 +55,12 @@ model_systems:
         journal: "Journal of Clinical Investigation"
         year: 2011
 
-  - id: "threedcellculture:h1-hesc-islet-aggregates-yipf5"
-    name: "YIPF5-knockout and p.(Ile98Ser) knock-in hESC-derived islet-like aggregates"
+  - id: "threedcellculture:h1-hesc-islet-aggregates"
+    name: "H1 hESC-derived islet-like aggregates"
     description: >-
       Islet-like aggregates differentiated from the H1 human embryonic stem
-      cell line, with YIPF5 exon 3 deleted by CRISPR/Cas9 or the patient
-      mutation p.(Ile98Ser) knocked in, through a seven-stage protocol:
-      stages 1 to 4 in adherent culture, stage 5 in AggreWell plates, and
-      stages 6 and 7 in suspension.
+      cell line through a seven-stage protocol: stages 1 to 4 in adherent
+      culture, stage 5 in AggreWell plates, and stages 6 and 7 in suspension.
     type: "ThreeDCellCulture"
     biological_organization_level: "TISSUE"
     three_d_architecture: "SPHEROID"
@@ -64,7 +69,7 @@ model_systems:
         name: "type B pancreatic cell"
     cell_source:
       - ESC_DERIVED
-    cell_source_description: "H1 human embryonic stem cells, edited by CRISPR/Cas9"
+    cell_source_description: "The H1 human embryonic stem cell line"
     studies:
       - "study:de-franco-2020-yipf5"
 
@@ -72,8 +77,7 @@ model_systems:
     name: "YIPF5 p.(Ile98Ser) patient iPSC-derived islet-like aggregates"
     description: >-
       Stage 7 islet-like aggregates differentiated from iPSCs of two patients
-      homozygous for YIPF5 p.(Ile98Ser), with a healthy control line and two
-      lines in which one patient's mutation was corrected by CRISPR/Cpf1.
+      homozygous for YIPF5 p.(Ile98Ser).
     type: "ThreeDCellCulture"
     biological_organization_level: "TISSUE"
     three_d_architecture: "SPHEROID"
@@ -101,18 +105,21 @@ studies:
       The mechanism by which YIPF5 loss of function causes diabetes:
       endoplasmic reticulum stress and beta-cell apoptosis.
     perturbations: >-
-      YIPF5 silencing with two siRNAs for 48 hours in EndoC-betaH1 cells,
+      In EndoC-betaH1 cells, YIPF5 silenced with two siRNAs for 48 hours,
       then thapsigargin for 40 hours or brefeldin A for 16 hours, with CHOP
-      or DP5 also silenced to test their part. YIPF5 knockout, p.(Ile98Ser)
-      knock-in and patient iPSC lines, exposed to thapsigargin, tunicamycin
-      or brefeldin A.
+      or DP5 also silenced to test their part. In H1 cells, YIPF5 exon 3
+      deleted by CRISPR/Cas9, or p.(Ile98Ser) knocked in, before
+      differentiation; the aggregates then exposed to thapsigargin,
+      tunicamycin or brefeldin A. In the patient iPSC aggregates,
+      thapsigargin or tunicamycin.
     endpoints: >-
       Beta-cell apoptosis, by DNA-binding dyes, annexin V or TUNEL. CHOP and
       DP5 mRNA. Glucose-stimulated insulin secretion and insulin content of
       stage 7 cells.
     plan_comparators: >-
-      Control siRNA; wild-type H1 cells; a healthy control iPSC line and
-      mutation-corrected patient lines.
+      Control siRNA in EndoC-betaH1 cells; unedited H1 cells; a healthy
+      control iPSC line and two lines in which one patient's mutation was
+      corrected by CRISPR/Cpf1.
     references:
       - id: "PMID:33164986"
         title: "YIPF5 mutations cause neonatal diabetes and microcephaly through endoplasmic reticulum stress."

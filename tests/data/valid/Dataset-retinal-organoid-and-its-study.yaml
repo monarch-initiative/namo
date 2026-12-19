@@ -1,7 +1,8 @@
 # Two records of the same kind of model system, and one study's use of one of
 # them (issue #52). The first is a general description, drawn from a review.
 # The second is a patient-derived instance, which names the study it comes from
-# in `studies`; that study holds what was specific to the use. Nothing flags
+# in `studies`; that study holds what was specific to the use: the QR-110
+# treatment, what was measured, and the paper that reports it. Nothing flags
 # either record as a method or a use, and neither points at the other: a use is
 # a model system together with its study, and two records following the same
 # method say so by naming the same Protocol (issue #77).
@@ -33,13 +34,12 @@ model_systems:
         journal: "International Journal of Molecular Sciences"
         year: 2023
 
-  - id: "organoid:lca10-cep290-retinal-organoid-qr110"
-    name: "LCA10 patient iPSC-derived retinal organoids treated with QR-110"
+  - id: "organoid:lca10-cep290-retinal-organoid"
+    name: "LCA10 patient iPSC-derived retinal organoids"
     description: >-
       Three-dimensional retinal organoids from induced pluripotent stem cells
       of a Leber congenital amaurosis type 10 patient homozygous for the deep
-      intronic CEP290 c.2991+1655A>G mutation, treated with the
-      splice-modulating oligonucleotide QR-110 across a dose series.
+      intronic CEP290 c.2991+1655A>G mutation.
     type: "Organoid"
     studies:
       - "study:dulla-2018-qr110"
@@ -55,12 +55,6 @@ model_systems:
     cell_source_description: >-
       Induced pluripotent stem cells from a Leber congenital amaurosis type 10
       patient homozygous for CEP290 c.2991+1655A>G
-    references:
-      - id: "PMID:30114557"
-        title: "Splice-Modulating Oligonucleotide QR-110 Restores CEP290 mRNA and Function in Human c.2991+1655A>G LCA10 Models"
-        authors: ["Dulla K", "Aguila M", "Lane A", "Jovanovic K", "Parfitt DA", "Schulkens I", "Chan HL", "Schmidt I", "Beumer W", "Vorthoren L", "Collin RWJ", "Garanto A", "Duijkers L", "Brugulat-Panes A", "Semo M", "Vugler AA", "Biasutto P", "Adamson P", "Cheetham ME"]
-        journal: "Molecular Therapy. Nucleic Acids"
-        year: 2018
 
 studies:
   - id: "study:dulla-2018-qr110"
@@ -79,5 +73,6 @@ studies:
     references:
       - id: "PMID:30114557"
         title: "Splice-Modulating Oligonucleotide QR-110 Restores CEP290 mRNA and Function in Human c.2991+1655A>G LCA10 Models"
+        authors: ["Dulla K", "Aguila M", "Lane A", "Jovanovic K", "Parfitt DA", "Schulkens I", "Chan HL", "Schmidt I", "Beumer W", "Vorthoren L", "Collin RWJ", "Garanto A", "Duijkers L", "Brugulat-Panes A", "Semo M", "Vugler AA", "Biasutto P", "Adamson P", "Cheetham ME"]
         journal: "Molecular Therapy. Nucleic Acids"
         year: 2018
