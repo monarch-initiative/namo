@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-19T09:08:06
+# Generation date: 2026-12-19T10:40:01
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -816,6 +816,7 @@ class CellularSystem(NAMModel):
     cell_source_description: Optional[str] = None
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
     donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
+    cell_populations: Optional[Union[Union[dict, "CellPopulation"], list[Union[dict, "CellPopulation"]]]] = empty_list()
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
     cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
@@ -835,6 +836,10 @@ class CellularSystem(NAMModel):
         self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
 
         self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
+
+        if not isinstance(self.cell_populations, list):
+            self.cell_populations = [self.cell_populations] if self.cell_populations is not None else []
+        self.cell_populations = [v if isinstance(v, CellPopulation) else CellPopulation(**as_dict(v)) for v in self.cell_populations]
 
         if self.passage_range is not None and not isinstance(self.passage_range, str):
             self.passage_range = str(self.passage_range)
@@ -1016,6 +1021,7 @@ class MicrophysiologicalSystem(NAMModel):
     cell_source_description: Optional[str] = None
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
     donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
+    cell_populations: Optional[Union[Union[dict, "CellPopulation"], list[Union[dict, "CellPopulation"]]]] = empty_list()
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
     microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
@@ -1036,6 +1042,10 @@ class MicrophysiologicalSystem(NAMModel):
         self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
 
         self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
+
+        if not isinstance(self.cell_populations, list):
+            self.cell_populations = [self.cell_populations] if self.cell_populations is not None else []
+        self.cell_populations = [v if isinstance(v, CellPopulation) else CellPopulation(**as_dict(v)) for v in self.cell_populations]
 
         if self.passage_range is not None and not isinstance(self.passage_range, str):
             self.passage_range = str(self.passage_range)
@@ -2111,6 +2121,48 @@ class TestMethodProtocol(Protocol):
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class CellPopulation(YAMLRoot):
+    """
+    The cells of one cell type in a model system, with where they came from: how they were obtained, and the state and
+    disease of the tissue they came from. A model system that combines cells from more than one source or tissue lists
+    one population for each, so that its record says which cell type came from where.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["CellPopulation"]
+    class_class_curie: ClassVar[str] = "namo:CellPopulation"
+    class_name: ClassVar[str] = "CellPopulation"
+    class_model_uri: ClassVar[URIRef] = NAMO.CellPopulation
+
+    cell_type: Union[dict, "Cell"] = None
+    cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
+    cell_source_description: Optional[str] = None
+    donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
+    donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.cell_type):
+            self.MissingRequiredField("cell_type")
+        if not isinstance(self.cell_type, Cell):
+            self.cell_type = Cell(**as_dict(self.cell_type))
+
+        if not isinstance(self.cell_source, list):
+            self.cell_source = [self.cell_source] if self.cell_source is not None else []
+        self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
+
+        if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
+            self.cell_source_description = str(self.cell_source_description)
+
+        if not isinstance(self.donor_tissue_state, list):
+            self.donor_tissue_state = [self.donor_tissue_state] if self.donor_tissue_state is not None else []
+        self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
+
+        self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -3991,6 +4043,9 @@ class CellSourceEnum(EnumDefinitionImpl):
     ESC_DERIVED = PermissibleValue(
         text="ESC_DERIVED",
         description="Differentiated from embryonic stem cells.")
+    DIRECTLY_REPROGRAMMED = PermissibleValue(
+        text="DIRECTLY_REPROGRAMMED",
+        description="""Converted from one somatic cell type into another without passing through a pluripotent stem cell, as when fibroblasts are converted into neurons, neural progenitors or chondrocytes. The starting cells are usually primary cells from a donor or patient, and are described in cell_source_description. Not SOMATIC_TISSUE_DERIVED, which excludes reprogramming, and not PSC_DERIVED, since no pluripotent line is made. Example: induced neural progenitor cells converted from patient fibroblasts. (namo#24)""")
     IMMORTALIZED_CELL_LINE = PermissibleValue(
         text="IMMORTALIZED_CELL_LINE",
         description="""A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines. A line from a tumour also takes DISEASED in donor_tissue_state, with the tumour's disease in donor_disease.""")
@@ -4447,6 +4502,9 @@ slots.type = Slot(uri=NAMO.type, name="type", curie=NAMO.curie('type'),
 slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.curie('cell_source'),
                    model_uri=NAMO.cell_source, domain=None, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])
 
+slots.cell_populations = Slot(uri=NAMO.cell_populations, name="cell_populations", curie=NAMO.curie('cell_populations'),
+                   model_uri=NAMO.cell_populations, domain=None, range=Optional[Union[Union[dict, CellPopulation], list[Union[dict, CellPopulation]]]])
+
 slots.cell_source_description = Slot(uri=NAMO.cell_source_description, name="cell_source_description", curie=NAMO.curie('cell_source_description'),
                    model_uri=NAMO.cell_source_description, domain=None, range=Optional[str])
 
@@ -4779,6 +4837,9 @@ slots.derivationProtocol__identity_markers = Slot(uri=NAMO.identity_markers, nam
 
 slots.derivationProtocol__derivation_efficiency = Slot(uri=NAMO.derivation_efficiency, name="derivationProtocol__derivation_efficiency", curie=NAMO.curie('derivation_efficiency'),
                    model_uri=NAMO.derivationProtocol__derivation_efficiency, domain=None, range=Optional[float])
+
+slots.cellPopulation__cell_type = Slot(uri=NAMO.cell_type, name="cellPopulation__cell_type", curie=NAMO.curie('cell_type'),
+                   model_uri=NAMO.cellPopulation__cell_type, domain=None, range=Union[dict, Cell])
 
 slots.cellRatio__cell_type = Slot(uri=NAMO.cell_type, name="cellRatio__cell_type", curie=NAMO.curie('cell_type'),
                    model_uri=NAMO.cellRatio__cell_type, domain=None, range=Optional[Union[dict, Cell]])

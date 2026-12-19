@@ -547,6 +547,7 @@ classes:
       - cell_source_description
       - donor_tissue_state
       - donor_disease
+      - cell_populations
       - passage_range
       - authentication_method
     attributes:
@@ -671,6 +672,7 @@ classes:
       - cell_source_description
       - donor_tissue_state
       - donor_disease
+      - cell_populations
       - passage_range
       - authentication_method
     attributes:
@@ -1920,6 +1922,43 @@ classes:
   # SUPPORTING CLASSES FOR NEW TAXONOMY
   # ==========================================
 
+  CellPopulation:
+    description: >-
+      The cells of one cell type in a model system, with where they came from:
+      how they were obtained, and the state and disease of the tissue they
+      came from. A model system that combines cells from more than one source
+      or tissue lists one population for each, so that its record says which
+      cell type came from where.
+    comments:
+      - >-
+        A model system's own cell_source, donor_tissue_state and donor_disease
+        are the values for all of its cells, so they hold every value its
+        populations hold, and each population's cell type is one of the
+        system's cell_types. A query on the system-level slots therefore
+        finds every model with that value, whether or not it lists
+        populations; cell_populations adds which cells the value belongs to.
+        tests/test_cell_populations.py checks this for the examples.
+      - >-
+        A population is not a record of its own and has no id. It is written
+        inside the model system it belongs to. (namo#24)
+    slots:
+      - cell_source
+      - cell_source_description
+      - donor_tissue_state
+      - donor_disease
+    attributes:
+      cell_type:
+        range: Cell
+        inlined: true
+        required: true
+        description: >-
+          The cell type of this population, as one of the model system's
+          cell_types.
+        bindings:
+          - binds_value_of: id
+            range: CellTypeEnum
+            obligation_level: REQUIRED
+
   CellRatio:
     description: >-
       Ratio specification for different cell types in co-culture systems.
@@ -2994,11 +3033,14 @@ slots:
     range: CellSourceEnum
     multivalued: true
     description: >-
-      How the cells of the model were obtained: taken from tissue as primary
-      cells, grown from adult stem cells, differentiated from pluripotent stem
-      cells, or taken from an immortalized line. Give more than one value when
-      the model combines cells obtained in different ways, such as a cell line
-      co-cultured with primary cells. This says nothing about the donor or the
+      How the cells were obtained: taken from tissue as primary cells, grown
+      from adult stem cells, differentiated from pluripotent stem cells,
+      converted directly from another cell type, or taken from an immortalized
+      line. On a model system it covers all of the model's cells; on a
+      CellPopulation, that population's. Give more than one value when a
+      model combines cells obtained in different ways, such as a cell line
+      co-cultured with primary cells, and list cell_populations to say which
+      cells were obtained which way. This says nothing about the donor or the
       state of the tissue: whether it was healthy or diseased goes in
       donor_tissue_state and donor_disease, and any other detail in
       cell_source_description. A model built on a cell line is its culture
@@ -3008,6 +3050,16 @@ slots:
       SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or
       somatic-derived models asks for the parent and its descendants.
       (namo#24, namo#123)
+  cell_populations:
+    range: CellPopulation
+    multivalued: true
+    inlined_as_list: true
+    description: >-
+      The model's cells grouped by cell type, each with where it came from.
+      Give it when the model's cells came from more than one source or tissue
+      and the record has to say which came from where: tumour cells from
+      tumour tissue and T cells from blood, say. A model whose cells all came
+      from one source does not need it. (namo#24)
   cell_source_description:
     description: >-
       Free-text detail on where the cells came from that cell_source,
@@ -3018,8 +3070,9 @@ slots:
     multivalued: true
     description: >-
       Whether the tissue the cells came from was healthy or diseased. Give both
-      values when the model combines cells from healthy and diseased tissue.
-      Leave it unset when the source does not say. This is a fact about the
+      values when the model combines cells from healthy and diseased tissue,
+      and list cell_populations to say which cells came from which. Leave it
+      unset when the source does not say. This is a fact about the
       cells' origin, not about what the model is used for: a model built from
       healthy donor cells can still model a disease, and the disease a model
       stands in for is recorded on its ModelsRelationship. (namo#124)
@@ -3448,6 +3501,16 @@ enums:
         is_a: PSC_DERIVED
         description: >-
           Differentiated from embryonic stem cells.
+      DIRECTLY_REPROGRAMMED:
+        description: >-
+          Converted from one somatic cell type into another without passing
+          through a pluripotent stem cell, as when fibroblasts are converted
+          into neurons, neural progenitors or chondrocytes. The starting cells
+          are usually primary cells from a donor or patient, and are described
+          in cell_source_description. Not SOMATIC_TISSUE_DERIVED, which excludes
+          reprogramming, and not PSC_DERIVED, since no pluripotent line is
+          made. Example: induced neural progenitor cells converted from patient
+          fibroblasts. (namo#24)
       IMMORTALIZED_CELL_LINE:
         description: >-
           A continuous cell line that can be passaged indefinitely, whether it

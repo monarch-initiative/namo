@@ -1,0 +1,47 @@
+# A model whose cells were converted directly from another cell type, with
+# no pluripotent stage: DIRECTLY_REPROGRAMMED (namo#24). Fibroblasts from a
+# patient with biallelic EARS2 variants were transduced with OCT3, SOX2, KLF4
+# and C-MYC for 12 hours and switched to neural progenitor medium, which
+# turns them into induced neural progenitor cells without making an iPSC
+# line; neurons were then differentiated from the progenitors.
+# donor_tissue_state is left unset: the variants are germline, so the skin
+# fibroblasts carry them, but the source does not describe the tissue as
+# diseased.
+#
+# Found through DisMech, which curates it as an experimental model of
+# Leukoencephalopathy With Thalamus And Brainstem Involvement And High
+# Lactate (kb/disorders/, experimental_models). Every fact below was checked
+# against the paper's open-access full text (PMC10877469), Materials and
+# methods, "Experimental model and cell culture", not taken from DisMech.
+# The paper also converts fibroblasts with AARS2 and RARS2 variants, and
+# from three healthy controls; those lines are not recorded here.
+id: "twodcellculture:ears2_inpc"
+name: "EARS2 patient fibroblast-derived induced neural progenitor cells and neurons"
+description: >-
+  Induced neural progenitor cells converted directly from the fibroblasts of
+  a patient compound heterozygous for EARS2 c.322C>T and c.334G>C, grown on
+  Matrigel, and forebrain-type neurons differentiated from them for 15 days.
+type: "TwoDCellCulture"
+biological_organization_level: "CELLULAR"
+cell_types:
+  - id: "CL:0011020"
+    name: "neural progenitor cell"
+  - id: "CL:0000540"
+    name: "neuron"
+cell_source:
+  - DIRECTLY_REPROGRAMMED
+cell_source_description: >-
+  Fibroblasts of a patient compound heterozygous for EARS2 c.322C>T and
+  c.334G>C, converted by Sendai virus expression of OCT3, SOX2, KLF4 and
+  C-MYC for 12 hours, following Meyer et al. 2014
+differentiation_method: >-
+  The progenitors are kept in STEMdiff Neural Progenitor Medium with 10 µM
+  Y-27632, and differentiated into a mixed population of excitatory and
+  inhibitory forebrain-type neurons with the STEMdiff Forebrain Neuron
+  Differentiation and Maturation Kit, for 15 days.
+references:
+  - id: "PMID:37975900"
+    title: "Mitochondrial aminoacyl-tRNA synthetases trigger unique compensatory mechanisms in neurons."
+    authors: ["Podmanicky O", "Gao F", "Munro B", "Jennings MJ", "Boczonadi V", "Hathazi D", "Mueller JS", "Horvath R"]
+    journal: "Human Molecular Genetics"
+    year: 2024
