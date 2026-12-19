@@ -6,14 +6,19 @@
 # the paper is the study's reference. A model system's own references describe
 # the system, such as Ravassard et al. 2011 for EndoC-betaH1.
 #
-# Where the system ends and the study begins. What the study did to the cells
-# is the study's: the YIPF5 siRNA in EndoC-betaH1 cells, the CRISPR/Cas9
-# knockout and the p.(Ile98Ser) knock-in made in H1 cells, and the ER
-# stressors, all under `perturbations`. What the cells came with is the
-# system's: the patients' own YIPF5 p.(Ile98Ser) genotype, which is why the
-# patient iPSC aggregates are a system of their own. The adipose tissue-liver
-# example draws the line the same way for the macrophages its study adds.
-# The control lines are the study's comparators, in `plan_comparators`.
+# Where the system ends and the study begins depends on the role a treatment
+# plays, not on the treatment itself. What a study varies or applies to answer
+# its question is the study's `perturbations`: here the YIPF5 siRNA in
+# EndoC-betaH1 cells, the CRISPR/Cas9 knockout and the p.(Ile98Ser) knock-in
+# made in H1 cells, and the ER stressors. What every use of the system needs
+# in order to have the system at all, such as the seven-stage differentiation,
+# is the system's, and belongs in its protocol; so is what the cells came with,
+# the patients' own YIPF5 p.(Ile98Ser) genotype, which is why the patient iPSC
+# aggregates are a system of their own. A treatment that later studies make
+# standard moves into a new protocol (`based_on` the old one); this study's
+# record stays as it was. The adipose tissue-liver example draws the line the
+# same way for the macrophages its study adds. The control lines are the
+# study's comparators, in `plan_comparators`.
 #
 # How these were found. DisMech curates each system as a separate model of
 # Microcephaly, Epilepsy, and Diabetes Syndrome 2

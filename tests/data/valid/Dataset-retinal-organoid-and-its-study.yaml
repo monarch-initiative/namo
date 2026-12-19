@@ -2,10 +2,12 @@
 # them (issue #52). The first is a general description, drawn from a review.
 # The second is a patient-derived instance, which names the study it comes from
 # in `studies`; that study holds what was specific to the use: the QR-110
-# treatment, what was measured, and the paper that reports it. Nothing flags
-# either record as a method or a use, and neither points at the other: a use is
-# a model system together with its study, and two records following the same
-# method say so by naming the same Protocol (issue #77).
+# treatment, which the study applied across a dose series to answer its
+# question, what was measured, and the paper that reports it. A treatment that
+# every use of the system needs belongs to the system's protocol instead. Nothing
+# flags either record as a method or a use, and neither points at the other: a
+# use is a model system together with its study, and two records following the
+# same method say so by naming the same Protocol (issue #77).
 model_systems:
   - id: "organoid:retinal-organoid-ipsc"
     name: "iPSC-derived retinal organoid"
