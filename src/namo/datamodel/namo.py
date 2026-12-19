@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-18T21:24:33
+# Generation date: 2026-12-19T00:06:45
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -639,8 +639,9 @@ class NamedThing(YAMLRoot):
 @dataclass(repr=False)
 class Study(NamedThing):
     """
-    A study is a structured investigation or analysis, often involving the collection and interpretation of data, to
-    answer specific research questions or test hypotheses.
+    An experiment or set of experiments, planned and reported together, in which one or more model systems are used to
+    obtain data that answer the study's questions. A study holds what was particular to it: its objectives, the
+    treatments it applied, what it measured and the publications that report it.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -650,6 +651,7 @@ class Study(NamedThing):
     class_model_uri: ClassVar[URIRef] = NAMO.Study
 
     id: Union[str, StudyId] = None
+    references: Optional[Union[dict[Union[str, ReferenceId], Union[dict, "Reference"]], list[Union[dict, "Reference"]]]] = empty_dict()
     context_of_use: Optional[str] = None
     biological_context: Optional[str] = None
     perturbations: Optional[str] = None
@@ -661,6 +663,8 @@ class Study(NamedThing):
             self.MissingRequiredField("id")
         if not isinstance(self.id, StudyId):
             self.id = StudyId(self.id)
+
+        self._normalize_inlined_as_list(slot_name="references", slot_type=Reference, key_name="id", keyed=True)
 
         if self.context_of_use is not None and not isinstance(self.context_of_use, str):
             self.context_of_use = str(self.context_of_use)
@@ -4466,6 +4470,9 @@ slots.dataset__studies = Slot(uri=NAMO.studies, name="dataset__studies", curie=N
 
 slots.dataset__protocols = Slot(uri=NAMO.protocols, name="dataset__protocols", curie=NAMO.curie('protocols'),
                    model_uri=NAMO.dataset__protocols, domain=None, range=Optional[Union[dict[Union[str, ProtocolId], Union[dict, Protocol]], list[Union[dict, Protocol]]]])
+
+slots.study__references = Slot(uri=NAMO.references, name="study__references", curie=NAMO.curie('references'),
+                   model_uri=NAMO.study__references, domain=None, range=Optional[Union[dict[Union[str, ReferenceId], Union[dict, Reference]], list[Union[dict, Reference]]]])
 
 slots.study__context_of_use = Slot(uri=NAMO.context_of_use, name="study__context_of_use", curie=NAMO.curie('context_of_use'),
                    model_uri=NAMO.study__context_of_use, domain=None, range=Optional[str])

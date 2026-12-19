@@ -76,3 +76,8 @@ studies:
     endpoints: >-
       CEP290 mRNA and protein function, measured in the retinal organoids as
       the percentage and length of photoreceptor cilia
+    references:
+      - id: "PMID:30114557"
+        title: "Splice-Modulating Oligonucleotide QR-110 Restores CEP290 mRNA and Function in Human c.2991+1655A>G LCA10 Models"
+        journal: "Molecular Therapy. Nucleic Acids"
+        year: 2018

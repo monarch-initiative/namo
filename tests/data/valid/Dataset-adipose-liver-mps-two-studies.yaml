@@ -1,0 +1,122 @@
+# One model system used by two studies (namo#106). The Stahl laboratory's
+# interconnected white adipose tissue-liver microphysiological system, built
+# from iPSC-derived adipocytes (iADIPO) and hepatocytes (iHEP), was used by
+# Qi et al. 2024 to ask whether adipose inflammation or adipose expansion
+# drives hepatic insulin resistance, and by Qi et al. 2026 to age the two
+# tissues with serum from old donors. The system is one record; each study
+# holds its own treatments and measurements, and names its own paper.
+#
+# Two judgements here mark where a study ends and a model system begins:
+#
+# - Macrophages. Qi et al. 2024 add iPSC-derived M1 macrophages to the
+#   adipose chamber to impose inflammation, and compare that with expansion
+#   alone, set by the adipocyte-to-hepatocyte ratio without macrophages. The
+#   macrophages are treated here as the study's perturbation of the system,
+#   not as a second system, because the study's design is the comparison
+#   between the two. A study that only ever used the system with macrophages
+#   might be better recorded as a model system of its own.
+# - The iPSC line. Qi et al. 2024 used the healthy male WTC line
+#   (GM25256, hPSCreg UCSFi001-A); Qi et al. 2026 used the healthy male
+#   G15.AO line, and WTC11 only for one proteomic analysis. NAMO has no slot
+#   naming the cell line a model system uses (namo#56), so the line is
+#   recorded in each study's biological_context. If the line is part of the
+#   system, these are two model systems that follow one design.
+#
+# organ_modeled is left unset: it holds one organ, and this system connects
+# two, white adipose tissue (UBERON:0001347) and liver (UBERON:0002107).
+#
+# How these were found. DisMech curates the chip four times, under Type 2
+# Diabetes Mellitus and Metabolic Dysfunction-Associated Steatotic Liver
+# Disease (kb/disorders/, experimental_models), as separate models per paper.
+# They were selected, with the other endocrine models, at DisMech f153783 by
+# nams-registry's inventory (monarch-initiative/nams-registry#175):
+#
+#   just dismech-model-inventory --format tsv \
+#     --classification ENDOCRINOLOGY_METABOLISM \
+#     --mechanism 'endocrin|hormone|insulin|thyroid|adrenal|cortisol|glucocortic|pituitar|gonad|estrogen|androgen|testosterone|parathyroid|beta[- ]cell|islet|aldosterone|leptin|GLP-1|incretin'
+#
+# Every fact below was checked against the two papers' open-access full text
+# (PMC11393072 and PMC13672102), not taken from DisMech.
+
+model_systems:
+  - id: "organonchip:iadipo-ihep-wat-liver-mps"
+    name: "iPSC-derived white adipose tissue-liver microphysiological system"
+    description: >-
+      Two microphysiological systems, one of three-dimensional iPSC-derived
+      white adipocytes and one of iPSC-derived hepatocytes, connected by
+      circulating medium so that what the adipose tissue releases reaches
+      the liver tissue.
+    type: "OrganOnChip"
+    biological_organization_level: "SYSTEM"
+    cell_types:
+      - id: "CL:0000448"
+        name: "white fat cell"
+      - id: "CL:0000182"
+        name: "hepatocyte"
+    cell_source:
+      - IPSC_DERIVED
+    cell_source_description: "Human iPSC lines from healthy male donors; each study names its line"
+    donor_tissue_state:
+      - HEALTHY
+    studies:
+      - "study:qi-2024-adipocyte-inflammation-hepatic-insulin-resistance"
+      - "study:qi-2026-heterochronic-serum-aging"
+
+studies:
+  - id: "study:qi-2024-adipocyte-inflammation-hepatic-insulin-resistance"
+    name: "Adipocyte inflammation versus expansion as the driver of hepatic insulin resistance"
+    description: >-
+      The adipose tissue-liver system with the adipose compartment expanded,
+      by raising the ratio of adipocytes to hepatocytes, or inflamed, by
+      adding iPSC-derived proinflammatory macrophages, to ask which drives
+      hepatic insulin resistance; and a drug panel on the inflamed system.
+    context_of_use: >-
+      Mechanism of hepatic insulin resistance and steatosis in obesity, and
+      drug discovery for metabolic dysfunction-associated steatotic liver
+      disease and type 2 diabetes.
+    biological_context: >-
+      All cells from the healthy male WTC iPSC line (GM25256, hPSCreg
+      UCSFi001-A): adipocytes, hepatocytes and macrophages, so the three
+      are isogenic.
+    perturbations: >-
+      Adipocyte-to-hepatocyte ratios up to 30:1; iPSC-derived M1
+      (proinflammatory) macrophages added to the adipose compartment;
+      metformin (10 mM), rosiglitazone (1 µM), dexamethasone (0.5 µM) and
+      the GLP-1 receptor agonist semaglutide.
+    endpoints: >-
+      Hepatic glucose production and its suppression by insulin, hepatocyte
+      lipid content, and fatty acid transfer from adipocytes to
+      hepatocytes.
+    references:
+      - id: "PMID:39266553"
+        title: "Adipocyte inflammation is the primary driver of hepatic insulin resistance in a human iPSC-based microphysiological system."
+        journal: "Nature Communications"
+        year: 2024
+
+  - id: "study:qi-2026-heterochronic-serum-aging"
+    name: "Aging the adipose tissue-liver system with heterochronic human serum"
+    description: >-
+      The adipose and liver systems perfused with serum from old or young
+      donors, to reproduce hallmarks of human tissue aging on the chip and
+      to test whether aged fat affects the liver.
+    context_of_use: >-
+      Mechanisms and biomarkers of human tissue aging, and testing of
+      anti-geronic strategies.
+    biological_context: >-
+      The healthy male G15.AO iPSC line (Cellosaurus CVCL_V192); the healthy
+      male WTC11 line expressing a mutant methionyl-tRNA synthetase
+      (MetRS L274G) for the de novo proteomic analysis only.
+    perturbations: >-
+      Four days of perfusion with human plasma-like medium containing 5%
+      serum from old donors (over 62 years) or from sex-matched young donors
+      (21 to 34 years).
+    endpoints: >-
+      Hallmarks of aging, including cellular senescence, oxidative DNA
+      damage and inflammatory gene expression; effects of aged adipose
+      tissue on the liver tissue; sex differences in aging.
+    plan_comparators: "Serum from sex-matched young donors"
+    references:
+      - id: "PMID:41882175"
+        title: "Human microphysiological systems of aging recreate the in vivo process expediting evaluation of anti-geronic strategies."
+        journal: "Nature Biomedical Engineering"
+        year: 2026
