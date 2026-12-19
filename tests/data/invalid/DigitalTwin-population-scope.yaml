@@ -1,0 +1,6 @@
+# Invalid: a DigitalTwin is a model of one individual, so twin_scope has no
+# POPULATION value. A model of a typical patient or of a population is
+# recorded as the kind of model it is, such as a PBPKModel (namo#108).
+id: "namo:example/digitaltwin-population-scope"
+name: "Population digital twin"
+twin_scope: "POPULATION"

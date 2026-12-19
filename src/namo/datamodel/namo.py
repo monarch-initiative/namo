@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-19T13:15:04
+# Generation date: 2026-12-19T13:17:13
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -2860,7 +2860,6 @@ class PhenotypeOverlap(NamedThing):
     shared_phenotypes: Optional[Union[dict[Union[str, PhenotypicFeatureId], Union[dict, "PhenotypicFeature"]], list[Union[dict, "PhenotypicFeature"]]]] = empty_dict()
     model_specific_phenotypes: Optional[Union[dict[Union[str, PhenotypicFeatureId], Union[dict, "PhenotypicFeature"]], list[Union[dict, "PhenotypicFeature"]]]] = empty_dict()
     biological_specific_phenotypes: Optional[Union[dict[Union[str, PhenotypicFeatureId], Union[dict, "PhenotypicFeature"]], list[Union[dict, "PhenotypicFeature"]]]] = empty_dict()
-    phenotype_ontology: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -2876,9 +2875,6 @@ class PhenotypeOverlap(NamedThing):
         self._normalize_inlined_as_list(slot_name="model_specific_phenotypes", slot_type=PhenotypicFeature, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="biological_specific_phenotypes", slot_type=PhenotypicFeature, key_name="id", keyed=True)
-
-        if self.phenotype_ontology is not None and not isinstance(self.phenotype_ontology, str):
-            self.phenotype_ontology = str(self.phenotype_ontology)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -4250,9 +4246,6 @@ class DigitalTwinScopeEnum(EnumDefinitionImpl):
     PATIENT = PermissibleValue(
         text="PATIENT",
         description="Digital twin of one individual patient as a whole")
-    POPULATION = PermissibleValue(
-        text="POPULATION",
-        description="Digital twin representing a population")
     PATHWAY = PermissibleValue(
         text="PATHWAY",
         description="Digital twin of a biological pathway in one individual")
@@ -5092,9 +5085,6 @@ slots.phenotypeOverlap__model_specific_phenotypes = Slot(uri=NAMO.model_specific
 
 slots.phenotypeOverlap__biological_specific_phenotypes = Slot(uri=NAMO.biological_specific_phenotypes, name="phenotypeOverlap__biological_specific_phenotypes", curie=NAMO.curie('biological_specific_phenotypes'),
                    model_uri=NAMO.phenotypeOverlap__biological_specific_phenotypes, domain=None, range=Optional[Union[dict[Union[str, PhenotypicFeatureId], Union[dict, PhenotypicFeature]], list[Union[dict, PhenotypicFeature]]]])
-
-slots.phenotypeOverlap__phenotype_ontology = Slot(uri=NAMO.phenotype_ontology, name="phenotypeOverlap__phenotype_ontology", curie=NAMO.curie('phenotype_ontology'),
-                   model_uri=NAMO.phenotypeOverlap__phenotype_ontology, domain=None, range=Optional[str])
 
 slots.cellTypeCoverage__coverage_percentage = Slot(uri=NAMO.coverage_percentage, name="cellTypeCoverage__coverage_percentage", curie=NAMO.curie('coverage_percentage'),
                    model_uri=NAMO.cellTypeCoverage__coverage_percentage, domain=None, range=Optional[float])
