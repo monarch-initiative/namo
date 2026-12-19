@@ -4377,7 +4377,7 @@ class GrossAnatomicalStructure(BiolinkEntity):
 
 class Disease(BiolinkEntity):
     """
-    A disease, as a MONDO term. Used for the disease of the tissue a model's cells came from (donor_disease).
+    Introduced to track tissue sources from people with a disease that a model's cells came from (donor_disease).
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'biolink:Disease',
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
