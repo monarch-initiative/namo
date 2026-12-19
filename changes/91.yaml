@@ -4,7 +4,13 @@ changes:
     reason: A model with rate equations is a KineticModel, whatever it models.
     narrows: true
     migration: Retype kinetic models of metabolism as KineticModel.
-  - elements: [DigitalTwin]
+  - elements:
+      - DigitalTwin
+      - twin_scope
+      - DigitalTwinScopeEnum.ORGAN
+      - DigitalTwinScopeEnum.PATIENT
+      - DigitalTwinScopeEnum.PATHWAY
+      - DigitalTwinScopeEnum.DISEASE
     summary: DigitalTwin is limited to a model of one individual
     reason: >-
       A digital twin is built or updated from one individual's own data. A model
