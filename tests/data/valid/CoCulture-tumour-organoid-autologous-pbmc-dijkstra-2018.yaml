@@ -1,0 +1,69 @@
+# A co-culture whose cells came from two sources and two kinds of tissue, so
+# cell_populations (namo#24) says which came from where. The tumour organoids
+# were grown from colorectal tumour tissue: ADULT_STEM_CELL_DERIVED, DISEASED.
+# The peripheral blood mononuclear cells came from the same patients' blood:
+# PRIMARY, with donor_tissue_state left unset because the source does not
+# describe the blood as healthy or diseased. The system-level lists hold
+# every value the populations hold, so a query for PRIMARY models, or for
+# models from colorectal tumour tissue, finds this one.
+#
+# Only the colorectal cancer arm of Dijkstra et al. 2018 is recorded; the
+# paper also co-cultures non-small-cell lung cancer organoids, and uses
+# normal-tissue organoids from two patients as a comparator. The cached
+# reference (PMID:30100188) is the abstract. The article in PMC
+# (PMC6558289) is an author manuscript, so its full text is not cached. This
+# record draws on its Results, "Induction of tumor reactivity in circulating T
+# cells by co-culture with autologous tumor organoids", and its STAR Methods,
+# "Organoid culture": tumour tissue from resections or core needle biopsies,
+# with organoids established as in van de Wetering et al. 2015
+# (Organoid-colorectal-tumour-van-de-wetering-2015).
+id: "coculture:dijkstra_2018_crc_pbmc"
+name: "Colorectal tumour organoids co-cultured with autologous peripheral blood mononuclear cells"
+description: >-
+  Tumour organoids from patients with mismatch repair-deficient colorectal
+  cancer, pre-stimulated with IFN-gamma and co-cultured with peripheral blood
+  mononuclear cells from the same patient, to expand the tumour-reactive T
+  cells in the blood and test how well they kill the matched tumour
+  organoids.
+type: "CoCulture"
+biological_organization_level: "CELLULAR_NEIGHBORHOOD"
+coculture_configuration: "DIRECT_CONTACT"
+cell_types:
+  - id: "CL:0001064"
+    name: "malignant cell"
+  - id: "CL:2000001"
+    name: "peripheral blood mononuclear cell"
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+  - PRIMARY
+donor_tissue_state:
+  - DISEASED
+donor_disease:
+  - id: "MONDO:0024331"
+    name: "colorectal carcinoma"
+cell_populations:
+  - cell_type:
+      id: "CL:0001064"
+      name: "malignant cell"
+    cell_source:
+      - ADULT_STEM_CELL_DERIVED
+    donor_tissue_state:
+      - DISEASED
+    donor_disease:
+      - id: "MONDO:0024331"
+        name: "colorectal carcinoma"
+    cell_source_description: >-
+      Organoids grown from colorectal tumour tissue taken at surgical
+      resection or by core needle biopsy
+  - cell_type:
+      id: "CL:2000001"
+      name: "peripheral blood mononuclear cell"
+    cell_source:
+      - PRIMARY
+    cell_source_description: "Peripheral blood of the patient the tumour organoids came from"
+references:
+  - id: "PMID:30100188"
+    title: "Generation of Tumor-Reactive T Cells by Co-culture of Peripheral Blood Lymphocytes and Tumor Organoids."
+    authors: ["Dijkstra KK", "Cattaneo CM", "Weeber F", "Chalabi M", "van de Haar J", "Fanchi LF", "Slagter M", "van der Velden DL", "Kaing S", "Kelderman S", "van Rooij N", "van Leerdam ME", "Depla A", "Smit EF", "Hartemink KJ", "de Groot R", "Wolkers MC", "Sachs N", "Snaebjornsson P", "Monkhorst K", "Haanen J", "Clevers H", "Schumacher TN", "Voest EE"]
+    journal: "Cell"
+    year: 2018

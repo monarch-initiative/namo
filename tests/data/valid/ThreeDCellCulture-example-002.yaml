@@ -1,9 +1,11 @@
 # The cells come from one patient, from tissue in two states (namo#124):
 # ovarian tumour cells from tumour tissue, and fibroblasts from healthy
 # peritoneum removed in the same surgery. So donor_tissue_state takes both
-# values, and donor_disease names the tumour's disease. The record cannot
-# say which cell type came from which tissue; that pairing is an open
-# question on namo#24.
+# values, and donor_disease names the tumour's disease. cell_populations
+# (namo#24) says which cells came from which tissue: the malignant cells are
+# the DISEASED population and the fibroblasts the HEALTHY one. The
+# system-level lists still hold both values, so a query on them finds this
+# model either way.
 #
 # The cell fields follow the patient-derived co-culture (UF-403) in
 # Flörkemeier et al. 2024: Results, "Simultaneous seeding of primary ovarian
@@ -46,6 +48,26 @@ donor_tissue_state:
 donor_disease:
   - id: "MONDO:0008170"
     name: "ovarian cancer"
+cell_populations:
+  - cell_type:
+      id: "CL:0001064"
+      name: "malignant cell"
+    cell_source:
+      - PRIMARY
+    donor_tissue_state:
+      - DISEASED
+    donor_disease:
+      - id: "MONDO:0008170"
+        name: "ovarian cancer"
+    cell_source_description: "Ovarian tumour tissue from patient UF-403"
+  - cell_type:
+      id: "CL:0000057"
+      name: "fibroblast"
+    cell_source:
+      - PRIMARY
+    donor_tissue_state:
+      - HEALTHY
+    cell_source_description: "Healthy peritoneum from the same patient, removed in the same surgery"
 references:
   - id: "doi:10.1038/s41598-024-73680-6"
     title: "Multicellular ovarian cancer spheroids: novel 3D model to mimic tumour complexity"

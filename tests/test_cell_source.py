@@ -30,7 +30,9 @@ def sources_by_id() -> dict:
 
     def walk(node):
         if isinstance(node, dict):
-            if "cell_source" in node:
+            # A CellPopulation has a cell_source but no id; its values are
+            # also on the model system it belongs to (test_cell_populations).
+            if "cell_source" in node and "id" in node:
                 found[node["id"]] = frozenset(node["cell_source"])
             for value in node.values():
                 walk(value)
@@ -88,3 +90,20 @@ def test_cell_line_models_are_found_in_2d_and_3d():
     lines = with_source("IMMORTALIZED_CELL_LINE")
     assert {"twodcellculture:003", "threedcellculture:003"} <= lines
     assert "CellLineModel" not in view().all_classes()
+
+
+def test_directly_reprogrammed_cells_are_neither_somatic_nor_pluripotent():
+    """Cells converted from fibroblasts with no iPSC stage have a value of
+    their own, outside both parents."""
+    view_ = view()
+    assert "DIRECTLY_REPROGRAMMED" not in pluripotent()
+    assert "DIRECTLY_REPROGRAMMED" not in view_.permissible_value_descendants(
+        "SOMATIC_TISSUE_DERIVED", "CellSourceEnum"
+    )
+    assert "twodcellculture:ears2_inpc" in with_source("DIRECTLY_REPROGRAMMED")
+
+
+def test_a_model_with_cell_populations_answers_the_system_level_query():
+    found = with_source("PRIMARY")
+    assert "coculture:dijkstra_2018_crc_pbmc" in found
+    assert "spheroid:001" in found
