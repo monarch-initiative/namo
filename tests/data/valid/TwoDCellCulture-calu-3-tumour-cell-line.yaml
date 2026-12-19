@@ -19,3 +19,11 @@ donor_tissue_state:
 donor_disease:
   - id: "MONDO:0005061"
     name: "lung adenocarcinoma"
+# The publication that established Calu-3, as Cellosaurus cites it. It
+# supports the line's origin, not the air-liquid interface culture.
+references:
+  - id: "PMID:327080"
+    title: "One hundred and twenty-seven cultured human tumor cell lines producing tumors in nude mice."
+    journal: "J Natl Cancer Inst"
+    year: 1977
+    url: "https://www.cellosaurus.org/CVCL_0609"
