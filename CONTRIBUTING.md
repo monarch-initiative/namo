@@ -127,7 +127,7 @@ metamodel has a field for each case, so NAMO adds no slots of its own:
 | Another definition of the same thing, from a primary source | `alt_descriptions`, keyed by where it came from | The definition from 10.1093/eurheartj/ehaa159 on `DigitalTwin` |
 | Another community's name for it | `structured_aliases`, each with its `source` and a `predicate` (exact, narrow, broad or related synonym) | "individual-based model" on `AgentBasedModel`; "physiologically based kinetic model" on `PBPKModel` |
 | A term in another vocabulary | `exact_`, `close_`, `narrow_`, `broad_` or `related_mappings` | `MAMO:0000024` on `AgentBasedModel` |
-| A retired element | `deprecated`, with `deprecated_element_has_exact_replacement` or `deprecated_element_has_possible_replacement` | `POPULATION` in `DigitalTwinScopeEnum`, which has no replacement |
+| A removed element | Delete it, and give a `migration` in `changes/<PR>.yaml`. NAMO has no deprecation process yet (namo#108) | `POPULATION` in `DigitalTwinScopeEnum` (#136) |
 
 - **Use primary sources.** A definition recorded in `source` or
   `alt_descriptions` comes from a primary source: the publication or standard
@@ -149,8 +149,8 @@ metamodel has a field for each case, so NAMO adds no slots of its own:
   `tests/test_prefixes.py` fails on any prefix the Bioregistry does not know.
 - **Not everything reaches the OWL output.** `gen-owl` writes `source`,
   `see_also`, the mappings and `comments`. It writes `conforms_to` as a plain
-  string. It leaves out `alt_descriptions`, `structured_aliases`, `deprecated`
-  and the replacement fields. All of them appear in the generated docs.
+  string. It leaves out `alt_descriptions` and `structured_aliases`. Both
+  appear in the generated docs.
 
 [about-branches]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
 [about-issues]: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
