@@ -6,15 +6,19 @@
 # tissues with serum from old donors. The system is one record; each study
 # holds its own treatments and measurements, and names its own paper.
 #
-# Two judgements here mark where a study ends and a model system begins:
+# Two judgements here mark where a study ends and a model system begins. The
+# line follows the role a treatment plays: what a study varies or applies to
+# answer its question is the study's perturbation, and what every use of the
+# system needs is the system's, in its protocol.
 #
 # - Macrophages. Qi et al. 2024 add iPSC-derived M1 macrophages to the
 #   adipose chamber to impose inflammation, and compare that with expansion
 #   alone, set by the adipocyte-to-hepatocyte ratio without macrophages. The
-#   macrophages are treated here as the study's perturbation of the system,
-#   not as a second system, because the study's design is the comparison
-#   between the two. A study that only ever used the system with macrophages
-#   might be better recorded as a model system of its own.
+#   macrophages are the study's perturbation of the system, not part of a
+#   second system, because the study varies them to answer its question. If
+#   later studies made them a standard part of the chip, the system with
+#   macrophages would be recorded with a new protocol, or as a model system
+#   of its own, and this study's record would stay as it is.
 # - The iPSC line. Qi et al. 2024 used the healthy male WTC line
 #   (GM25256, hPSCreg UCSFi001-A); Qi et al. 2026 used the healthy male
 #   G15.AO line, and WTC11 only for one proteomic analysis. NAMO has no slot
