@@ -2,8 +2,6 @@ id: https://w3id.org/namo/change-note
 name: change_note
 title: NAMO change note
 description: >-
-  PROTOTYPE: the fields here are a first draft, to be revised (namo#108).
-
   A note on the schema changes one pull request made: only what a diff of the
   schema cannot show. One file per pull request, at changes/<PR number>.yaml.
   What changed, the date, the commit and the linked issues are not stored here;
@@ -64,12 +62,18 @@ classes:
         pattern: '^(?!TODO)'
       migration:
         description: >-
-          What a record that used the old form should do instead. Required by
-          `just check-changes` on any entry that covers a removal.
+          What a record that used the old form should do instead. Required on
+          any entry that covers a removal, which `just check-changes` checks,
+          and on any entry that narrows, which tests/test_change_notes.py
+          checks (LinkML cannot make one field required by the value of
+          another boolean field, so the schema cannot): a narrowed
+          definition can leave old records typed as something they no longer
+          are, as a removal leaves them invalid.
         pattern: '^(?!TODO)'
       narrows:
         description: >-
           True when a reworded definition now covers less than it did, so that
           some records typed against the older reading no longer fit. The diff
-          shows only that the wording changed.
+          shows only that the wording changed. An entry that narrows needs a
+          migration.
         range: boolean

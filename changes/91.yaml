@@ -17,6 +17,10 @@ changes:
       of a typical member of a population, such as a whole-body PBPK model of
       pregnancy, is not a digital twin.
     narrows: true
+    migration: >-
+      Retype a model of a typical patient or of a population as the kind of
+      model it is, such as a PBPKModel or a KineticModel, and drop its
+      twin_scope.
   - elements: [BiomechanicalModel, PBPKModel]
     summary: BiomechanicalModel and PBPKModel descriptions reworded
     reason: Their primary-source definitions are now quoted beside them in alt_descriptions.
