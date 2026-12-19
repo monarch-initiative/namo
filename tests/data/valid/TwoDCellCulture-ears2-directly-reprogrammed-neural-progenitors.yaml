@@ -11,8 +11,12 @@
 # Found through DisMech, which curates it as an experimental model of
 # Leukoencephalopathy With Thalamus And Brainstem Involvement And High
 # Lactate (kb/disorders/, experimental_models). Every fact below was checked
-# against the paper's open-access full text (PMC10877469), Materials and
-# methods, "Experimental model and cell culture", not taken from DisMech.
+# against the paper's open-access full text, Materials and methods,
+# "Experimental model and cell culture", not taken from DisMech:
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC10877469/
+# The cached reference (PMID:37975900) is the abstract, as for every
+# reference here: just test checks titles only, so references_cache/ holds
+# metadata and abstracts, not full text.
 # The paper also converts fibroblasts with AARS2 and RARS2 variants, and
 # from three healthy controls; those lines are not recorded here.
 id: "twodcellculture:ears2_inpc"

@@ -4,6 +4,7 @@ changes:
       - cell_populations
       - cell_source
       - donor_tissue_state
+      - donor_disease
     summary: A model can say which of its cells came from which source and tissue
     reason: >-
       cell_source, donor_tissue_state and donor_disease are lists on the model
@@ -12,8 +13,10 @@ changes:
       say which cell type each value belonged to. A CellPopulation holds one
       cell type with its own values, listed in the optional cell_populations.
       The system-level slots still hold the values for all of a model's cells,
-      and their descriptions now point to cell_populations. Existing records
-      stay valid.
+      and their descriptions now point to cell_populations. Where a model lists
+      populations, namo.cell_populations.disagreements() checks that the two
+      agree, so a registry can run the same check. Existing records stay
+      valid.
   - elements:
       - CellSourceEnum.DIRECTLY_REPROGRAMMED
     summary: Cells converted directly from another cell type have a cell_source value
@@ -23,3 +26,15 @@ changes:
       fibroblasts, fitted none of the existing values: SOMATIC_TISSUE_DERIVED
       excludes reprogramming, and PSC_DERIVED requires a pluripotent line.
       Existing records stay valid.
+  - elements:
+      - cell_types
+      - cell_type
+    summary: cell_types is on every microphysiological system, and cell_type is one shared slot
+    reason: >-
+      Only OrganOnChip declared cell_types, so a TissueOnChip could not say what
+      cells it holds, and its cell populations had no cell types to belong to.
+      cell_types is now one shared slot on CellularSystem and
+      MicrophysiologicalSystem. cell_type was declared separately on
+      CellRatio, CellTypeProportion and CellPopulation, with the same range and
+      binding; it is now one shared slot, so the three stay in step. Existing
+      records stay valid.
