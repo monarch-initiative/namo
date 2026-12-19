@@ -29,8 +29,8 @@ NOTES = REPO / "changes"
 PAGE = REPO / "docs" / "schema-changes" / "index.html"
 TEMPLATE = Path(__file__).parent / "schema_changes_page.html"
 GITHUB = "monarch-initiative/namo"
-# The commit nams-registry pins (#85). Notes start here; earlier changes are in
-# the git history only.
+# The commit the change notes start from (nams-registry's pin when they began,
+# #85). Earlier changes are in the git history only.
 BASELINE = "fe2ee69"
 SEVERITY = {"removed": 0, "changed": 1, "added": 2}
 
