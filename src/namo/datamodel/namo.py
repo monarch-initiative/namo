@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-18T21:22:54
+# Generation date: 2026-12-18T21:24:33
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -3421,7 +3421,7 @@ class GrossAnatomicalStructure(BiolinkEntity):
 @dataclass(repr=False)
 class Disease(BiolinkEntity):
     """
-    Introduced to track tissue sources from people with a disease that a model's cells came from (donor_disease).
+    Introduced to track the disease of the tissue a model's cells came from (donor_disease).
     """
     _inherited_slots: ClassVar[list[str]] = []
 
