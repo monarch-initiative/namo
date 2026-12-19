@@ -1102,10 +1102,6 @@ class DigitalTwinScopeEnum(str, Enum):
     """
     Digital twin of one individual patient as a whole
     """
-    POPULATION = "POPULATION"
-    """
-    Digital twin representing a population
-    """
     PATHWAY = "PATHWAY"
     """
     Digital twin of a biological pathway in one individual
@@ -2473,8 +2469,8 @@ class DigitalTwin(InSilicoModel):
                                                                                            'models.',
                                                                             'source': 'https://doi.org/10.1093/eurheartj/ehaa159'}},
          'comments': ['Every twin_scope value is one individual, or a part or aspect '
-                      'of one. The POPULATION value is deprecated, as this definition '
-                      'excludes it.',
+                      'of one. There is no value for a population, which this '
+                      'definition excludes.',
                       'Some papers call a model of one in vitro system a digital twin, '
                       'such as the model of a gut-liver-placenta microphysiological '
                       "system fitted to that system's own measurements in "
@@ -4121,10 +4117,6 @@ class PhenotypeOverlap(NamedThing):
     biological_specific_phenotypes: Optional[list[PhenotypicFeature]] = Field(default=None, description="""List of phenotypes present only in the biological system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'PhenotypeEnum'}],
-         'domain_of': ['PhenotypeOverlap']} })
-    phenotype_ontology: Optional[str] = Field(default=None, description="""Ontology used for phenotype classification (e.g., HPO, MP).""", json_schema_extra = { "linkml_meta": {'deprecated': 'Redundant now that the phenotype slots are bound to '
-                       'PhenotypeEnum and ranged over PhenotypicFeature; the source '
-                       'ontology is carried by the CURIE prefix of each phenotype id.',
          'domain_of': ['PhenotypeOverlap']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })

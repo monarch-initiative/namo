@@ -1054,7 +1054,7 @@ classes:
     comments:
       - >-
         Every twin_scope value is one individual, or a part or aspect of one.
-        The POPULATION value is deprecated, as this definition excludes it.
+        There is no value for a population, which this definition excludes.
       - >-
         Some papers call a model of one in vitro system a digital twin, such as
         the model of a gut-liver-placenta microphysiological system fitted to
@@ -2496,13 +2496,6 @@ classes:
           - binds_value_of: id
             range: PhenotypeEnum
             obligation_level: REQUIRED
-      phenotype_ontology:
-        deprecated: >-
-          Redundant now that the phenotype slots are bound to PhenotypeEnum and
-          ranged over PhenotypicFeature; the source ontology is carried by the
-          CURIE prefix of each phenotype id.
-        description: >-
-          Ontology used for phenotype classification (e.g., HPO, MP).
 
   CellTypeCoverage:
     is_a: NamedThing
@@ -3664,12 +3657,6 @@ enums:
         description: Digital twin of one organ of one individual
       PATIENT:
         description: Digital twin of one individual patient as a whole
-      POPULATION:
-        description: Digital twin representing a population
-        deprecated: >-
-          A DigitalTwin is a model of one individual, so a model representing
-          a population is not one. Record it as the kind of model it is, such
-          as a PBPKModel.
       PATHWAY:
         description: Digital twin of a biological pathway in one individual
       DISEASE:
