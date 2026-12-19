@@ -355,7 +355,14 @@ classes:
           them.
       plan_comparators:
         description: >-
-          human data, gold-standard assays, or high-quality animal references
+          What the study compares its results against. A comparator may be
+          one of the study's own arms, such as untreated, control-treated,
+          unedited or gene-corrected cells, or a healthy donor's line; or a
+          reference from outside the study, such as human data, another model
+          system, or, where one exists, a gold-standard assay or a
+          high-quality reference system. A study often needs several
+          comparators, especially in a field where no reference is yet
+          accepted as standard.
 
   ModelSystem:
     abstract: true

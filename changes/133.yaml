@@ -11,3 +11,12 @@ changes:
       which covers only studies of a test item for regulatory submission. Worked examples show one study
       using three model systems and one model system used by two studies.
       Existing records stay valid.
+  - elements:
+      - plan_comparators
+    summary: plan_comparators covers a study's own control arms as well as outside references
+    reason: >-
+      The description named only human data, gold-standard assays and
+      high-quality animal references, but studies are usually compared
+      against their own controls, and many fields have no gold standard yet.
+      The description now covers both, and keeps gold standards as one kind
+      of comparator. Existing records stay valid.
