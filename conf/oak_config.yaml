@@ -20,6 +20,7 @@ ontology_adapters:
   HsapDv: "sqlite:obo:hsapdv"
   MmusDv: "sqlite:obo:mmusdv"
   HP: "sqlite:obo:hp"
+  MONDO: "sqlite:obo:mondo"
   MP: "sqlite:obo:mp"
   OBI: "sqlite:obo:obi"
   # IAO's plan specification hierarchy, which OBI's protocol sits under

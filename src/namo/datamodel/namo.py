@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-17T01:01:28
+# Generation date: 2026-12-18T20:42:41
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -283,6 +283,7 @@ HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
 IAO = CurieNamespace('IAO', 'http://purl.obolibrary.org/obo/IAO_')
 MAMO = CurieNamespace('MAMO', 'http://identifiers.org/mamo/MAMO_')
 MESH = CurieNamespace('MESH', 'http://id.nlm.nih.gov/mesh/')
+MONDO = CurieNamespace('MONDO', 'http://purl.obolibrary.org/obo/MONDO_')
 MP = CurieNamespace('MP', 'http://purl.obolibrary.org/obo/MP_')
 MMUSDV = CurieNamespace('MmusDv', 'http://purl.obolibrary.org/obo/MmusDv_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')
@@ -542,6 +543,10 @@ class CellId(BiolinkEntityId):
 
 
 class GrossAnatomicalStructureId(BiolinkEntityId):
+    pass
+
+
+class DiseaseId(BiolinkEntityId):
     pass
 
 
@@ -805,6 +810,8 @@ class CellularSystem(NAMModel):
     id: Union[str, CellularSystemId] = None
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
+    donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
+    donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
     cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
@@ -818,6 +825,12 @@ class CellularSystem(NAMModel):
 
         if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
             self.cell_source_description = str(self.cell_source_description)
+
+        if not isinstance(self.donor_tissue_state, list):
+            self.donor_tissue_state = [self.donor_tissue_state] if self.donor_tissue_state is not None else []
+        self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
+
+        self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
 
         if self.passage_range is not None and not isinstance(self.passage_range, str):
             self.passage_range = str(self.passage_range)
@@ -997,6 +1010,8 @@ class MicrophysiologicalSystem(NAMModel):
     id: Union[str, MicrophysiologicalSystemId] = None
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
+    donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
+    donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
     microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
@@ -1011,6 +1026,12 @@ class MicrophysiologicalSystem(NAMModel):
 
         if self.cell_source_description is not None and not isinstance(self.cell_source_description, str):
             self.cell_source_description = str(self.cell_source_description)
+
+        if not isinstance(self.donor_tissue_state, list):
+            self.donor_tissue_state = [self.donor_tissue_state] if self.donor_tissue_state is not None else []
+        self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
+
+        self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
 
         if self.passage_range is not None and not isinstance(self.passage_range, str):
             self.passage_range = str(self.passage_range)
@@ -3398,6 +3419,29 @@ class GrossAnatomicalStructure(BiolinkEntity):
 
 
 @dataclass(repr=False)
+class Disease(BiolinkEntity):
+    """
+    A disease, as a MONDO term. Used for the disease of the tissue a model's cells came from (donor_disease).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["Disease"]
+    class_class_curie: ClassVar[str] = "biolink:Disease"
+    class_name: ClassVar[str] = "Disease"
+    class_model_uri: ClassVar[URIRef] = NAMO.Disease
+
+    id: Union[str, DiseaseId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, DiseaseId):
+            self.id = DiseaseId(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class PhenotypicFeature(BiolinkEntity):
     """
     A combination of entity and quality that makes up a phenotyping statement.
@@ -3542,6 +3586,15 @@ class PhenotypeEnum(EnumDefinitionImpl):
     _defn = EnumDefinition(
         name="PhenotypeEnum",
         description="""Phenotypic abnormalities across the human and mammalian phenotype ontologies, matching the span of Biolink's `phenotypic feature`.""",
+    )
+
+class DiseaseEnum(EnumDefinitionImpl):
+    """
+    Diseases in MONDO, rooted at the term Biolink's `disease` maps to.
+    """
+    _defn = EnumDefinition(
+        name="DiseaseEnum",
+        description="Diseases in MONDO, rooted at the term Biolink's `disease` maps to.",
     )
 
 class RelativeTimeEnum(EnumDefinitionImpl):
@@ -3913,8 +3966,12 @@ class CellSourceEnum(EnumDefinitionImpl):
     """
     How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's
     class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is
-    also separate from whose tissue the cells came from and whether that tissue was healthy or diseased. (namo#24)
+    also separate from whether the tissue the cells came from was healthy or diseased, which donor_tissue_state and
+    donor_disease record. (namo#24)
     """
+    SOMATIC_TISSUE_DERIVED = PermissibleValue(
+        text="SOMATIC_TISSUE_DERIVED",
+        description="""Taken from somatic tissue or blood, without reprogramming or immortalization. PRIMARY and ADULT_STEM_CELL_DERIVED are its children; use this value itself only when the source does not say whether a resident stem or progenitor population was expanded before the cells were used. Example: airway epithelium described only as grown from adult tissue. (namo#123)""")
     PRIMARY = PermissibleValue(
         text="PRIMARY",
         description="""Differentiated cells isolated from tissue or blood and cultured without first expanding a stem cell population, with a finite lifespan in culture. Example: primary human hepatocytes.""")
@@ -3932,11 +3989,28 @@ class CellSourceEnum(EnumDefinitionImpl):
         description="Differentiated from embryonic stem cells.")
     IMMORTALIZED_CELL_LINE = PermissibleValue(
         text="IMMORTALIZED_CELL_LINE",
-        description="""A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines.""")
+        description="""A continuous cell line that can be passaged indefinitely, whether it arose from a tumour or was immortalized deliberately. Examples: HepG2, A549, hTERT-immortalized lines. A line from a tumour also takes DISEASED in donor_tissue_state, with the tumour's disease in donor_disease.""")
 
     _defn = EnumDefinition(
         name="CellSourceEnum",
-        description="""How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is also separate from whose tissue the cells came from and whether that tissue was healthy or diseased. (namo#24)""",
+        description="""How the cells of a cellular model were obtained. This is separate from the culture format, which is the model's class: cells from any of these sources can be grown as a 2D culture, a 3D culture, an organoid or on a chip. It is also separate from whether the tissue the cells came from was healthy or diseased, which donor_tissue_state and donor_disease record. (namo#24)""",
+    )
+
+class DonorTissueStateEnum(EnumDefinitionImpl):
+    """
+    Whether the tissue a model's cells came from was healthy or diseased. There is no value for "not stated": leave
+    donor_tissue_state unset. (namo#124)
+    """
+    HEALTHY = PermissibleValue(
+        text="HEALTHY",
+        description="""From tissue the source describes as healthy or normal, including normal tissue taken next to a tumour.""")
+    DISEASED = PermissibleValue(
+        text="DISEASED",
+        description="""From diseased tissue, including tumour tissue. Name the disease in donor_disease where the source gives it.""")
+
+    _defn = EnumDefinition(
+        name="DonorTissueStateEnum",
+        description="""Whether the tissue a model's cells came from was healthy or diseased. There is no value for \"not stated\": leave donor_tissue_state unset. (namo#124)""",
     )
 
 class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
@@ -4371,6 +4445,12 @@ slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.cu
 
 slots.cell_source_description = Slot(uri=NAMO.cell_source_description, name="cell_source_description", curie=NAMO.curie('cell_source_description'),
                    model_uri=NAMO.cell_source_description, domain=None, range=Optional[str])
+
+slots.donor_tissue_state = Slot(uri=NAMO.donor_tissue_state, name="donor_tissue_state", curie=NAMO.curie('donor_tissue_state'),
+                   model_uri=NAMO.donor_tissue_state, domain=None, range=Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]])
+
+slots.donor_disease = Slot(uri=NAMO.donor_disease, name="donor_disease", curie=NAMO.curie('donor_disease'),
+                   model_uri=NAMO.donor_disease, domain=None, range=Optional[Union[dict[Union[str, DiseaseId], Union[dict, Disease]], list[Union[dict, Disease]]]])
 
 slots.passage_range = Slot(uri=NAMO.passage_range, name="passage_range", curie=NAMO.curie('passage_range'),
                    model_uri=NAMO.passage_range, domain=None, range=Optional[str])
