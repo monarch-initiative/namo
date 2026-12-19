@@ -1,0 +1,9 @@
+# Invalid: donor_tissue_state takes HEALTHY or DISEASED. The disease itself is
+# a MONDO term in donor_disease, and other detail goes in
+# cell_source_description.
+id: "namo:example/organoid-donor-tissue-state-free-text"
+name: "Organoid with a free-text donor tissue state"
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+donor_tissue_state:
+  - "tumor tissue"

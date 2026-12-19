@@ -1,0 +1,21 @@
+# A cell line from a tumour: IMMORTALIZED_CELL_LINE by how the cells were
+# obtained, and DISEASED, with the tumour's disease, by the tissue they came
+# from. Calu-3 was established from a pleural effusion of a lung
+# adenocarcinoma (Cellosaurus CVCL_0609). Without donor_disease, a query for
+# tumour-derived models would miss it, because nothing in cell_source says so
+# (namo#124).
+id: "twodcellculture:calu_3_ali"
+name: "Calu-3 monolayer at the air-liquid interface"
+description: >-
+  The Calu-3 lung adenocarcinoma cell line grown as a monolayer at the
+  air-liquid interface, a model of the airway epithelial barrier.
+type: "TwoDCellCulture"
+biological_organization_level: "TISSUE"
+cell_source:
+  - IMMORTALIZED_CELL_LINE
+cell_source_description: "Calu-3 (Cellosaurus CVCL_0609)"
+donor_tissue_state:
+  - DISEASED
+donor_disease:
+  - id: "MONDO:0005061"
+    name: "lung adenocarcinoma"

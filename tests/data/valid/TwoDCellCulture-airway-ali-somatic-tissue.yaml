@@ -1,0 +1,29 @@
+# A source that says only "adult tissue" (namo#123). Airway epithelium at the
+# air-liquid interface is grown from basal cells, which are tissue-resident
+# progenitors, so whether it is PRIMARY or ADULT_STEM_CELL_DERIVED is a
+# judgement the source does not make. SOMATIC_TISSUE_DERIVED, the parent of
+# both, records what the source supports: the cells came from somatic tissue.
+# donor_tissue_state is unset because the source does not say whether the
+# donors' airways were healthy.
+# Written from the nams-registry record
+# airway-epithelium-ali-large-airway-adult-tissue.
+id: "twodcellculture:airway_ali_adult_tissue"
+name: "Large airway epithelium at the air-liquid interface"
+description: >-
+  Human bronchial or nasal epithelial cells grown on a permeable insert with
+  the apical surface exposed to air, where they form a pseudostratified
+  epithelium of basal, ciliated and goblet cells.
+type: "TwoDCellCulture"
+biological_organization_level: "TISSUE"
+cell_types:
+  - id: "CL:0002633"
+    name: "respiratory basal cell"
+  - id: "CL:0000067"
+    name: "ciliated epithelial cell"
+  - id: "CL:0002370"
+    name: "respiratory tract goblet cell"
+cell_source:
+  - SOMATIC_TISSUE_DERIVED
+cell_source_description: >-
+  Adult human bronchial or nasal tissue; the source does not say whether
+  basal cells were expanded before differentiation.

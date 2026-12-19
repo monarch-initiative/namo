@@ -77,6 +77,26 @@ differentiation_method: >-
   using growth factors in defined medium conditions.
 ```
 
+`cell_source` says how the cells were obtained, not whether the tissue they
+came from was healthy. When the paper says, record that in
+`donor_tissue_state`, and name the disease as a MONDO term in `donor_disease`.
+A tumour organoid, for example, is grown from a patient's tumour:
+
+```yaml
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+donor_tissue_state:
+  - DISEASED
+donor_disease:
+  - id: "MONDO:0024331"
+    name: "colorectal carcinoma"
+```
+
+If the paper says only that the cells came from adult tissue, without saying
+whether a stem or progenitor population was expanded first, use
+`SOMATIC_TISSUE_DERIVED` rather than choosing between `PRIMARY` and
+`ADULT_STEM_CELL_DERIVED`.
+
 ## Step 3: Extracting Detailed Methodology
 
 ### Culture System Details

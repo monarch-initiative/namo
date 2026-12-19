@@ -1,0 +1,27 @@
+# The normal-tissue counterpart of
+# Organoid-colorectal-tumour-van-de-wetering-2015: organoids from the normal
+# tissue adjacent to the tumour, which the paper generated for most of the
+# same patients. HEALTHY covers normal tissue next to a tumour, so
+# donor_disease stays empty although the donors had colorectal carcinoma:
+# donor_disease is the disease of the tissue the cells came from, not of the
+# donor.
+id: "organoid:van_de_wetering_2015_normal"
+name: "Colorectal cancer patient normal-tissue organoids"
+description: >-
+  Organoids generated from the normal tissue adjacent to the tumour, for
+  most of the colorectal carcinoma patients in the living organoid biobank
+  of van de Wetering et al. 2015.
+type: "Organoid"
+organ_modeled:
+  id: "UBERON:0012652"
+  name: "colorectum"
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+cell_source_description: "Normal tissue adjacent to the tumour, from colorectal carcinoma patients"
+donor_tissue_state:
+  - HEALTHY
+references:
+  - id: "doi:10.1016/j.cell.2015.03.053"
+    title: "Prospective derivation of a living organoid biobank of colorectal cancer patients"
+    journal: "Cell"
+    year: 2015

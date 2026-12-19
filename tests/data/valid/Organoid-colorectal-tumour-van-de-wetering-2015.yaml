@@ -1,0 +1,31 @@
+# A tumour organoid: grown out from a patient's colorectal tumour, so it is
+# ADULT_STEM_CELL_DERIVED by how the cells were obtained, and DISEASED, with
+# the tumour's disease, by the state of the tissue they came from. The two
+# questions are answered separately (namo#24, namo#124).
+# Organoid-colorectal-normal-van-de-wetering-2015 is its normal-tissue
+# counterpart from the same patients.
+id: "organoid:van_de_wetering_2015_tumour"
+name: "Colorectal cancer patient tumour organoids"
+description: >-
+  Tumour organoids established from 20 consecutive colorectal carcinoma
+  patients, the living organoid biobank of van de Wetering et al. 2015.
+type: "Organoid"
+organ_modeled:
+  id: "UBERON:0012652"
+  name: "colorectum"
+cell_types:
+  - id: "CL:0001064"
+    name: "malignant cell"
+cell_source:
+  - ADULT_STEM_CELL_DERIVED
+cell_source_description: "Tumour tissue from colorectal carcinoma patients"
+donor_tissue_state:
+  - DISEASED
+donor_disease:
+  - id: "MONDO:0024331"
+    name: "colorectal carcinoma"
+references:
+  - id: "doi:10.1016/j.cell.2015.03.053"
+    title: "Prospective derivation of a living organoid biobank of colorectal cancer patients"
+    journal: "Cell"
+    year: 2015

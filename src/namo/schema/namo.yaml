@@ -228,6 +228,7 @@ prefixes:
   CL: http://purl.obolibrary.org/obo/CL_
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   HP: http://purl.obolibrary.org/obo/HP_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
   MP: http://purl.obolibrary.org/obo/MP_
   UPHENO: http://purl.obolibrary.org/obo/UPHENO_
   HsapDv: http://purl.obolibrary.org/obo/HsapDv_
@@ -507,6 +508,8 @@ classes:
     slots:
       - cell_source
       - cell_source_description
+      - donor_tissue_state
+      - donor_disease
       - passage_range
       - authentication_method
     attributes:
@@ -629,6 +632,8 @@ classes:
     slots:
       - cell_source
       - cell_source_description
+      - donor_tissue_state
+      - donor_disease
       - passage_range
       - authentication_method
     attributes:
@@ -2873,6 +2878,15 @@ classes:
       - NCIT
       - MESH
 
+  Disease:
+    is_a: BiolinkEntity
+    class_uri: biolink:Disease
+    description: >-
+      A disease, as a MONDO term. Used for the disease of the tissue a model's
+      cells came from (donor_disease).
+    id_prefixes:
+      - MONDO
+
   PhenotypicFeature:
     is_a: BiolinkEntity
     class_uri: biolink:PhenotypicFeature
@@ -2948,17 +2962,44 @@ slots:
       cells, or taken from an immortalized line. Give more than one value when
       the model combines cells obtained in different ways, such as a cell line
       co-cultured with primary cells. This says nothing about the donor or the
-      state of the tissue; put that, and any other detail, in
+      state of the tissue: whether it was healthy or diseased goes in
+      donor_tissue_state and donor_disease, and any other detail in
       cell_source_description. A model built on a cell line is its culture
       format's class with IMMORTALIZED_CELL_LINE here; there is no separate
       cell line class. IPSC_DERIVED and ESC_DERIVED are children of
-      PSC_DERIVED, so a query for pluripotent-derived models asks for
-      PSC_DERIVED and its descendants. (namo#24)
+      PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of
+      SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or
+      somatic-derived models asks for the parent and its descendants.
+      (namo#24, namo#123)
   cell_source_description:
     description: >-
-      Free-text detail on where the cells came from that cell_source does not
-      hold: the donor or patient, the tissue and whether it was healthy or
-      diseased, the supplier, a genotype.
+      Free-text detail on where the cells came from that cell_source,
+      donor_tissue_state and donor_disease do not hold: the donor or patient,
+      the tissue, the supplier, a genotype.
+  donor_tissue_state:
+    range: DonorTissueStateEnum
+    multivalued: true
+    description: >-
+      Whether the tissue the cells came from was healthy or diseased. Give both
+      values when the model combines cells from healthy and diseased tissue.
+      Leave it unset when the source does not say. This is a fact about the
+      cells' origin, not about what the model is used for: a model built from
+      healthy donor cells can still model a disease, and the disease a model
+      stands in for is recorded on its ModelsRelationship. (namo#124)
+  donor_disease:
+    range: Disease
+    multivalued: true
+    inlined_as_list: true
+    description: >-
+      The disease of the tissue the cells came from, as a MONDO term, when
+      donor_tissue_state is DISEASED. Bound to MONDO, so a query for
+      tumour-derived models asks for MONDO:0005070 (neoplasm) and its
+      descendants. A cell line from a tumour takes the tumour's disease here.
+      (namo#124)
+    bindings:
+      - binds_value_of: id
+        range: DiseaseEnum
+        obligation_level: REQUIRED
   passage_range:
     description: >-
       Recommended passage number range for experimental use. A fact about
@@ -3055,6 +3096,16 @@ enums:
           is_direct: false
           relationship_types:
             - rdfs:subClassOf
+
+  DiseaseEnum:
+    description: >-
+      Diseases in MONDO, rooted at the term Biolink's `disease` maps to.
+    reachable_from:
+      source_nodes:
+        - MONDO:0000001       # disease
+      is_direct: false
+      relationship_types:
+        - rdfs:subClassOf
 
   RelativeTimeEnum:
     permissible_values:
@@ -3324,15 +3375,26 @@ enums:
       How the cells of a cellular model were obtained. This is separate from
       the culture format, which is the model's class: cells from any of these
       sources can be grown as a 2D culture, a 3D culture, an organoid or on a
-      chip. It is also separate from whose tissue the cells came from and
-      whether that tissue was healthy or diseased. (namo#24)
+      chip. It is also separate from whether the tissue the cells came from
+      was healthy or diseased, which donor_tissue_state and donor_disease
+      record. (namo#24)
     permissible_values:
+      SOMATIC_TISSUE_DERIVED:
+        description: >-
+          Taken from somatic tissue or blood, without reprogramming or
+          immortalization. PRIMARY and ADULT_STEM_CELL_DERIVED are its
+          children; use this value itself only when the source does not say
+          whether a resident stem or progenitor population was expanded
+          before the cells were used. Example: airway epithelium described
+          only as grown from adult tissue. (namo#123)
       PRIMARY:
+        is_a: SOMATIC_TISSUE_DERIVED
         description: >-
           Differentiated cells isolated from tissue or blood and cultured
           without first expanding a stem cell population, with a finite
           lifespan in culture. Example: primary human hepatocytes.
       ADULT_STEM_CELL_DERIVED:
+        is_a: SOMATIC_TISSUE_DERIVED
         description: >-
           Grown from the resident stem or progenitor cells of a tissue.
           Example: intestinal organoids grown from crypt stem cells.
@@ -3353,7 +3415,24 @@ enums:
         description: >-
           A continuous cell line that can be passaged indefinitely, whether it
           arose from a tumour or was immortalized deliberately. Examples:
-          HepG2, A549, hTERT-immortalized lines.
+          HepG2, A549, hTERT-immortalized lines. A line from a tumour also
+          takes DISEASED in donor_tissue_state, with the tumour's disease in
+          donor_disease.
+
+  DonorTissueStateEnum:
+    description: >-
+      Whether the tissue a model's cells came from was healthy or diseased.
+      There is no value for "not stated": leave donor_tissue_state unset.
+      (namo#124)
+    permissible_values:
+      HEALTHY:
+        description: >-
+          From tissue the source describes as healthy or normal, including
+          normal tissue taken next to a tumour.
+      DISEASED:
+        description: >-
+          From diseased tissue, including tumour tissue. Name the disease in
+          donor_disease where the source gives it.
 
   BiologicalOrganizationLevelEnum:
     permissible_values:
