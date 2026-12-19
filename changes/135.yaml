@@ -1,0 +1,25 @@
+changes:
+  - elements:
+      - CellPopulation
+      - cell_populations
+      - cell_source
+      - donor_tissue_state
+    summary: A model can say which of its cells came from which source and tissue
+    reason: >-
+      cell_source, donor_tissue_state and donor_disease are lists on the model
+      system, so a model combining cells from different sources or tissues,
+      such as tumour organoids with T cells from the patient's blood, could not
+      say which cell type each value belonged to. A CellPopulation holds one
+      cell type with its own values, listed in the optional cell_populations.
+      The system-level slots still hold the values for all of a model's cells,
+      and their descriptions now point to cell_populations. Existing records
+      stay valid.
+  - elements:
+      - CellSourceEnum.DIRECTLY_REPROGRAMMED
+    summary: Cells converted directly from another cell type have a cell_source value
+    reason: >-
+      Cells converted from one somatic cell type into another with no
+      pluripotent stage, such as induced neural progenitors made from patient
+      fibroblasts, fitted none of the existing values: SOMATIC_TISSUE_DERIVED
+      excludes reprogramming, and PSC_DERIVED requires a pluripotent line.
+      Existing records stay valid.
