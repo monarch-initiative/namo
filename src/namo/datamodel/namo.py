@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-19T10:40:01
+# Generation date: 2026-12-19T11:07:44
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -812,6 +812,7 @@ class CellularSystem(NAMModel):
     class_model_uri: ClassVar[URIRef] = NAMO.CellularSystem
 
     id: Union[str, CellularSystemId] = None
+    cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
@@ -819,11 +820,12 @@ class CellularSystem(NAMModel):
     cell_populations: Optional[Union[Union[dict, "CellPopulation"], list[Union[dict, "CellPopulation"]]]] = empty_list()
     passage_range: Optional[str] = None
     authentication_method: Optional[str] = None
-    cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
     differentiation_method: Optional[str] = None
     culture_conditions: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
+
         if not isinstance(self.cell_source, list):
             self.cell_source = [self.cell_source] if self.cell_source is not None else []
         self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
@@ -846,8 +848,6 @@ class CellularSystem(NAMModel):
 
         if self.authentication_method is not None and not isinstance(self.authentication_method, str):
             self.authentication_method = str(self.authentication_method)
-
-        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
         if self.differentiation_method is not None and not isinstance(self.differentiation_method, str):
             self.differentiation_method = str(self.differentiation_method)
@@ -1017,6 +1017,7 @@ class MicrophysiologicalSystem(NAMModel):
     class_model_uri: ClassVar[URIRef] = NAMO.MicrophysiologicalSystem
 
     id: Union[str, MicrophysiologicalSystemId] = None
+    cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
     cell_source: Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]] = empty_list()
     cell_source_description: Optional[str] = None
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
@@ -1030,6 +1031,8 @@ class MicrophysiologicalSystem(NAMModel):
     sensor_integration: Optional[Union[Union[str, "IntegratedSensorEnum"], list[Union[str, "IntegratedSensorEnum"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
+
         if not isinstance(self.cell_source, list):
             self.cell_source = [self.cell_source] if self.cell_source is not None else []
         self.cell_source = [v if isinstance(v, CellSourceEnum) else CellSourceEnum(v) for v in self.cell_source]
@@ -1085,7 +1088,6 @@ class OrganOnChip(MicrophysiologicalSystem):
 
     id: Union[str, OrganOnChipId] = None
     organ_modeled: Optional[Union[dict, "GrossAnatomicalStructure"]] = None
-    cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1095,8 +1097,6 @@ class OrganOnChip(MicrophysiologicalSystem):
 
         if self.organ_modeled is not None and not isinstance(self.organ_modeled, GrossAnatomicalStructure):
             self.organ_modeled = GrossAnatomicalStructure(**as_dict(self.organ_modeled))
-
-        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -2128,7 +2128,7 @@ class CellPopulation(YAMLRoot):
     """
     The cells of one cell type in a model system, with where they came from: how they were obtained, and the state and
     disease of the tissue they came from. A model system that combines cells from more than one source or tissue lists
-    one population for each, so that its record says which cell type came from where.
+    one population for each cell type from each source or tissue, so that its record says which cells came from where.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -4502,6 +4502,12 @@ slots.type = Slot(uri=NAMO.type, name="type", curie=NAMO.curie('type'),
 slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.curie('cell_source'),
                    model_uri=NAMO.cell_source, domain=None, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])
 
+slots.cell_types = Slot(uri=NAMO.cell_types, name="cell_types", curie=NAMO.curie('cell_types'),
+                   model_uri=NAMO.cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
+
+slots.cell_type = Slot(uri=NAMO.cell_type, name="cell_type", curie=NAMO.curie('cell_type'),
+                   model_uri=NAMO.cell_type, domain=None, range=Optional[Union[dict, Cell]])
+
 slots.cell_populations = Slot(uri=NAMO.cell_populations, name="cell_populations", curie=NAMO.curie('cell_populations'),
                    model_uri=NAMO.cell_populations, domain=None, range=Optional[Union[Union[dict, CellPopulation], list[Union[dict, CellPopulation]]]])
 
@@ -4583,9 +4589,6 @@ slots.nAMModel__spatial_context = Slot(uri=NAMO.spatial_context, name="nAMModel_
 slots.nAMModel__complexity_level = Slot(uri=NAMO.complexity_level, name="nAMModel__complexity_level", curie=NAMO.curie('complexity_level'),
                    model_uri=NAMO.nAMModel__complexity_level, domain=None, range=Optional[Union[str, "ComplexityLevelEnum"]])
 
-slots.cellularSystem__cell_types = Slot(uri=NAMO.cell_types, name="cellularSystem__cell_types", curie=NAMO.curie('cell_types'),
-                   model_uri=NAMO.cellularSystem__cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
-
 slots.cellularSystem__differentiation_method = Slot(uri=NAMO.differentiation_method, name="cellularSystem__differentiation_method", curie=NAMO.curie('differentiation_method'),
                    model_uri=NAMO.cellularSystem__differentiation_method, domain=None, range=Optional[str])
 
@@ -4639,9 +4642,6 @@ slots.microphysiologicalSystem__sensor_integration = Slot(uri=NAMO.sensor_integr
 
 slots.organOnChip__organ_modeled = Slot(uri=NAMO.organ_modeled, name="organOnChip__organ_modeled", curie=NAMO.curie('organ_modeled'),
                    model_uri=NAMO.organOnChip__organ_modeled, domain=None, range=Optional[Union[dict, GrossAnatomicalStructure]])
-
-slots.organOnChip__cell_types = Slot(uri=NAMO.cell_types, name="organOnChip__cell_types", curie=NAMO.curie('cell_types'),
-                   model_uri=NAMO.organOnChip__cell_types, domain=None, range=Optional[Union[dict[Union[str, CellId], Union[dict, Cell]], list[Union[dict, Cell]]]])
 
 slots.tissueOnChip__anatomical_structure_modeled = Slot(uri=NAMO.anatomical_structure_modeled, name="tissueOnChip__anatomical_structure_modeled", curie=NAMO.curie('anatomical_structure_modeled'),
                    model_uri=NAMO.tissueOnChip__anatomical_structure_modeled, domain=None, range=Optional[Union[dict, GrossAnatomicalStructure]])
@@ -4837,12 +4837,6 @@ slots.derivationProtocol__identity_markers = Slot(uri=NAMO.identity_markers, nam
 
 slots.derivationProtocol__derivation_efficiency = Slot(uri=NAMO.derivation_efficiency, name="derivationProtocol__derivation_efficiency", curie=NAMO.curie('derivation_efficiency'),
                    model_uri=NAMO.derivationProtocol__derivation_efficiency, domain=None, range=Optional[float])
-
-slots.cellPopulation__cell_type = Slot(uri=NAMO.cell_type, name="cellPopulation__cell_type", curie=NAMO.curie('cell_type'),
-                   model_uri=NAMO.cellPopulation__cell_type, domain=None, range=Union[dict, Cell])
-
-slots.cellRatio__cell_type = Slot(uri=NAMO.cell_type, name="cellRatio__cell_type", curie=NAMO.curie('cell_type'),
-                   model_uri=NAMO.cellRatio__cell_type, domain=None, range=Optional[Union[dict, Cell]])
 
 slots.cellRatio__ratio = Slot(uri=NAMO.ratio, name="cellRatio__ratio", curie=NAMO.curie('ratio'),
                    model_uri=NAMO.cellRatio__ratio, domain=None, range=Optional[float])
@@ -5210,9 +5204,6 @@ slots.enrichmentStatistics__genes_in_pathway = Slot(uri=NAMO.genes_in_pathway, n
 slots.enrichmentStatistics__genes_in_dataset = Slot(uri=NAMO.genes_in_dataset, name="enrichmentStatistics__genes_in_dataset", curie=NAMO.curie('genes_in_dataset'),
                    model_uri=NAMO.enrichmentStatistics__genes_in_dataset, domain=None, range=Optional[int])
 
-slots.cellTypeProportion__cell_type = Slot(uri=NAMO.cell_type, name="cellTypeProportion__cell_type", curie=NAMO.curie('cell_type'),
-                   model_uri=NAMO.cellTypeProportion__cell_type, domain=None, range=Optional[Union[dict, Cell]])
-
 slots.cellTypeProportion__model_proportion = Slot(uri=NAMO.model_proportion, name="cellTypeProportion__model_proportion", curie=NAMO.curie('model_proportion'),
                    model_uri=NAMO.cellTypeProportion__model_proportion, domain=None, range=Optional[float])
 
@@ -5284,3 +5275,6 @@ slots.quantityValue__has_numeric_value = Slot(uri=BIOLINK.has_numeric_value, nam
 
 slots.quantityValue__has_unit = Slot(uri=BIOLINK.has_unit, name="quantityValue__has_unit", curie=BIOLINK.curie('has_unit'),
                    model_uri=NAMO.quantityValue__has_unit, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.CellPopulation_cell_type = Slot(uri=NAMO.cell_type, name="CellPopulation_cell_type", curie=NAMO.curie('cell_type'),
+                   model_uri=NAMO.CellPopulation_cell_type, domain=CellPopulation, range=Union[dict, "Cell"])

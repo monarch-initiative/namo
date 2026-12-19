@@ -30,9 +30,11 @@ def sources_by_id() -> dict:
 
     def walk(node):
         if isinstance(node, dict):
-            # A CellPopulation has a cell_source but no id; its values are
-            # also on the model system it belongs to (test_cell_populations).
-            if "cell_source" in node and "id" in node:
+            # A CellPopulation, which has a cell_type and no id, is skipped:
+            # its values are also on the model system it belongs to
+            # (namo.cell_populations). A model system with no id still raises.
+            is_population = "cell_type" in node and "id" not in node
+            if "cell_source" in node and not is_population:
                 found[node["id"]] = frozenset(node["cell_source"])
             for value in node.values():
                 walk(value)

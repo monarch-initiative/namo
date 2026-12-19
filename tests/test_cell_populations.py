@@ -1,12 +1,8 @@
 """A model system's cell populations agree with its own cell fields (issue #24).
 
-`cell_populations` says which of a model's cells came from where. The model
-system's own `cell_source`, `donor_tissue_state` and `donor_disease` stay the
-values for all of its cells, so that a query on them finds every model with a
-value whether or not it lists populations. That holds only if the system-level
-lists hold every value its populations hold, and each population's cell type is
-one of the system's `cell_types`. The schema cannot express either rule, so
-these tests check them across tests/data/valid/.
+The rule is in namo.cell_populations, so that a registry holding NAMO records
+can run it too; these tests run it on tests/data/valid/ and show what it
+catches.
 """
 
 from pathlib import Path
@@ -14,35 +10,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from namo.cell_populations import disagreements
+
 REPO = Path(__file__).parent.parent
 DATA_DIR_VALID = REPO / "tests" / "data" / "valid"
 
 
-def disagreements(system: dict) -> list[str]:
-    """Return how a model system's populations disagree with its own fields."""
-    problems = []
-    cell_types = {c["id"] for c in system.get("cell_types") or []}
-    for population in system.get("cell_populations") or []:
-        cell_type = population["cell_type"]["id"]
-        if cell_types and cell_type not in cell_types:
-            problems.append(f"{cell_type} is not one of the system's cell_types")
-        for slot in ("cell_source", "donor_tissue_state"):
-            missing = set(population.get(slot) or []) - set(system.get(slot) or [])
-            if missing:
-                problems.append(
-                    f"{cell_type}: {slot} {sorted(missing)} not on the system"
-                )
-        population_diseases = {d["id"] for d in population.get("donor_disease") or []}
-        system_diseases = {d["id"] for d in system.get("donor_disease") or []}
-        if population_diseases - system_diseases:
-            problems.append(
-                f"{cell_type}: donor_disease {sorted(population_diseases - system_diseases)}"
-                " not on the system"
-            )
-    return problems
-
-
-def systems_with_populations() -> list[tuple[str, dict]]:
+def _systems_with_populations() -> list[tuple[str, dict]]:
     found = []
 
     def walk(node, where):
@@ -60,38 +34,109 @@ def systems_with_populations() -> list[tuple[str, dict]]:
     return found
 
 
+# Read once, for the parameters, their ids and the count below.
+SYSTEMS = _systems_with_populations()
+
+
 def test_some_examples_list_cell_populations():
-    assert len(systems_with_populations()) >= 2
+    assert len(SYSTEMS) >= 2
 
 
 @pytest.mark.parametrize(
-    "system",
-    [s for _, s in systems_with_populations()],
-    ids=[name for name, _ in systems_with_populations()],
+    "system", [s for _, s in SYSTEMS], ids=[name for name, _ in SYSTEMS]
 )
-def test_system_fields_hold_every_population_value(system):
+def test_examples_agree_with_their_populations(system):
     assert disagreements(system) == []
 
 
-def test_a_population_value_missing_from_the_system_is_caught():
-    """A population whose source is not on the system would hide the model
-    from a query on the system-level cell_source."""
+def two_population_system(**changes) -> dict:
+    """Tumour organoids with the patient's blood cells, as in the Dijkstra
+    example, with any field replaced."""
     system = {
         "cell_types": [{"id": "CL:0001064"}, {"id": "CL:2000001"}],
-        "cell_source": ["ADULT_STEM_CELL_DERIVED"],
+        "cell_source": ["ADULT_STEM_CELL_DERIVED", "PRIMARY"],
         "donor_tissue_state": ["DISEASED"],
         "donor_disease": [{"id": "MONDO:0024331"}],
         "cell_populations": [
             {
                 "cell_type": {"id": "CL:0001064"},
                 "cell_source": ["ADULT_STEM_CELL_DERIVED"],
+                "donor_tissue_state": ["DISEASED"],
+                "donor_disease": [{"id": "MONDO:0024331"}],
             },
             {"cell_type": {"id": "CL:2000001"}, "cell_source": ["PRIMARY"]},
-            {"cell_type": {"id": "CL:0000057"}, "donor_tissue_state": ["HEALTHY"]},
+        ],
+    }
+    system.update(changes)
+    return system
+
+
+def test_the_unchanged_system_agrees():
+    assert disagreements(two_population_system()) == []
+
+
+def test_a_population_value_missing_from_the_system_is_caught():
+    """It would hide the model from a query on the system-level slot."""
+    system = two_population_system(cell_source=["ADULT_STEM_CELL_DERIVED"])
+    assert disagreements(system) == [
+        "population 2 (CL:2000001): cell_source PRIMARY is not on the system"
+    ]
+
+
+def test_a_system_value_no_population_holds_is_caught():
+    """It would leave a value without the cells it belongs to."""
+    system = two_population_system(
+        cell_source=["ADULT_STEM_CELL_DERIVED", "PRIMARY", "IMMORTALIZED_CELL_LINE"]
+    )
+    assert disagreements(system) == [
+        "cell_source: IMMORTALIZED_CELL_LINE is on the system but no population holds it"
+    ]
+
+
+def test_a_cell_type_without_a_population_is_caught():
+    system = two_population_system(
+        cell_types=[{"id": "CL:0001064"}, {"id": "CL:2000001"}, {"id": "CL:0000057"}]
+    )
+    assert disagreements(system) == ["cell_types: CL:0000057 has no population"]
+
+
+def test_a_population_outside_the_cell_types_is_caught():
+    system = two_population_system(cell_types=[{"id": "CL:0001064"}])
+    assert disagreements(system) == [
+        "population 2 (CL:2000001): its cell type is not one of the system's cell_types"
+    ]
+
+
+def test_populations_with_no_cell_types_are_caught():
+    system = two_population_system(cell_types=[])
+    assert disagreements(system)[0] == (
+        "the system lists cell_populations but no cell_types"
+    )
+
+
+def test_two_populations_of_one_cell_type_are_told_apart():
+    """Healthy and diseased fibroblasts are two populations of CL:0000057."""
+    system = {
+        "cell_types": [{"id": "CL:0000057"}],
+        "cell_source": ["PRIMARY"],
+        "donor_tissue_state": ["HEALTHY"],
+        "cell_populations": [
+            {
+                "cell_type": {"id": "CL:0000057"},
+                "cell_source": ["PRIMARY"],
+                "donor_tissue_state": ["HEALTHY"],
+            },
+            {
+                "cell_type": {"id": "CL:0000057"},
+                "cell_source": ["PRIMARY"],
+                "donor_tissue_state": ["DISEASED"],
+            },
         ],
     }
     assert disagreements(system) == [
-        "CL:2000001: cell_source ['PRIMARY'] not on the system",
-        "CL:0000057 is not one of the system's cell_types",
-        "CL:0000057: donor_tissue_state ['HEALTHY'] not on the system",
+        "population 2 (CL:0000057): donor_tissue_state DISEASED is not on the system"
     ]
+
+
+def test_a_system_without_populations_has_nothing_to_check():
+    assert disagreements({"cell_source": ["PRIMARY"]}) == []

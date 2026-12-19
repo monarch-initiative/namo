@@ -543,6 +543,7 @@ classes:
     see_also:
       - https://miaca.sourceforge.net/
     slots:
+      - cell_types
       - cell_source
       - cell_source_description
       - donor_tissue_state
@@ -551,16 +552,6 @@ classes:
       - passage_range
       - authentication_method
     attributes:
-      cell_types:
-        range: Cell
-        multivalued: true
-        inlined_as_list: true
-        description: >-
-          Cell types present in the cellular system
-        bindings:
-          - binds_value_of: id
-            range: CellTypeEnum
-            obligation_level: REQUIRED
       differentiation_method:
         description: >-
           Method used to differentiate the cells into the cell type or structure
@@ -668,6 +659,7 @@ classes:
     see_also:
       - https://www.iso.org/standard/74157.html
     slots:
+      - cell_types
       - cell_source
       - cell_source_description
       - donor_tissue_state
@@ -718,16 +710,6 @@ classes:
           # namo#39, and namo#30 for the open part_of question.
           - binds_value_of: id
             range: AnatomicalStructureEnum
-            obligation_level: REQUIRED
-      cell_types:
-        range: Cell
-        multivalued: true
-        inlined_as_list: true
-        description: >-
-          Cell types present in the organ-on-chip model
-        bindings:
-          - binds_value_of: id
-            range: CellTypeEnum
             obligation_level: REQUIRED
 
   TissueOnChip:
@@ -1927,51 +1909,39 @@ classes:
       The cells of one cell type in a model system, with where they came from:
       how they were obtained, and the state and disease of the tissue they
       came from. A model system that combines cells from more than one source
-      or tissue lists one population for each, so that its record says which
-      cell type came from where.
+      or tissue lists one population for each cell type from each source or
+      tissue, so that its record says which cells came from where.
     comments:
       - >-
-        A model system's own cell_source, donor_tissue_state and donor_disease
-        are the values for all of its cells, so they hold every value its
-        populations hold, and each population's cell type is one of the
-        system's cell_types. A query on the system-level slots therefore
-        finds every model with that value, whether or not it lists
-        populations; cell_populations adds which cells the value belongs to.
-        tests/test_cell_populations.py checks this for the examples.
+        A model system that lists populations keeps its own cell_types,
+        cell_source, donor_tissue_state and donor_disease as the values for
+        all of its cells. Each of those lists holds exactly the values its
+        populations hold, no more and no fewer, and every cell type has a
+        population. A query on the system-level slots therefore finds every
+        model with a value, and every system-level value says which cells it
+        belongs to. LinkML cannot express a rule across two lists, so the
+        check is namo.cell_populations.disagreements(), which a registry
+        holding NAMO records can run on its own; NAMO's tests run it on the
+        examples.
       - >-
         A population is not a record of its own and has no id. It is written
         inside the model system it belongs to. (namo#24)
     slots:
+      - cell_type
       - cell_source
       - cell_source_description
       - donor_tissue_state
       - donor_disease
-    attributes:
+    slot_usage:
       cell_type:
-        range: Cell
-        inlined: true
         required: true
-        description: >-
-          The cell type of this population, as one of the model system's
-          cell_types.
-        bindings:
-          - binds_value_of: id
-            range: CellTypeEnum
-            obligation_level: REQUIRED
 
   CellRatio:
     description: >-
       Ratio specification for different cell types in co-culture systems.
+    slots:
+      - cell_type
     attributes:
-      cell_type:
-        range: Cell
-        inlined: true
-        description: >-
-          The cell type for which the ratio is specified
-        bindings:
-          - binds_value_of: id
-            range: CellTypeEnum
-            obligation_level: REQUIRED
       ratio:
         range: float
         description: >-
@@ -2734,16 +2704,9 @@ classes:
   CellTypeProportion:
     description: >-
       Quantitative comparison of cell type proportions between systems.
+    slots:
+      - cell_type
     attributes:
-      cell_type:
-        range: Cell
-        inlined: true
-        description: >-
-          The cell type being compared.
-        bindings:
-          - binds_value_of: id
-            range: CellTypeEnum
-            obligation_level: REQUIRED
       model_proportion:
         range: float
         description: >-
@@ -3050,16 +3013,39 @@ slots:
       SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or
       somatic-derived models asks for the parent and its descendants.
       (namo#24, namo#123)
+  cell_types:
+    range: Cell
+    multivalued: true
+    inlined_as_list: true
+    description: >-
+      The cell types present in the model system, as Cell Ontology terms.
+    bindings:
+      - binds_value_of: id
+        range: CellTypeEnum
+        obligation_level: REQUIRED
+  cell_type:
+    range: Cell
+    inlined: true
+    description: >-
+      One cell type, as a Cell Ontology term: the cell type a ratio, a
+      proportion or a cell population is about.
+    bindings:
+      - binds_value_of: id
+        range: CellTypeEnum
+        obligation_level: REQUIRED
   cell_populations:
     range: CellPopulation
     multivalued: true
     inlined_as_list: true
     description: >-
-      The model's cells grouped by cell type, each with where it came from.
-      Give it when the model's cells came from more than one source or tissue
-      and the record has to say which came from where: tumour cells from
-      tumour tissue and T cells from blood, say. A model whose cells all came
-      from one source does not need it. (namo#24)
+      The model's cells grouped by cell type and origin: one population for
+      each cell type from each source or tissue, so that healthy and diseased
+      fibroblasts from the same patient are two populations. Give it when the
+      model's cells came from more than one source or tissue and the record
+      has to say which came from where: tumour cells from tumour tissue and T
+      cells from blood, say. When it is given, every cell type in cell_types
+      has a population. A model whose cells all came from one source does not
+      need it. (namo#24)
   cell_source_description:
     description: >-
       Free-text detail on where the cells came from that cell_source,
@@ -3082,7 +3068,10 @@ slots:
     inlined_as_list: true
     description: >-
       The disease of the tissue the cells came from, as a MONDO term, when
-      donor_tissue_state is DISEASED. Bound to MONDO, so a query for
+      donor_tissue_state is DISEASED. On a model system it covers all of the
+      model's cells, so it says only that some of them came from tissue with
+      that disease; where the cells came from more than one tissue, list
+      cell_populations to say which. Bound to MONDO, so a query for
       tumour-derived models asks for MONDO:0005070 (neoplasm) and its
       descendants. A cell line from a tumour takes the tumour's disease here.
       (namo#124)
