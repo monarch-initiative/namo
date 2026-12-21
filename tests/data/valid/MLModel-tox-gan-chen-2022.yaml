@@ -1,0 +1,98 @@
+# Tox-GAN, a generative adversarial network that produces rat liver
+# toxicogenomic profiles from data already collected, so that profiles for new
+# treatments need not come from new animal studies.
+#
+# Why it is here (monarch-initiative/namo#109): the review this was extracted
+# from asks whether AI can stand in for an animal model, and Tox-GAN is its
+# clearest case of an in silico model built to replace animal-derived data
+# rather than to screen alongside it. `data_sources` says where the data it
+# was built on came from -- an in vivo rat study programme -- which is what
+# makes the claim legible: the animal use sits in the training set and not in
+# each new prediction.
+#
+# Sources and their limits. Everything recorded here is as stated in Behl et
+# al. 2026, the review (DOI:10.1177/10915818261494578), which was read in
+# full. Chen et al. 2022, the primary paper, was not read, so nothing is
+# recorded that the review does not state: no architecture, no training set
+# size, no per-gene performance figure. The review's own wording for the
+# result is "high similarity to the corresponding real gene expression
+# profiles", which is why `prediction_scope` quantifies nothing.
+#
+# Gaps this example ran into, for monarch-initiative/namo#92 and any schema
+# issue that follows:
+#   - MLAlgorithmEnum has no value for a generative adversarial network, so
+#     `ml_algorithm` is left empty rather than forced into NEURAL_NETWORK or
+#     DEEP_LEARNING. The same gap stopped MLModel-example-002.yaml recording a
+#     Bayesian hierarchical model.
+#   - The model's output is a transcriptomic profile, not a prediction of an
+#     endpoint, and nothing in NAMO distinguishes a generative model that
+#     synthesises data from a predictive one that classifies. It is said in
+#     `description` and `prediction_scope` instead.
+#   - MLModel has no `model_performance`; that slot is on QSARModel alone. A
+#     reported figure therefore has to go in free text on any MLModel record.
+id: "mlmodel:tox-gan"
+name: "Tox-GAN"
+description: >-
+  A generative adversarial network that generates rat liver toxicogenomic
+  fingerprints for chemical treatments from toxicogenomic data already
+  collected, offered by its authors as an alternative to running new animal
+  studies to obtain them. The review records that the generated profiles had
+  high similarity to the corresponding real gene expression profiles, and that
+  they have potential for gaining a molecular understanding of underlying
+  toxicological mechanisms and for gene expression-based biomarker
+  development. Animal-GAN, by the same group, extends the approach from gene
+  expression to clinical pathology measurements.
+type: "MLModel"
+biological_organization_level: "ORGAN"
+complexity_level: "MODERATE"
+computational_method: >-
+  Generative adversarial network, trained on existing rat liver toxicogenomic
+  data. The review names the model class and not its architecture, so nothing
+  further is recorded here.
+feature_types:
+  - "TRANSCRIPTOMIC"
+  - "MOLECULAR"
+data_sources:
+  - source_name: >-
+      the pre-existing rat liver toxicogenomic data of the Open Toxicogenomics
+      Project-Genomics-Assisted Toxicity Evaluation System (Open TG-GATEs);
+      no record for that study programme exists here, so source_model is empty
+    role: "MODEL_BUILDING"
+    endpoints_measured: ["liver gene expression"]
+    species:
+      id: "NCBITaxon:10116"
+      name: "Rattus norvegicus"
+prediction_scope: >-
+  Rat liver toxicogenomic profiles for chemical treatments, generated rather
+  than measured. The review reports similarity to the real profiles in
+  qualitative terms only ("high similarity"), and names no applicability
+  domain, so what chemicals, doses and durations the generated profiles can be
+  trusted over is not recorded. Its stated value is in reducing reliance on
+  new animal studies for data of this kind, not in replacing the in vivo study
+  from which its training data came.
+references:
+  - id: "PMID:34971401"
+    title: "Tox-GAN: An Artificial Intelligence Approach Alternative to Animal Studies-A Case Study With Toxicogenomics"
+    authors: ["Chen X", "Roberts R", "Tong W", "Liu Z"]
+    journal: "Toxicological Sciences"
+    year: 2022
+  - id: "PMID:37932302"
+    title: "A generative adversarial network model alternative to animal studies for clinical pathology assessment"
+    authors: ["Chen X", "Roberts R", "Liu Z", "Tong W"]
+    journal: "Nature Communications"
+    year: 2023
+  - id: "DOI:10.1177/10915818261494578"
+    title: "Artificial Intelligence and Machine Learning in Drug Discovery and Development: Is Imperfect AI Better than an Animal Model?"
+    authors:
+      - "Behl M"
+      - "Auerbach SS"
+      - "Hosseini-Gerami L"
+      - "Schafer K"
+      - "Singh B"
+      - "Hartung T"
+      - "McDuffie JE"
+      - "Humfrey W"
+      - "McDonagh JL"
+      - "Roberts R"
+    journal: "International Journal of Toxicology"
+    year: 2026
