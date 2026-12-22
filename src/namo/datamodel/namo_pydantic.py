@@ -1921,7 +1921,7 @@ class MicrophysiologicalSystem(ModelSystem):
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
-    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
+    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem', 'ExplantSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
@@ -1970,7 +1970,7 @@ class OrganOnChip(MicrophysiologicalSystem):
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
-    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
+    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem', 'ExplantSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
@@ -2021,7 +2021,7 @@ class TissueOnChip(MicrophysiologicalSystem):
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
-    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
+    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem', 'ExplantSystem']} })
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
@@ -2182,10 +2182,15 @@ class ExplantSystem(ModelSystem):
                       'class. An organoid grown from tissue-derived stem cells is an '
                       'Organoid, and whole blood or blood cells cultured as they were '
                       'drawn are a CellularSystem, although both are often called ex '
-                      'vivo. An explant held on a microfluidic device is a '
-                      'MicrophysiologicalSystem. A decellularized tissue scaffold has '
-                      'no living tissue and is not an explant: it is the matrix of '
-                      'whatever culture is seeded onto it.',
+                      'vivo. A decellularized tissue scaffold has no living tissue and '
+                      'is not an explant: it is the matrix of whatever culture is '
+                      'seeded onto it.',
+                      'An explant held or perfused on a microfluidic device is still '
+                      'an ExplantSystem: the device is how the tissue is kept, and the '
+                      'system is still the tissue. Describe the device in '
+                      'microfluidic_design. A MicrophysiologicalSystem is built from '
+                      'cells, so its classes have cell_source and no tissue_of_origin '
+                      'or species.',
                       'An explant has no cell_source. None of its cells were isolated, '
                       'expanded, reprogrammed or immortalized, which is all '
                       'CellSourceEnum describes; the tissue itself was taken. Where it '
@@ -2211,6 +2216,7 @@ class ExplantSystem(ModelSystem):
                        'MicrophysiologicalSystem',
                        'ExplantSystem',
                        'CellPopulation']} })
+    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem', 'ExplantSystem']} })
     tissue_of_origin: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The tissue or organ the explant is, as an UBERON term: lung for a precision-cut lung slice, cornea for an excised cornea. It is the tissue itself, not something the explant is built to resemble, which is why this is not organ_modeled.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'AnatomicalStructureEnum'}],
@@ -2253,6 +2259,7 @@ class PrecisionCutTissueSlice(ExplantSystem):
                        'MicrophysiologicalSystem',
                        'ExplantSystem',
                        'CellPopulation']} })
+    microfluidic_design: Optional[MicrofluidicDesign] = Field(default=None, description="""Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem', 'ExplantSystem']} })
     tissue_of_origin: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The tissue or organ the explant is, as an UBERON term: lung for a precision-cut lung slice, cornea for an excised cornea. It is the tissue itself, not something the explant is built to resemble, which is why this is not organ_modeled.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'AnatomicalStructureEnum'}],

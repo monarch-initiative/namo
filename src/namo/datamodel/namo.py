@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T16:32:04
+# Generation date: 2026-12-22T18:48:00
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1301,6 +1301,7 @@ class ExplantSystem(ModelSystem):
     id: Union[str, ExplantSystemId] = None
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
     donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
+    microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
     tissue_of_origin: Optional[Union[dict, "GrossAnatomicalStructure"]] = None
     species: Optional[Union[dict, "OrganismTaxon"]] = None
     preparation: Optional[str] = None
@@ -1318,6 +1319,9 @@ class ExplantSystem(ModelSystem):
         self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
 
         self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
+
+        if self.microfluidic_design is not None and not isinstance(self.microfluidic_design, MicrofluidicDesign):
+            self.microfluidic_design = MicrofluidicDesign(**as_dict(self.microfluidic_design))
 
         if self.tissue_of_origin is not None and not isinstance(self.tissue_of_origin, GrossAnatomicalStructure):
             self.tissue_of_origin = GrossAnatomicalStructure(**as_dict(self.tissue_of_origin))
@@ -4558,6 +4562,9 @@ class QAOPCoverageEnum(EnumDefinitionImpl):
 class slots:
     pass
 
+slots.microfluidic_design = Slot(uri=NAMO.microfluidic_design, name="microfluidic_design", curie=NAMO.curie('microfluidic_design'),
+                   model_uri=NAMO.microfluidic_design, domain=None, range=Optional[Union[dict, MicrofluidicDesign]])
+
 slots.id = Slot(uri=SCHEMA.identifier, name="id", curie=SCHEMA.curie('identifier'),
                    model_uri=NAMO.id, domain=None, range=URIRef)
 
@@ -4689,9 +4696,6 @@ slots.organoid__organ_modeled = Slot(uri=NAMO.organ_modeled, name="organoid__org
 
 slots.organoid__culture_system = Slot(uri=NAMO.culture_system, name="organoid__culture_system", curie=NAMO.curie('culture_system'),
                    model_uri=NAMO.organoid__culture_system, domain=None, range=Optional[str])
-
-slots.microphysiologicalSystem__microfluidic_design = Slot(uri=NAMO.microfluidic_design, name="microphysiologicalSystem__microfluidic_design", curie=NAMO.curie('microfluidic_design'),
-                   model_uri=NAMO.microphysiologicalSystem__microfluidic_design, domain=None, range=Optional[Union[dict, MicrofluidicDesign]])
 
 slots.microphysiologicalSystem__mechanical_forces = Slot(uri=NAMO.mechanical_forces, name="microphysiologicalSystem__mechanical_forces", curie=NAMO.curie('mechanical_forces'),
                    model_uri=NAMO.microphysiologicalSystem__mechanical_forces, domain=None, range=Optional[Union[dict, MechanicalStimulation]])

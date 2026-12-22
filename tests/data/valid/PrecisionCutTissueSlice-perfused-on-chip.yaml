@@ -1,0 +1,23 @@
+# A precision-cut slice kept on a microfluidic device. It is illustrative,
+# not taken from a publication, and shows the rule in ExplantSystem's
+# comments: the device is how the tissue is kept, so the record is still an
+# explant, with the device in microfluidic_design. A chip class would have
+# no tissue_of_origin or species to hold where the tissue came from.
+id: "precisioncuttissueslice:perfused-on-chip"
+name: "Mouse precision-cut lung slice perfused on a single-channel chip"
+description: >-
+  A precision-cut mouse lung slice held in the chamber of a single-channel
+  microfluidic device and perfused with culture medium.
+type: "PrecisionCutTissueSlice"
+tissue_of_origin:
+  id: "UBERON:0002048"  # lung
+  name: "lung"
+species:
+  id: "NCBITaxon:10090"  # mouse
+  name: "Mus musculus"
+maintenance_conditions: "Continuous perfusion with culture medium"
+microfluidic_design:
+  id: "microfluidic:slice-chip"
+  name: "Single-channel slice perfusion chip"
+  architecture_type: "SINGLE_CHANNEL"
+  number_of_channels: 1

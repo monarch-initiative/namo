@@ -1,0 +1,9 @@
+# Invalid: a tissue chip is built from cells, so it has no tissue_of_origin.
+# Intact tissue kept on a microfluidic device is an ExplantSystem, which
+# takes both tissue_of_origin and microfluidic_design.
+id: "namo:example/tissueonchip-tissue-of-origin"
+name: "Liver slice on a chip typed as a tissue chip"
+type: "TissueOnChip"
+tissue_of_origin:
+  id: "UBERON:0002107"  # liver
+  name: "liver"

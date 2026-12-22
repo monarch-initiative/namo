@@ -44,6 +44,7 @@ changes:
   - elements:
       - ExplantSystem
       - PrecisionCutTissueSlice
+      - microfluidic_design
     summary: ExplantSystem is added for tissue kept intact outside the body, the methods called ex vivo
     reason: >-
       NAMO had no class for tissue or organs kept alive outside the body
@@ -53,7 +54,9 @@ changes:
       "ex vivo" can be typed. It has no cell_source, because none of an
       explant's cells were isolated or expanded. A source's "ex vivo" label
       does not decide the class: an organoid is still an Organoid, and cells
-      isolated from tissue are a CellularSystem (namo#55).
+      isolated from tissue are a CellularSystem. An explant kept on a
+      microfluidic device is still an ExplantSystem, so microfluidic_design
+      is now a slot the class shares with MicrophysiologicalSystem (namo#55).
   - elements:
       - CellularSystem
       - InSilicoModel
