@@ -1,0 +1,58 @@
+changes:
+  - elements:
+      - biological_organization_level
+    summary: The organization level is recorded on ModelsRelationship, not on the model system
+    reason: >-
+      The slot was on NAMModel, so an animal model could not state a level,
+      and for an in silico model it was unclear whether the level was that of
+      the system simulated, of the input data or of the prediction. A model
+      at one level can also stand in for a system at another. The level is
+      now the level at which the model system stands in for a biological
+      system, so any model system can state it, once for each system it
+      stands in for (namo#103, namo#140).
+    migration: >-
+      Move biological_organization_level from the model system into its
+      `models` entry. Where a record has no `models` entry, add one holding
+      the level, with biological_system_modeled if the record names what it
+      stands in for, or drop the level. Check the value against the new
+      meaning: it is the level of what is being modelled, not of what the
+      model system is made of.
+  - elements:
+      - BiologicalOrganizationLevelEnum.SYSTEM
+      - BiologicalOrganizationLevelEnum.ORGAN_SYSTEM
+      - BiologicalOrganizationLevelEnum.ORGANISM
+      - BiologicalOrganizationLevelEnum.POPULATION
+      - BiologicalOrganizationLevelEnum
+    summary: SYSTEM is split into ORGAN_SYSTEM and ORGANISM, and POPULATION is added
+    reason: >-
+      The enum stopped at SYSTEM, "organ system and whole-body physiological
+      integration", so a model of an outcome in a whole organism took SYSTEM
+      for want of a better value and could not be told from a model of an
+      organ system, and a population-level outcome had no value at all.
+      Ecotoxicology adverse outcomes are mostly at those two levels. The
+      upper levels now follow the AOP-Wiki scheme for key events. Community
+      and ecosystem levels are left out until a record needs them
+      (namo#103).
+    migration: >-
+      Replace SYSTEM with ORGAN_SYSTEM where the model stands in for several
+      organs working together, such as an endocrine axis or organs linked by
+      circulation, and with ORGANISM where it stands in for the whole
+      individual, as a whole-body PBPK model or a model predicting an in
+      vivo outcome does.
+  - elements:
+      - BiologicalOrganizationLevelEnum.MOLECULAR
+      - BiologicalOrganizationLevelEnum.SUBCELLULAR
+    summary: MOLECULAR is added, and SUBCELLULAR no longer covers molecular interactions outside a cell
+    reason: >-
+      SUBCELLULAR is a location within a cell. A cell-free assay of a
+      chemical reacting with a peptide or binding an isolated receptor has
+      no cell, and stands in for a molecular event, the level AOP-Wiki calls
+      molecular. SUBCELLULAR's description named "molecular interactions";
+      it now covers structures and processes in their cellular location
+      only.
+    narrows: true
+    migration: >-
+      Retype as MOLECULAR a record that took SUBCELLULAR for an interaction
+      between molecules considered apart from any cell, as cell-free
+      systems and structure-based molecular models usually do. Records of
+      organelles, compartments or pathways within a cell keep SUBCELLULAR.
