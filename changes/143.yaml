@@ -1,0 +1,66 @@
+changes:
+  - elements:
+      - NAMModel
+      - CellularSystem
+      - MicrophysiologicalSystem
+      - CellFreeSystem
+      - InSilicoModel
+    summary: NAMModel is removed, and its four families sit directly under ModelSystem
+    reason: >-
+      NAMModel grouped the non-animal families under a policy label and
+      defined them as model systems that do not involve the use of animals.
+      Whether a model involves an animal is not a property of its kind:
+      tissue kept alive outside the body is the same kind of system whether
+      it came from an animal or from human surgery. Every kind of model
+      system, an animal model included, is now a direct child of
+      ModelSystem, and no class says whether a model is a NAM (namo#140).
+    migration: >-
+      No record needs retyping: NAMModel was abstract. A query for NAMModel
+      and its descendants becomes a query for ModelSystem and its
+      descendants without AnimalModel; decide whether it should include
+      ExplantSystem, whose tissue may come from an animal.
+  - elements:
+      - complexity_level
+      - ComplexityLevelEnum
+    summary: complexity_level is removed
+    reason: >-
+      Its description listed organization levels while its range was LOW,
+      MODERATE or HIGH, and the values were a curator's judgment with no
+      stated criteria. What makes a model complex is already in other
+      slots: its cell types and populations, three_d_architecture,
+      co-culture configuration, chip design and compartments (namo#140).
+    migration: Delete complexity_level from each record.
+  - elements:
+      - spatial_context
+    summary: spatial_context is removed
+    reason: >-
+      It was free text with no range. In records it repeated
+      three_d_architecture, the co-culture configuration or the chip
+      design, or said that an in silico model has no spatial structure
+      (namo#140).
+    migration: >-
+      Delete spatial_context from each record. Where it held something no
+      other slot does, move that into the description.
+  - elements:
+      - ExplantSystem
+      - PrecisionCutTissueSlice
+    summary: ExplantSystem is added for tissue kept intact outside the body, the methods called ex vivo
+    reason: >-
+      NAMO had no class for tissue or organs kept alive outside the body
+      with their architecture intact, so precision-cut slices, excised
+      corneas and isolated organs could not be typed. The class is named for
+      what the system is made of and is concrete, so a source that says only
+      "ex vivo" can be typed. It has no cell_source, because none of an
+      explant's cells were isolated or expanded. A source's "ex vivo" label
+      does not decide the class: an organoid is still an Organoid, and cells
+      isolated from tissue are a CellularSystem (namo#55).
+  - elements:
+      - CellularSystem
+      - InSilicoModel
+    summary: CellularSystem and InSilicoModel can be used directly
+    reason: >-
+      Both were abstract, so a record whose source says only that a model is
+      a cell culture, or only that a method is in silico, could take no
+      class, and neither could a computational model of a kind NAMO has no
+      class for. Both are now concrete, as CellFreeSystem is. Prefer a
+      subclass whenever one fits. Existing records stay valid (namo#55).
