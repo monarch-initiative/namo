@@ -34,13 +34,28 @@ changes:
       - spatial_context
     summary: spatial_context is removed
     reason: >-
-      It was free text with no range. In records it repeated
-      three_d_architecture, the co-culture configuration or the chip
-      design, or said that an in silico model has no spatial structure
-      (namo#140).
+      It was free text with no range. In records of physical systems it
+      repeated three_d_architecture, the co-culture configuration or the
+      chip design, or described tissue microanatomy, which is open-ended.
+      In records of in silico models it said how the model represents
+      space, which no other slot held; spatial_representation now holds
+      that (namo#140).
     migration: >-
-      Delete spatial_context from each record. Where it held something no
-      other slot does, move that into the description.
+      Delete spatial_context from each record. For an in silico model, set
+      spatial_representation to NONE, COMPARTMENTAL or GEOMETRIC where the
+      old text says which. Where the text held something else that no other
+      slot does, move that into the description.
+  - elements:
+      - spatial_representation
+      - SpatialRepresentationEnum
+    summary: In silico models say how they represent space, with spatial_representation
+    reason: >-
+      Across the in silico records, spatial_context gave one of three
+      answers: no spatial structure, well-mixed compartments, or explicit
+      geometry. That is a property of the model that no other slot holds,
+      and it separates, for example, a PBPK model from a fluid dynamics
+      model of the same organ. It is optional, and on InSilicoModel only
+      (namo#140).
   - elements:
       - ExplantSystem
       - PrecisionCutTissueSlice

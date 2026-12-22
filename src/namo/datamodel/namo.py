@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T18:48:00
+# Generation date: 2026-12-22T21:07:11
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1390,6 +1390,7 @@ class InSilicoModel(ModelSystem):
     id: Union[str, InSilicoModelId] = None
     computational_method: Optional[str] = None
     software_platform: Optional[str] = None
+    spatial_representation: Optional[Union[str, "SpatialRepresentationEnum"]] = None
     validation_datasets: Optional[Union[str, list[str]]] = empty_list()
     data_sources: Optional[Union[Union[dict, "ModelDataSource"], list[Union[dict, "ModelDataSource"]]]] = empty_list()
     prediction_scope: Optional[str] = None
@@ -1405,6 +1406,9 @@ class InSilicoModel(ModelSystem):
 
         if self.software_platform is not None and not isinstance(self.software_platform, str):
             self.software_platform = str(self.software_platform)
+
+        if self.spatial_representation is not None and not isinstance(self.spatial_representation, SpatialRepresentationEnum):
+            self.spatial_representation = SpatialRepresentationEnum(self.spatial_representation)
 
         if not isinstance(self.validation_datasets, list):
             self.validation_datasets = [self.validation_datasets] if self.validation_datasets is not None else []
@@ -4191,6 +4195,28 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
         description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
+class SpatialRepresentationEnum(EnumDefinitionImpl):
+    """
+    How an in silico model represents space. It is a property of the model's mathematics, not of the biological system
+    the model stands in for: a whole-body model can have no spatial structure, and a model of one protein can have
+    explicit geometry. The values run from least to most explicit. This is the part of the removed slot
+    spatial_context that no other slot held. (namo#140)
+    """
+    NONE = PermissibleValue(
+        text="NONE",
+        description="""Space is not represented. The model's variables have no location: a QSAR or machine-learning model over chemical descriptors, a logical or rule-based network of one cell's signalling, a Bayesian network over assay results.""")
+    COMPARTMENTAL = PermissibleValue(
+        text="COMPARTMENTAL",
+        description="""The model tracks quantities in named compartments that stand for places, such as organs, tissues, the whole body or the chambers of a device, with transfer between them. Each compartment is well mixed: position within it is not represented. PBPK and compartmental pharmacokinetic models are examples.""")
+    GEOMETRIC = PermissibleValue(
+        text="GEOMETRIC",
+        description="""The model has explicit geometry: its variables are located by position, in continuous space, on a mesh or on a lattice, at any scale from the atomic coordinates of a protein to the anatomy of an organ. Computational fluid dynamics, finite element and molecular docking models are examples, and so is an agent-based model whose agents have positions.""")
+
+    _defn = EnumDefinition(
+        name="SpatialRepresentationEnum",
+        description="""How an in silico model represents space. It is a property of the model's mathematics, not of the biological system the model stands in for: a whole-body model can have no spatial structure, and a model of one protein can have explicit geometry. The values run from least to most explicit. This is the part of the removed slot spatial_context that no other slot held. (namo#140)""",
+    )
+
 class ThreeDArchitectureEnum(EnumDefinitionImpl):
 
     SPHEROID = PermissibleValue(
@@ -4753,6 +4779,9 @@ slots.inSilicoModel__computational_method = Slot(uri=NAMO.computational_method, 
 
 slots.inSilicoModel__software_platform = Slot(uri=NAMO.software_platform, name="inSilicoModel__software_platform", curie=NAMO.curie('software_platform'),
                    model_uri=NAMO.inSilicoModel__software_platform, domain=None, range=Optional[str])
+
+slots.inSilicoModel__spatial_representation = Slot(uri=NAMO.spatial_representation, name="inSilicoModel__spatial_representation", curie=NAMO.curie('spatial_representation'),
+                   model_uri=NAMO.inSilicoModel__spatial_representation, domain=None, range=Optional[Union[str, "SpatialRepresentationEnum"]])
 
 slots.inSilicoModel__validation_datasets = Slot(uri=NAMO.validation_datasets, name="inSilicoModel__validation_datasets", curie=NAMO.curie('validation_datasets'),
                    model_uri=NAMO.inSilicoModel__validation_datasets, domain=None, range=Optional[Union[str, list[str]]])

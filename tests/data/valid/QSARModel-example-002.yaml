@@ -7,6 +7,7 @@ description: >-
   chemical databases to predict drug-drug interactions, cytotoxicity, and
   pharmacokinetic properties across multiple species.
 type: "QSARModel"
+spatial_representation: "NONE"
 activity_endpoint: "Hepatotoxicity and multi-organ ADMET properties"
 molecular_descriptors:
   - "MORGAN_FINGERPRINTS"

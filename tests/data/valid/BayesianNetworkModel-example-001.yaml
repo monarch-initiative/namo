@@ -15,6 +15,7 @@ description: >-
   express uncertainty. Built and tested on 207 chemicals with full in vivo
   and in vitro data.
 type: "BayesianNetworkModel"
+spatial_representation: "NONE"
 models:
   # The outcome predicted is LLNA potency, measured in a whole mouse. No BiologicalSystem record is named
   # for it here.

@@ -7,6 +7,7 @@ description: >-
   developmental stage-specific pharmacokinetics to predict teratogenic risk
   for pharmaceutical compounds and environmental chemicals.
 type: "PBPKModel"
+spatial_representation: "COMPARTMENTAL"
 species_modeled:
   id: "NCBITaxon:9606"
   name: "Homo sapiens"
