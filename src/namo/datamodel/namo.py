@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T14:55:35
+# Generation date: 2026-12-22T15:41:02
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -4070,9 +4070,9 @@ class DonorTissueStateEnum(EnumDefinitionImpl):
 
 class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
     """
-    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow
-    the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two
-    levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align
+    with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with
+    two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
     """
     MOLECULAR = PermissibleValue(
         text="MOLECULAR",
@@ -4101,7 +4101,7 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="BiologicalOrganizationLevelEnum",
-        description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
+        description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
 class ComplexityLevelEnum(EnumDefinitionImpl):
