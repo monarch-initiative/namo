@@ -10,6 +10,7 @@ description: >-
   The output is a prediction prioritising variants for later experimental work,
   not a measured enzyme activity.
 type: "MolecularModel"
+spatial_representation: "GEOMETRIC"
 computational_method: "Homology/3D molecular modelling with ligand docking"
 software_platform: "Molecular modelling and docking software"
 prediction_scope: >-

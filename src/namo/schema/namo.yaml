@@ -1004,6 +1004,14 @@ classes:
       software_platform:
         description: >-
           Software platform or programming language used
+      spatial_representation:
+        range: SpatialRepresentationEnum
+        description: >-
+          How the model represents space: not at all, as well-mixed
+          compartments, or as explicit geometry. Leave it unset when the
+          source does not say. Single-valued: for a model with parts of
+          more than one kind, such as an airway flow simulation coupled to
+          a compartmental kinetic model, give the most explicit one.
       validation_datasets:
         multivalued: true
         description: >-
@@ -3735,6 +3743,37 @@ enums:
           individuals: population size, growth rate, abundance, recruitment
           or sex ratio, or the distribution of an outcome across a human
           population.
+
+  SpatialRepresentationEnum:
+    description: >-
+      How an in silico model represents space. It is a property of the
+      model's mathematics, not of the biological system the model stands in
+      for: a whole-body model can have no spatial structure, and a model of
+      one protein can have explicit geometry. The values run from least to
+      most explicit. This is the part of the removed slot spatial_context
+      that no other slot held. (namo#140)
+    permissible_values:
+      NONE:
+        description: >-
+          Space is not represented. The model's variables have no location:
+          a QSAR or machine-learning model over chemical descriptors, a
+          logical or rule-based network of one cell's signalling, a Bayesian
+          network over assay results.
+      COMPARTMENTAL:
+        description: >-
+          The model tracks quantities in named compartments that stand for
+          places, such as organs, tissues, the whole body or the chambers of
+          a device, with transfer between them. Each compartment is
+          well mixed: position within it is not represented. PBPK and
+          compartmental pharmacokinetic models are examples.
+      GEOMETRIC:
+        description: >-
+          The model has explicit geometry: its variables are located by
+          position, in continuous space, on a mesh or on a lattice, at any
+          scale from the atomic coordinates of a protein to the anatomy of
+          an organ. Computational fluid dynamics, finite element and
+          molecular docking models are examples, and so is an agent-based
+          model whose agents have positions.
 
   ThreeDArchitectureEnum:
     permissible_values:
