@@ -12,7 +12,7 @@ description: >-
   of the inhaled vapour under steady-state inhalation, so that species
   differences in anatomy, physiology and breathing could be compared.
 type: "ComputationalFluidDynamicsModel"
-spatial_representation: "GEOMETRIC"
+computational_spatial_structure: "GEOMETRIC"
 computational_method: "Computational fluid dynamics coupled to a PBPK model"
 prediction_scope: >-
   Airflow and regional acrolein uptake along the airways under nasal and oral

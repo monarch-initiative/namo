@@ -10,7 +10,7 @@ description: >-
   a road traffic accident. It predicted that strain is largest at the depths
   of sulci, where chronic traumatic encephalopathy pathology is seen.
 type: "BiomechanicalModel"
-spatial_representation: "GEOMETRIC"
+computational_spatial_structure: "GEOMETRIC"
 computational_method: "Three-dimensional computational modelling of head impact"
 prediction_scope: >-
   Brain tissue strain and strain rate under a given head impact, and the

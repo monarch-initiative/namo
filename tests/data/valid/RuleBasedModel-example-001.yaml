@@ -13,7 +13,7 @@ description: >-
   predictions of unexpected roles for the phosphatase PTPN6 (SHP-1) and of
   shortcut recruitment of the actin regulator WAS were tested experimentally.
 type: "RuleBasedModel"
-spatial_representation: "NONE"
+computational_spatial_structure: "NONE"
 computational_method: "Rule-based chemical kinetics"
 prediction_scope: >-
   Time courses of site-specific phosphorylation of TCR signalling proteins in

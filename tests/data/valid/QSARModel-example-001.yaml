@@ -6,7 +6,7 @@ description: >-
   compounds with known hepatotoxicity profiles and achieves high accuracy in 
   predicting liver toxicity risk.
 type: "QSARModel"
-spatial_representation: "NONE"
+computational_spatial_structure: "NONE"
 computational_method: "Random Forest with molecular fingerprints and physicochemical descriptors"
 software_platform: "Python with scikit-learn and RDKit"
 validation_datasets:
