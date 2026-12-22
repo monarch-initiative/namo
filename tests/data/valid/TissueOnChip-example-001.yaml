@@ -6,7 +6,6 @@ description: >-
   The model features physiological shear stress, tight junction formation, and 
   selective permeability for drug transport studies.
 type: "TissueOnChip"
-biological_organization_level: "TISSUE"
 spatial_context: "3D tissue architecture with vascular and neural compartments separated by BBB"
 complexity_level: "HIGH"
 anatomical_structure_modeled:
@@ -69,6 +68,7 @@ sensor_integration:
   - "IMPEDANCE"
 models:
   - biological_system_modeled: "bbb_transport:001"
+    biological_organization_level: "TISSUE"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of BBB-specific transporters"

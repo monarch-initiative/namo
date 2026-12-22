@@ -14,7 +14,6 @@ description: >-
   the apical surface exposed to air, where they form a pseudostratified
   epithelium of basal, ciliated and goblet cells.
 type: "TwoDCellCulture"
-biological_organization_level: "TISSUE"
 cell_types:
   - id: "CL:0002633"
     name: "respiratory basal cell"

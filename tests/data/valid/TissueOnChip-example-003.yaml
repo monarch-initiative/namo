@@ -10,7 +10,6 @@ type: "TissueOnChip"
 cell_source:
   - PRIMARY
 cell_source_description: "Primary human keratinocytes, fibroblasts and melanocytes"
-biological_organization_level: "TISSUE"
 spatial_context: "3D skin architecture with epidermis, dermis, and air-liquid interface"
 complexity_level: "HIGH"
 anatomical_structure_modeled:
@@ -86,6 +85,7 @@ references:
     url: "https://journals.sagepub.com/doi/10.1177/09636897241235464"
 models:
   - biological_system_modeled: "skin_barrier:001"
+    biological_organization_level: "TISSUE"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of skin barrier proteins and differentiation markers"

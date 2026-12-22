@@ -41,7 +41,6 @@ This is an **OrganOnChip** model (not Organoid):
 id: "organchip:zhu_2024"
 name: "Dynamic High-Throughput Multi-Organ Drug Screening Platform"
 type: "OrganOnChip"
-biological_organization_level: "SYSTEM"
 complexity_level: "HIGH"
 ```
 
@@ -129,6 +128,7 @@ sensor_integration:
 ```yaml
 models:
   - biological_system_modeled: "multi_organ_drug_screening:001"
+    biological_organization_level: "ORGAN_SYSTEM"
     is_computed: false
     concordance:
       molecular_similarity: "Multi-organ spheroid models with preserved cellular characteristics"
@@ -196,7 +196,6 @@ description: >-
   with microvalve-controlled flow for comprehensive drug evaluation
   and toxicity assessment.
 type: "OrganOnChip"
-biological_organization_level: "SYSTEM"
 spatial_context: "Multi-layer microfluidic platform with interconnected organ spheroids"
 complexity_level: "HIGH"
 organ_modeled:
@@ -238,6 +237,7 @@ references:
     year: 2024
 models:
   - biological_system_modeled: "multi_organ_drug_screening:001"
+    biological_organization_level: "ORGAN_SYSTEM"
     is_computed: false
     concordance:
       molecular_similarity: "Multi-organ spheroid models with preserved cellular characteristics"

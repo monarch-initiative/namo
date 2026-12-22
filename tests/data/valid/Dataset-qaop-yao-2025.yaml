@@ -238,6 +238,10 @@ model_systems:
       system, which is why this record and its quantitative key event
       relationships name the same source.
     type: "QuantitativeAOPModel"
+    models:
+      # The outcome predicted is fecundity, a property of the individual fish. No BiologicalSystem record is named
+      # for it here.
+      - biological_organization_level: "ORGANISM"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"
@@ -309,6 +313,10 @@ model_systems:
       (Table S9). The fathead minnow data and base values come from Doering
       et al. 2019, not from this study.
     type: "QuantitativeAOPModel"
+    models:
+      # The outcome predicted is fecundity, a property of the individual fish. No BiologicalSystem record is named
+      # for it here.
+      - biological_organization_level: "ORGANISM"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"

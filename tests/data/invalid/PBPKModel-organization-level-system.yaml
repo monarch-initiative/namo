@@ -1,0 +1,8 @@
+# Invalid: BiologicalOrganizationLevelEnum has no SYSTEM. The value covered
+# both an organ system and the whole organism; it is now ORGAN_SYSTEM or
+# ORGANISM. A whole-body PBPK model stands in for the ORGANISM.
+id: "namo:example/pbpkmodel-organization-level-system"
+name: "PBPK model with the removed organization level SYSTEM"
+type: "PBPKModel"
+models:
+  - biological_organization_level: "SYSTEM"

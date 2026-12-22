@@ -33,7 +33,10 @@ description: >-
   defined approach to derive a point of departure for risk assessment rather
   than a hazard classification.
 type: "MLModel"
-biological_organization_level: "SYSTEM"
+models:
+  # The outcome predicted is a sensitising dose in a whole person. No BiologicalSystem record is named
+  # for it here.
+  - biological_organization_level: "ORGANISM"
 complexity_level: "HIGH"
 computational_method: >-
   Bayesian hierarchical model, fitted to historical test data, giving a

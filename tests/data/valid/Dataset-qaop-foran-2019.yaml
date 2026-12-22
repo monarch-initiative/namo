@@ -218,6 +218,10 @@ model_systems:
       record qaop:aromatase-reproductive-dysfunction-fathead-minnow-conolly
       describes.
     type: "QuantitativeAOPModel"
+    models:
+      # The outcome predicted is population size after five years. No BiologicalSystem record is named
+      # for it here.
+      - biological_organization_level: "POPULATION"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     coverage: "PARTIAL"

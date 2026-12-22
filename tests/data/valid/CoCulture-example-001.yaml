@@ -6,7 +6,6 @@ description: >-
   signaling between cell types and enables investigation of fibrosis mechanisms
   and potential therapeutic interventions.
 type: "CoCulture"
-biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 spatial_context: "Hepatocytes and stellate cells in defined spatial arrangement with paracrine interactions"
 complexity_level: "MODERATE"
 cell_types:
@@ -36,6 +35,7 @@ interaction_mechanisms:
   - "Cytokine-mediated inflammation response"
 models:
   - biological_system_modeled: "liver_fibrosis:001"
+    biological_organization_level: "CELLULAR_NEIGHBORHOOD"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of fibrosis markers"

@@ -56,7 +56,6 @@ type: "Organoid"
 
 #### Biological Context
 ```yaml
-biological_organization_level: "ORGAN"
 complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000160"  # intestine
@@ -131,6 +130,7 @@ From results: *"We screened approximately 3,500 chemical compounds using dispers
 ```yaml
 models:
   - biological_system_modeled: "intestinal_drug_toxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of intestinal epithelial markers and drug metabolism enzymes"
@@ -205,7 +205,6 @@ description: >-
   screening. Features collagen gel matrix and conditioned medium to
   reduce culture costs while maintaining physiological relevance.
 type: "Organoid"
-biological_organization_level: "ORGAN"
 spatial_context: "3D intestinal epithelial architecture with cost-reduced culture matrix"
 complexity_level: "HIGH"
 organ_modeled:
@@ -232,6 +231,7 @@ references:
     url: "https://www.nature.com/articles/s41598-023-32438-2"
 models:
   - biological_system_modeled: "intestinal_drug_toxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of intestinal epithelial markers and drug metabolism enzymes"

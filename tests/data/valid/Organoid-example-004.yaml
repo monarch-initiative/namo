@@ -7,7 +7,6 @@ description: >-
   nephron-like structures. Used for nephrotoxicity screening and modeling acute
   kidney injury, particularly cisplatin-induced nephrotoxicity.
 type: "Organoid"
-biological_organization_level: "ORGAN"
 spatial_context: "3D nephron-like structures with tubular organization and glomerular-like domains"
 complexity_level: "HIGH"
 organ_modeled:
@@ -50,6 +49,7 @@ references:
     url: "https://pubmed.ncbi.nlm.nih.gov/38547531/"
 models:
   - biological_system_modeled: "kidney_nephrotoxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of kidney-specific markers and nephrotoxicity genes"

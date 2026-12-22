@@ -26,7 +26,6 @@ description: >-
   cells in the blood and test how well they kill the matched tumour
   organoids.
 type: "CoCulture"
-biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 coculture_configuration: "DIRECT_CONTACT"
 cell_types:
   - id: "CL:0001064"

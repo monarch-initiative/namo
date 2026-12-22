@@ -7,7 +7,6 @@ description: >-
   ratios of cell types and demonstrates synaptic activity for mechanistic
   neurotoxicity studies.
 type: "CoCulture"
-biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 spatial_context: "2D co-culture with neuron-astrocyte cellular interactions and communication"
 complexity_level: "MODERATE"
 coculture_configuration: "DIRECT_CONTACT"
@@ -50,6 +49,7 @@ references:
     url: "https://www.frontiersin.org/journals/toxicology/articles/10.3389/ftox.2024.1402630/full"
 models:
   - biological_system_modeled: "neurotoxicity:001"
+    biological_organization_level: "CELLULAR_NEIGHBORHOOD"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of synaptic and glial markers"

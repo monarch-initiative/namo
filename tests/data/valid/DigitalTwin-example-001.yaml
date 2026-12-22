@@ -16,7 +16,6 @@ description: >-
   feasibility study of 5 patients in which the predicted sites were ablated
   without prior electrical mapping.
 type: "DigitalTwin"
-biological_organization_level: "ORGAN"
 spatial_context: >-
   The ventricles of one patient, reconstructed from that patient's MRI, with
   scar, gray zone and non-injured myocardium as separate regions.

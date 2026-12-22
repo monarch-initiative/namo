@@ -53,7 +53,6 @@ model_systems:
       circulating medium so that what the adipose tissue releases reaches
       the liver tissue.
     type: "OrganOnChip"
-    biological_organization_level: "SYSTEM"
     cell_types:
       - id: "CL:0000448"
         name: "white fat cell"

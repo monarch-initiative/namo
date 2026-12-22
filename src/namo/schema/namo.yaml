@@ -514,10 +514,6 @@ classes:
     see_also:
       - https://doi.org/10.14573/altex.2507041
     attributes:
-      biological_organization_level:
-        range: BiologicalOrganizationLevelEnum
-        description: >-
-          The level of biological organization represented by the model
       spatial_context:
         description: >-
           Description of spatial organization and context captured by the model
@@ -2326,6 +2322,30 @@ classes:
         description: >-
           The native biological system this model system stands in for. See
           BiologicalSystem.
+      biological_organization_level:
+        range: BiologicalOrganizationLevelEnum
+        description: >-
+          The level of biological organization at which the model system
+          stands in for the biological system: the level of what is being
+          modelled, not of what the model system is made of. A hepatocyte
+          monolayer used to study hepatocyte metabolism stands in for the
+          liver at the CELLULAR level, and a perfused liver chip used to study
+          organ clearance stands in for it at the ORGAN level. A model that
+          predicts an outcome in a whole animal or person takes ORGANISM
+          whatever its inputs are.
+        comments:
+          - >-
+            Recorded on the relationship, not on the model system or the
+            biological system, because one biological system can be modelled
+            at several levels and one model system can stand in for systems
+            at different levels. Any model system can state it, an animal
+            model included.
+          - >-
+            Single-valued: where a model spans several levels, as a
+            quantitative AOP does from a molecular initiating event to an
+            adverse outcome, give the level of the outcome it is used to
+            predict. The levels of the intermediate events it measures are a
+            matter for what a model measures (namo#59).
       is_computed:
         description: >-
           Indicates whether the model is computed or derived from experimental
@@ -3523,9 +3543,28 @@ enums:
           donor_disease where the source gives it.
 
   BiologicalOrganizationLevelEnum:
+    description: >-
+      Levels of biological organization, from molecules to populations. The
+      levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for
+      key events (Molecular, Cellular, Tissue, Organ, Individual, Population),
+      with three levels added that models distinguish and key events do not:
+      SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    comments:
+      - >-
+        Community and ecosystem levels are not included. No record has needed
+        them, and the AOP-Wiki scheme stops at the population.
+    see_also:
+      - https://aopwiki.org/handbooks/4
     permissible_values:
+      MOLECULAR:
+        description: >-
+          Molecules and their interactions, considered apart from any cell:
+          a chemical binding or reacting with a protein, peptide or nucleic
+          acid, or the activity of an isolated enzyme or receptor.
       SUBCELLULAR:
-        description: Within a cell - subcellular components and molecular interactions
+        description: >-
+          Structures and processes within a cell: organelles, compartments,
+          and signalling or metabolic pathways in their cellular location.
       CELLULAR:
         description: Individual cell level - single cell behavior and properties
       CELLULAR_NEIGHBORHOOD:
@@ -3534,8 +3573,25 @@ enums:
         description: Tissue-level organization and multicellular structures
       ORGAN:
         description: Organ-level physiology and function
-      SYSTEM:
-        description: Organ system and whole-body physiological integration
+      ORGAN_SYSTEM:
+        description: >-
+          Several organs working together, as an anatomical organ system or
+          as organs linked by circulation: the hypothalamic-pituitary-gonadal
+          axis, the cardiovascular system, or the gut and liver in first-pass
+          metabolism. Not the whole organism; see ORGANISM.
+      ORGANISM:
+        description: >-
+          The whole individual: survival, growth, body weight, behaviour,
+          reproduction, whole-body exposure, or a clinical sign, symptom or
+          disease of the individual.
+        aliases:
+          - individual
+      POPULATION:
+        description: >-
+          A group of organisms considered as a group rather than as
+          individuals: population size, growth rate, abundance, recruitment
+          or sex ratio, or the distribution of an outcome across a human
+          population.
 
   ComplexityLevelEnum:
     permissible_values:

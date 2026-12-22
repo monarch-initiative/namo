@@ -1,0 +1,7 @@
+# Invalid: biological_organization_level is not a slot of a model system. It
+# is recorded on a ModelsRelationship, in `models`, as the level at which the
+# model stands in for a biological system.
+id: "namo:example/rulebasedmodel-organization-level-on-model"
+name: "Rule-based model with an organization level on the model itself"
+type: "RuleBasedModel"
+biological_organization_level: "CELLULAR"

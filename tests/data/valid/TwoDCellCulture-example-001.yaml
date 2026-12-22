@@ -7,7 +7,6 @@ description: >-
   albumin production, and bile acid synthesis for pharmaceutical safety assessment
   and drug-drug interaction studies.
 type: "TwoDCellCulture"
-biological_organization_level: "CELLULAR"
 spatial_context: "2D monolayer culture with hepatocyte polarization and bile canaliculi formation"
 complexity_level: "MODERATE"
 cell_types:
@@ -21,6 +20,7 @@ confluence_level: 0.85
 passage_protocol: "Primary cells, passage 0 - no passaging required, maintained for 3-7 days"
 models:
   - biological_system_modeled: "hepatic_drug_metabolism:001"
+    biological_organization_level: "CELLULAR"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of hepatic metabolism enzymes"

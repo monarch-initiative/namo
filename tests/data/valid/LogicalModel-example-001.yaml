@@ -10,7 +10,6 @@ description: >-
   mimic mono and combination treatments and to propose targets and drug
   candidates for repurposing.
 type: "LogicalModel"
-biological_organization_level: "CELLULAR"
 spatial_context: >-
   Intracellular signalling and regulatory network of a single cell type; no
   spatial structure is represented.

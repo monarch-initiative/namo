@@ -10,7 +10,6 @@ description: >-
   The output is a prediction prioritising variants for later experimental work,
   not a measured enzyme activity.
 type: "MolecularModel"
-biological_organization_level: "SUBCELLULAR"
 spatial_context: >-
   The three-dimensional structure of a single protein and its ligand-binding
   site; no cellular, tissue, or organ context is represented.

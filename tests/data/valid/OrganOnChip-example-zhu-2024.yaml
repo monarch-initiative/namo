@@ -7,7 +7,6 @@ description: >-
   with microvalve-controlled flow for comprehensive drug evaluation
   and toxicity assessment.
 type: "OrganOnChip"
-biological_organization_level: "SYSTEM"
 spatial_context: "Multi-layer microfluidic platform with interconnected organ spheroids"
 complexity_level: "HIGH"
 organ_modeled:
@@ -60,6 +59,7 @@ references:
     url: "https://doi.org/10.1016/j.bioactmat.2024.05.019"
 models:
   - biological_system_modeled: "multi_organ_drug_screening:001"
+    biological_organization_level: "ORGAN_SYSTEM"
     is_computed: false
     concordance:
       molecular_similarity: "Multi-organ spheroid models with preserved cellular characteristics"

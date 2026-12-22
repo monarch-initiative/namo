@@ -7,7 +7,6 @@ description: >-
   drug targets with minimal side effects. Used for systematic identification
   of anti-cancer therapeutic targets and metabolic biomarkers.
 type: "MetabolicModel"
-biological_organization_level: "CELLULAR"
 spatial_context: "Cellular metabolic network with flux distributions and pathway interactions"
 complexity_level: "HIGH"
 references:
@@ -25,6 +24,7 @@ references:
     url: "https://aiche.onlinelibrary.wiley.com/doi/10.1002/btpr.3413"
 models:
   - biological_system_modeled: "cancer_metabolism:001"
+    biological_organization_level: "CELLULAR"
     is_computed: true
     concordance:
       molecular_similarity: "High correlation with cancer cell metabolic profiles"
