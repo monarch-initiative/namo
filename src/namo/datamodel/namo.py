@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T21:16:55
+# Generation date: 2026-12-22T21:34:38
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -1299,6 +1299,7 @@ class ExplantSystem(ModelSystem):
     class_model_uri: ClassVar[URIRef] = NAMO.ExplantSystem
 
     id: Union[str, ExplantSystemId] = None
+    cell_types: Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]] = empty_dict()
     donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
     donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
     microfluidic_design: Optional[Union[dict, "MicrofluidicDesign"]] = None
@@ -1313,6 +1314,8 @@ class ExplantSystem(ModelSystem):
             self.MissingRequiredField("id")
         if not isinstance(self.id, ExplantSystemId):
             self.id = ExplantSystemId(self.id)
+
+        self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
         if not isinstance(self.donor_tissue_state, list):
             self.donor_tissue_state = [self.donor_tissue_state] if self.donor_tissue_state is not None else []
@@ -5388,6 +5391,9 @@ slots.quantityValue__has_numeric_value = Slot(uri=BIOLINK.has_numeric_value, nam
 
 slots.quantityValue__has_unit = Slot(uri=BIOLINK.has_unit, name="quantityValue__has_unit", curie=BIOLINK.curie('has_unit'),
                    model_uri=NAMO.quantityValue__has_unit, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.ExplantSystem_cell_types = Slot(uri=NAMO.cell_types, name="ExplantSystem_cell_types", curie=NAMO.curie('cell_types'),
+                   model_uri=NAMO.ExplantSystem_cell_types, domain=ExplantSystem, range=Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]])
 
 slots.CellPopulation_cell_type = Slot(uri=NAMO.cell_type, name="CellPopulation_cell_type", curie=NAMO.curie('cell_type'),
                    model_uri=NAMO.CellPopulation_cell_type, domain=CellPopulation, range=Union[dict, "Cell"])

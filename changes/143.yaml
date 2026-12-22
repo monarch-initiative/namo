@@ -66,8 +66,9 @@ changes:
       with their architecture intact, so precision-cut slices, excised
       corneas and isolated organs could not be typed. The class is named for
       what the system is made of and is concrete, so a source that says only
-      "ex vivo" can be typed. It has no cell_source, because none of an
-      explant's cells were isolated or expanded. A source's "ex vivo" label
+      "ex vivo" can be typed. It has cell_types, for the cell types a source reports in the
+      tissue, and no cell_source, because none of an explant's cells were
+      isolated or expanded. A source's "ex vivo" label
       does not decide the class: an organoid is still an Organoid, and cells
       isolated from tissue are a CellularSystem. An explant kept on a
       microfluidic device is still an ExplantSystem, so microfluidic_design

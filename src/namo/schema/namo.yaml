@@ -900,9 +900,10 @@ classes:
         MicrophysiologicalSystem is built from cells, so its classes have
         cell_source and no tissue_of_origin or species.
       - >-
-        An explant has no cell_source. None of its cells were isolated,
-        expanded, reprogrammed or immortalized, which is all CellSourceEnum
-        describes; the tissue itself was taken. Where it was taken from is
+        An explant has cell_types and no cell_source. Its cells can be
+        named, but none of them were isolated, expanded, reprogrammed or
+        immortalized, which is all CellSourceEnum describes; the tissue
+        itself was taken. Where it was taken from is
         in tissue_of_origin and species, and whether it was healthy in
         donor_tissue_state and donor_disease.
       - >-
@@ -917,9 +918,19 @@ classes:
       - NCIT:C16941  # Organ Culture
       - NCIT:C70676  # ex vivo
     slots:
+      - cell_types
       - donor_tissue_state
       - donor_disease
       - microfluidic_design
+    slot_usage:
+      cell_types:
+        description: >-
+          The cell types the source reports in the explant, as Cell Ontology
+          terms: those it identifies, measures or studies there. An explant
+          keeps every cell type of its tissue, and a record is not expected
+          to list them all; tissue_of_origin says which tissue it is. This
+          is what a query by cell type reads, so list the cell types the
+          explant is used to study.
     attributes:
       tissue_of_origin:
         range: GrossAnatomicalStructure

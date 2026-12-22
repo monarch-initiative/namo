@@ -27,6 +27,12 @@ tissue_of_origin:
 species:
   id: "NCBITaxon:10090"  # mouse
   name: "Mus musculus"
+# The cell type the slice is used to study here, not every cell type of the
+# lung. The abstract says "airway smooth muscle"; the term is the general
+# smooth muscle cell.
+cell_types:
+  - id: "CL:0000192"
+    name: "smooth muscle cell"
 maintenance_conditions: "Insulin-supplemented culture medium"
 viability_duration:
   # Two weeks is how long small airway contractility was kept, which is what
