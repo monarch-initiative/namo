@@ -661,12 +661,8 @@ classes:
       - cell_populations
       - passage_range
       - authentication_method
+      - microfluidic_design
     attributes:
-      microfluidic_design:
-        range: MicrofluidicDesign
-        inlined: true
-        description: >-
-          Detailed design specifications of the microfluidic device
       mechanical_forces:
         range: MechanicalStimulation
         inlined: true
@@ -894,10 +890,15 @@ classes:
         A source's filing a method under "ex vivo" does not decide its
         class. An organoid grown from tissue-derived stem cells is an
         Organoid, and whole blood or blood cells cultured as they were drawn
-        are a CellularSystem, although both are often called ex vivo. An
-        explant held on a microfluidic device is a MicrophysiologicalSystem.
-        A decellularized tissue scaffold has no living tissue and is not an
+        are a CellularSystem, although both are often called ex vivo. A
+        decellularized tissue scaffold has no living tissue and is not an
         explant: it is the matrix of whatever culture is seeded onto it.
+      - >-
+        An explant held or perfused on a microfluidic device is still an
+        ExplantSystem: the device is how the tissue is kept, and the system
+        is still the tissue. Describe the device in microfluidic_design. A
+        MicrophysiologicalSystem is built from cells, so its classes have
+        cell_source and no tissue_of_origin or species.
       - >-
         An explant has no cell_source. None of its cells were isolated,
         expanded, reprogrammed or immortalized, which is all CellSourceEnum
@@ -918,6 +919,7 @@ classes:
     slots:
       - donor_tissue_state
       - donor_disease
+      - microfluidic_design
     attributes:
       tissue_of_origin:
         range: GrossAnatomicalStructure
@@ -3114,6 +3116,14 @@ classes:
 
 
 slots:
+  microfluidic_design:
+    range: MicrofluidicDesign
+    inlined: true
+    description: >-
+      Detailed design specifications of the microfluidic device the system is
+      built in or kept on. Shared by MicrophysiologicalSystem, which is built
+      from cells in such a device, and ExplantSystem, for an explant held or
+      perfused on one.
   id:
     identifier: true
     slot_uri: schema:identifier
