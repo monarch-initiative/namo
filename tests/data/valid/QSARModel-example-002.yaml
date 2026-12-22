@@ -24,7 +24,7 @@ model_performance:
   r_squared: 0.82
 models:
   - biological_system_modeled: "hepatotoxicity_prediction:002"
-    biological_organization_level: "SUBCELLULAR"
+    biological_organization_level: "ORGAN"
     is_computed: true
     concordance:
       molecular_similarity: "High correlation with experimental cytotoxicity data"

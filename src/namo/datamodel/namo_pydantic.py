@@ -925,19 +925,15 @@ class DonorTissueStateEnum(str, Enum):
 
 class BiologicalOrganizationLevelEnum(str, Enum):
     """
-    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with three levels added that models distinguish and key events do not: SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
     """
     MOLECULAR = "MOLECULAR"
     """
-    Molecules and their interactions, considered apart from any cell: a chemical binding or reacting with a protein, peptide or nucleic acid, or the activity of an isolated enzyme or receptor.
-    """
-    SUBCELLULAR = "SUBCELLULAR"
-    """
-    Structures and processes within a cell: organelles, compartments, and signalling or metabolic pathways in their cellular location.
+    Molecules and their interactions, described without regard to the cell they occur in: a chemical binding or reacting with a protein, peptide or nucleic acid, the activity of an enzyme or receptor, or the expression of a gene.
     """
     CELLULAR = "CELLULAR"
     """
-    Individual cell level - single cell behavior and properties
+    A cell, or cells of one type: the state or behaviour of cells, such as proliferation, differentiation or death, or a process inside the cell, such as mitochondrial function, ion flux or a signalling pathway's activity.
     """
     CELLULAR_NEIGHBORHOOD = "CELLULAR_NEIGHBORHOOD"
     """

@@ -22,7 +22,7 @@ cross_validation:
 model_interpretability: "INTERPRETABLE"
 models:
   - biological_system_modeled: "cardiotoxicity_prediction:001"
-    biological_organization_level: "SUBCELLULAR"
+    biological_organization_level: "ORGAN"
     is_computed: true
     concordance:
       molecular_similarity: "High correlation with experimental cardiotoxicity endpoints"

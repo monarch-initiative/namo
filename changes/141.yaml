@@ -42,17 +42,23 @@ changes:
   - elements:
       - BiologicalOrganizationLevelEnum.MOLECULAR
       - BiologicalOrganizationLevelEnum.SUBCELLULAR
-    summary: MOLECULAR is added, and SUBCELLULAR no longer covers molecular interactions outside a cell
+      - BiologicalOrganizationLevelEnum.CELLULAR
+    summary: SUBCELLULAR is removed, because a location in a cell is not a level; MOLECULAR is added
     reason: >-
-      SUBCELLULAR is a location within a cell. A cell-free assay of a
-      chemical reacting with a peptide or binding an isolated receptor has
-      no cell, and stands in for a molecular event, the level AOP-Wiki calls
-      molecular. SUBCELLULAR's description named "molecular interactions";
-      it now covers structures and processes in their cellular location
-      only.
-    narrows: true
+      SUBCELLULAR named a location within a cell, and its description also
+      covered "molecular interactions", so it mixed where something happens
+      with the level of organization it happens at. The AOP Evidence Model
+      keeps these apart: its levels run from molecular to cellular with no
+      subcellular level, and the location inside the cell is a separate Gene
+      Ontology cellular component term. NAMO now follows it. MOLECULAR is
+      the level of molecules described without regard to the cell they occur
+      in, and CELLULAR's description now says that a process inside a cell
+      is at the cellular level. NAMO has no slot for the location within a
+      cell.
     migration: >-
-      Retype as MOLECULAR a record that took SUBCELLULAR for an interaction
-      between molecules considered apart from any cell, as cell-free
-      systems and structure-based molecular models usually do. Records of
-      organelles, compartments or pathways within a cell keep SUBCELLULAR.
+      Replace SUBCELLULAR with MOLECULAR where the model stands in for an
+      interaction between molecules, as cell-free systems and structure-based
+      molecular models usually do, and with CELLULAR where it stands in for a
+      process inside a cell, such as an organelle's function or a signalling
+      pathway's activity. A model that predicts an outcome at a higher level
+      takes that level.

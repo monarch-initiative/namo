@@ -3547,26 +3547,37 @@ enums:
       Levels of biological organization, from molecules to populations. The
       levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for
       key events (Molecular, Cellular, Tissue, Organ, Individual, Population),
-      with three levels added that models distinguish and key events do not:
-      SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+      with two levels added that models distinguish and key events do not:
+      CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
     comments:
+      - >-
+        A location within a cell is not a level of organization, so there is
+        no subcellular level. An interaction between molecules, described
+        without regard to the cell it occurs in, is MOLECULAR. A process
+        inside a cell, such as mitochondrial function or ion flux, is
+        CELLULAR: the cell is the unit whose state changes. The AOP Evidence
+        Model keeps the two apart in the same way, with the level in one
+        slot and the location, a Gene Ontology cellular component term, in
+        another; NAMO has no slot for the location.
       - >-
         Community and ecosystem levels are not included. No record has needed
         them, and the AOP-Wiki scheme stops at the population.
     see_also:
       - https://aopwiki.org/handbooks/4
+      - https://github.com/EHS-Data-Standards/linkml-aop
     permissible_values:
       MOLECULAR:
         description: >-
-          Molecules and their interactions, considered apart from any cell:
-          a chemical binding or reacting with a protein, peptide or nucleic
-          acid, or the activity of an isolated enzyme or receptor.
-      SUBCELLULAR:
-        description: >-
-          Structures and processes within a cell: organelles, compartments,
-          and signalling or metabolic pathways in their cellular location.
+          Molecules and their interactions, described without regard to the
+          cell they occur in: a chemical binding or reacting with a protein,
+          peptide or nucleic acid, the activity of an enzyme or receptor, or
+          the expression of a gene.
       CELLULAR:
-        description: Individual cell level - single cell behavior and properties
+        description: >-
+          A cell, or cells of one type: the state or behaviour of cells, such
+          as proliferation, differentiation or death, or a process inside the
+          cell, such as mitochondrial function, ion flux or a signalling
+          pathway's activity.
       CELLULAR_NEIGHBORHOOD:
         description: Cell-cell interactions and local microenvironments
       TISSUE:
