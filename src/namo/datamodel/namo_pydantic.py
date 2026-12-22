@@ -925,7 +925,7 @@ class DonorTissueStateEnum(str, Enum):
 
 class BiologicalOrganizationLevelEnum(str, Enum):
     """
-    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
     """
     MOLECULAR = "MOLECULAR"
     """

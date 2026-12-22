@@ -30,7 +30,7 @@ changes:
       for want of a better value and could not be told from a model of an
       organ system, and a population-level outcome had no value at all.
       Ecotoxicology adverse outcomes are mostly at those two levels. The
-      upper levels now follow the AOP-Wiki scheme for key events. Community
+      upper levels now align with the AOP-Wiki scheme for key events. Community
       and ecosystem levels are left out until a record needs them
       (namo#103).
     migration: >-
@@ -50,7 +50,7 @@ changes:
       with the level of organization it happens at. The AOP Evidence Model
       keeps these apart: its levels run from molecular to cellular with no
       subcellular level, and the location inside the cell is a separate Gene
-      Ontology cellular component term. NAMO now follows it. MOLECULAR is
+      Ontology cellular component term. NAMO now aligns with it. MOLECULAR is
       the level of molecules described without regard to the cell they occur
       in, and CELLULAR's description now says that a process inside a cell
       is at the cellular level. NAMO has no slot for the location within a
