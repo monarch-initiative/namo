@@ -7,8 +7,6 @@ description: >-
   includes perfusable vascular channels. Used for drug metabolism studies,
   hepatotoxicity screening, and disease modeling.
 type: "ThreeDCellCulture"
-spatial_context: "3D liver lobule architecture with hepatocyte cords and sinusoidal spaces"
-complexity_level: "HIGH"
 three_d_architecture: "SCAFFOLD_BASED"
 matrix_composition: >-
   Alginate-gelatin methacrylate bioink with collagen Type I, crosslinked with

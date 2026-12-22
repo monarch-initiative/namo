@@ -19,10 +19,6 @@ models:
   # The outcome predicted is LLNA potency, measured in a whole mouse. No BiologicalSystem record is named
   # for it here.
   - biological_organization_level: "ORGANISM"
-spatial_context: >-
-  Skin sensitisation as a whole-organism outcome, inferred from in chemico and
-  in vitro key event assays; no spatial structure is represented.
-complexity_level: "MODERATE"
 computational_method: "Bayesian network"
 prediction_scope: >-
   LLNA skin sensitisation hazard (two classes), GHS potency category (three

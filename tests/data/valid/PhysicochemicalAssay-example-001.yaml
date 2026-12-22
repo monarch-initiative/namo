@@ -16,7 +16,6 @@ description: >-
   in chemico first tier of photosafety testing and underlies OECD Test
   Guideline 495.
 type: "PhysicochemicalAssay"
-complexity_level: "LOW"
 test_system_components:
   - "Test substance in aqueous buffer"
   - "p-Nitrosodimethylaniline and imidazole (singlet-oxygen detection)"

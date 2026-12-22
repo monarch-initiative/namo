@@ -1,0 +1,6 @@
+# Invalid: spatial_context is no longer a slot. What it held is in the slots
+# that describe the system's structure, such as microfluidic_design here.
+id: "namo:example/tissueonchip-spatial-context"
+name: "Tissue chip with the removed slot spatial_context"
+type: "TissueOnChip"
+spatial_context: "Two channels separated by a porous membrane"

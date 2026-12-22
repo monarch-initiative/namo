@@ -37,7 +37,6 @@ models:
   # The outcome predicted is a sensitising dose in a whole person. No BiologicalSystem record is named
   # for it here.
   - biological_organization_level: "ORGANISM"
-complexity_level: "HIGH"
 computational_method: >-
   Bayesian hierarchical model, fitted to historical test data, giving a
   posterior distribution for the ED01 of a chemical and probability mass for

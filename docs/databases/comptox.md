@@ -26,7 +26,7 @@ Study:
       concentration: value with units
       duration: time period
 
-NAMModel:
+ModelSystem:
   validated_compounds:  # Chemicals tested in the model
     - compound: CompTox ID
       endpoint: toxicity measure
@@ -114,7 +114,7 @@ Find NAM models tested with EPA priority chemicals:
 ```sparql
 SELECT ?model ?chemical ?response
 WHERE {
-  ?model a namo:NAMModel ;
+  ?model a namo:ModelSystem ;
          namo:tested_compound ?test .
   ?test namo:chemical ?chemical ;
         namo:response ?response .
@@ -174,5 +174,5 @@ CompTox integration supports:
 ## Related NAMO Classes
 
 - [Study](../elements/Study.md)
-- [NAMModel](../elements/NAMModel.md)
+- [ModelSystem](../elements/ModelSystem.md)
 - [BiologicalSystem](../elements/BiologicalSystem.md)

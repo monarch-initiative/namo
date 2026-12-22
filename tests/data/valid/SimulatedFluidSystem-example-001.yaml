@@ -14,7 +14,6 @@ description: >-
   analysed downstream for digestion products and the release of nutrients or
   other substances from the matrix.
 type: "SimulatedFluidSystem"
-complexity_level: "MODERATE"
 test_system_components:
   - "Simulated salivary fluid with alpha-amylase (oral phase)"
   - "Simulated gastric fluid with pepsin and gastric lipase (gastric phase)"

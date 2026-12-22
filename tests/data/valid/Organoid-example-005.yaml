@@ -8,8 +8,6 @@ description: >-
   cardiotoxicity screening, particularly doxorubicin-induced cardiomyopathy
   and drug safety assessment.
 type: "Organoid"
-spatial_context: "3D cardiac chamber-like structures with organized sarcomeric architecture"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000948"
   name: "heart"

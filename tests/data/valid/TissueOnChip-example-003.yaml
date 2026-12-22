@@ -10,8 +10,6 @@ type: "TissueOnChip"
 cell_source:
   - PRIMARY
 cell_source_description: "Primary human keratinocytes, fibroblasts and melanocytes"
-spatial_context: "3D skin architecture with epidermis, dermis, and air-liquid interface"
-complexity_level: "HIGH"
 anatomical_structure_modeled:
   id: "UBERON:0002097"
   name: "skin of body"

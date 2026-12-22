@@ -51,7 +51,7 @@ description: |
   Within each study, you'll find:
 
   ### Model Systems
-  The core of NAMO is the representation of different [NAM model types](NAMModel.md):
+  The core of NAMO is the representation of different [kinds of model system](ModelSystem.md):
 
   - **[Organoids](Organoid.md)**: Self-organizing 3D tissue models derived from stem cells that
     recapitulate organ-specific architecture and function. Examples include brain organoids for
@@ -76,6 +76,11 @@ description: |
 
   - **[Co-Culture Systems](CoCulture.md)**: Multi-cell-type culture systems that model cellular
     interactions, tissue interfaces, and organ-level communication pathways.
+
+  - **[Explant Systems](ExplantSystem.md)**: Tissue or organs kept alive outside the body with
+    their native architecture intact, the methods usually called ex vivo, such as
+    [precision-cut tissue slices](PrecisionCutTissueSlice.md), excised corneas and isolated
+    organs.
 
   ### Computational Models
   NAMO supports various in silico approaches:
@@ -505,37 +510,30 @@ classes:
         inlined: true
         description: >-
           The environmental conditions under which the animal model is maintained.
-  NAMModel:
-    is_a: ModelSystem
-    description: >-
-      A New Approach Methodology (NAM) model, which is a type of model system
-      that does not involve the use of animals.
-    abstract: true
-    see_also:
-      - https://doi.org/10.14573/altex.2507041
-    attributes:
-      spatial_context:
-        description: >-
-          Description of spatial organization and context captured by the model
-      complexity_level:
-        range: ComplexityLevelEnum
-        description: >-
-          Level of biological complexity represented (subcellular, cellular, tissue, organ, system)
-
   # ==========================================
   # CELLULAR SYSTEMS - Category 1
   # ==========================================
 
   CellularSystem:
-    is_a: NAMModel
+    is_a: ModelSystem
     description: >-
       Cell-based model systems that use living cells to model biological processes.
-      Includes 2D cultures, 3D systems, and co-cultures.
+      Includes 2D cultures, 3D systems, and co-cultures. Use this class
+      directly when the source says the model is a cell culture and does not
+      say in what format the cells are grown.
     comments:
       - >-
         MIACA (Minimum Information About a Cellular Assay) is a reporting
         guideline for cellular assays. This class has not been checked against it.
-    abstract: true
+      - >-
+        Concrete, as CellFreeSystem is, so that a cell-based model whose
+        culture format is not stated can be typed as what it is known to be.
+        Prefer a subclass whenever the format can be read from the source.
+        (namo#55)
+      - >-
+        The cells of a cellular system were isolated from their tissue, or
+        derived or expanded in culture. Tissue kept intact outside the body
+        is an ExplantSystem.
     see_also:
       - https://miaca.sourceforge.net/
     slots:
@@ -642,7 +640,7 @@ classes:
   # ==========================================
 
   MicrophysiologicalSystem:
-    is_a: NAMModel
+    is_a: ModelSystem
     description: >-
       Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials,
       and living cells to replicate tissue-level physiology and dynamics.
@@ -749,7 +747,7 @@ classes:
   # ==========================================
 
   CellFreeSystem:
-    is_a: NAMModel
+    is_a: ModelSystem
     description: >-
       A test system with no intact cells present during the measurement: a
       reaction between the test substance and defined chemical or biological
@@ -864,15 +862,139 @@ classes:
       - BAO:0000100  # small-molecule physicochemical format
 
   # ==========================================
+  # EXPLANT (EX VIVO) SYSTEMS
+  # ==========================================
+
+  ExplantSystem:
+    is_a: ModelSystem
+    description: >-
+      Tissue or an organ, or a piece of one, removed from an organism and kept
+      alive outside it with its native architecture intact: its cells stay in
+      the arrangement they had in the body, and were never dissociated and
+      re-assembled. Includes precision-cut tissue slices, excised tissue such
+      as cornea or skin, whole isolated organs, and organs kept by machine
+      perfusion. Includes the methods usually called ex vivo. Use this class
+      directly for an explant that its subclass does not fit, or when the
+      source says only that a method is ex vivo and the system is intact
+      tissue.
+    aliases:
+      - ex vivo system
+      - ex vivo model
+      - tissue explant
+      - organ culture
+    comments:
+      - >-
+        Named for what the system is made of, as CellularSystem and
+        CellFreeSystem are, rather than for the method kind. What separates
+        an explant from a cellular system is that the tissue's own
+        architecture is kept. Cells isolated from tissue and then cultured
+        are a CellularSystem, however fresh the tissue, and so are cells
+        that grow out of an explant onto a culture surface.
+      - >-
+        A source's filing a method under "ex vivo" does not decide its
+        class. An organoid grown from tissue-derived stem cells is an
+        Organoid, and whole blood or blood cells cultured as they were drawn
+        are a CellularSystem, although both are often called ex vivo. An
+        explant held on a microfluidic device is a MicrophysiologicalSystem.
+        A decellularized tissue scaffold has no living tissue and is not an
+        explant: it is the matrix of whatever culture is seeded onto it.
+      - >-
+        An explant has no cell_source. None of its cells were isolated,
+        expanded, reprogrammed or immortalized, which is all CellSourceEnum
+        describes; the tissue itself was taken. Where it was taken from is
+        in tissue_of_origin and species, and whether it was healthy in
+        donor_tissue_state and donor_disease.
+      - >-
+        Whether an explant involves the use of an animal depends on where
+        the tissue came from: an animal killed for the purpose, an animal
+        slaughtered for food, as in the isolated chicken eye and bovine
+        cornea tests of OECD Test Guidelines 438 and 437, or human tissue
+        from surgery or donation. species and preparation record that; the
+        class does not.
+    related_mappings:
+      - BAO:0000221  # tissue-based format
+      - NCIT:C16941  # Organ Culture
+      - NCIT:C70676  # ex vivo
+    slots:
+      - donor_tissue_state
+      - donor_disease
+    attributes:
+      tissue_of_origin:
+        range: GrossAnatomicalStructure
+        inlined: true
+        description: >-
+          The tissue or organ the explant is, as an UBERON term: lung for a
+          precision-cut lung slice, cornea for an excised cornea. It is the
+          tissue itself, not something the explant is built to resemble,
+          which is why this is not organ_modeled.
+        bindings:
+          - binds_value_of: id
+            range: AnatomicalStructureEnum
+            obligation_level: REQUIRED
+      species:
+        range: OrganismTaxon
+        inlined: true
+        description: >-
+          The species the tissue was taken from.
+        bindings:
+          - binds_value_of: id
+            range: SpeciesEnum
+            obligation_level: REQUIRED
+      preparation:
+        description: >-
+          How the tissue was obtained and prepared: where it came from, such
+          as surgical resection, organ donation, an abattoir or an animal
+          killed for the purpose, and what was done to it, such as
+          dissection, slicing or cannulation for perfusion.
+      maintenance_conditions:
+        description: >-
+          How the explant is kept alive: medium or perfusate, temperature,
+          oxygenation, and whether it is submerged, at an air-liquid
+          interface or perfused.
+      viability_duration:
+        range: QuantityValue
+        inlined: true
+        description: >-
+          How long the explant stays viable and usable under these
+          conditions, as a numeric value with a unit. An explant cannot be
+          expanded or passaged, so this bounds what can be done with it.
+
+  PrecisionCutTissueSlice:
+    is_a: ExplantSystem
+    description: >-
+      An explant cut from fresh tissue as slices of uniform, reproducible
+      thickness, usually with a vibrating-blade or rotary tissue slicer, so
+      that every slice keeps the tissue's cell types and architecture and
+      many slices can be taken from one organ. Precision-cut lung slices
+      (PCLS) and precision-cut liver, kidney and intestinal slices are
+      examples.
+    aliases:
+      - precision-cut slice
+      - PCTS
+    attributes:
+      slice_thickness:
+        range: QuantityValue
+        inlined: true
+        description: >-
+          The thickness the slices are cut to, as a numeric value with a
+          unit.
+
+  # ==========================================
   # IN SILICO MODELS - Category 3
   # ==========================================
 
   InSilicoModel:
-    is_a: NAMModel
+    is_a: ModelSystem
     description: >-
       Computational models that simulate biological processes without
-      physical biological components.
-    abstract: true
+      physical biological components. Use this class directly for a
+      computational model that none of its subclasses fits, or when the
+      source says only that a method is in silico.
+    comments:
+      - >-
+        Concrete, as CellFreeSystem is, so that a computational model whose
+        kind is not stated, or has no class yet, can be typed as what it is
+        known to be. Prefer a subclass whenever one fits. (namo#55)
     attributes:
       computational_method:
         description: >-
@@ -3603,15 +3725,6 @@ enums:
           individuals: population size, growth rate, abundance, recruitment
           or sex ratio, or the distribution of an outcome across a human
           population.
-
-  ComplexityLevelEnum:
-    permissible_values:
-      LOW:
-        description: Simple, well-defined system with limited variables
-      MODERATE:
-        description: Intermediate complexity with multiple interacting components
-      HIGH:
-        description: Complex system with many variables and emergent properties
 
   ThreeDArchitectureEnum:
     permissible_values:

@@ -7,8 +7,6 @@ description: >-
   albumin production, and bile acid synthesis for pharmaceutical safety assessment
   and drug-drug interaction studies.
 type: "TwoDCellCulture"
-spatial_context: "2D monolayer culture with hepatocyte polarization and bile canaliculi formation"
-complexity_level: "MODERATE"
 cell_types:
   - id: "CL:0000182"
     name: "hepatocyte"

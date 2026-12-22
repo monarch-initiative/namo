@@ -74,7 +74,7 @@ The source of truth is the LinkML schema at `src/namo/schema/namo.yaml`. All oth
 
 1. **LinkML Schema** (`src/namo/schema/namo.yaml`): Defines the ontology structure with classes like:
    - `Dataset`: Top-level container for model systems and studies
-   - `ModelSystem`: Abstract base for different model types (AnimalModel, TwoDCellCulture, Organoid, etc.)
+   - `ModelSystem`: Abstract base for every kind of model system. Its direct children are AnimalModel, ExplantSystem, CellularSystem, MicrophysiologicalSystem, CellFreeSystem and InSilicoModel
    - `Study`: Research investigation with context, perturbations, endpoints
    - `NamedThing`: Base class for identifiable entities
 
@@ -115,7 +115,7 @@ The source of truth is the LinkML schema at `src/namo/schema/namo.yaml`. All oth
 - This separation keeps the schema clean and allows rich annotation of model-disease relationships
 
 ### Adding New Model Types
-When extending NAMModel subclasses:
+When extending ModelSystem subclasses:
 1. Focus on properties intrinsic to the model system itself
 2. Use appropriate ontology references (UBERON for anatomy, CL for cell types, etc.)
 3. Include both technical specifications and biological components

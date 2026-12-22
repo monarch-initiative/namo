@@ -7,8 +7,6 @@ description: >-
   with microvalve-controlled flow for comprehensive drug evaluation
   and toxicity assessment.
 type: "OrganOnChip"
-spatial_context: "Multi-layer microfluidic platform with interconnected organ spheroids"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0002048"
   name: "lung"

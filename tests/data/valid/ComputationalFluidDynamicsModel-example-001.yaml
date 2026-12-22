@@ -12,10 +12,6 @@ description: >-
   of the inhaled vapour under steady-state inhalation, so that species
   differences in anatomy, physiology and breathing could be compared.
 type: "ComputationalFluidDynamicsModel"
-spatial_context: >-
-  Three-dimensional airway geometry from the nose or mouth to the
-  tracheobronchial airways, reconstructed from imaging of each species.
-complexity_level: "HIGH"
 computational_method: "Computational fluid dynamics coupled to a PBPK model"
 prediction_scope: >-
   Airflow and regional acrolein uptake along the airways under nasal and oral

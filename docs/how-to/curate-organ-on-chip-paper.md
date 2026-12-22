@@ -41,7 +41,6 @@ This is an **OrganOnChip** model (not Organoid):
 id: "organchip:zhu_2024"
 name: "Dynamic High-Throughput Multi-Organ Drug Screening Platform"
 type: "OrganOnChip"
-complexity_level: "HIGH"
 ```
 
 ### Required Organ Field
@@ -196,8 +195,6 @@ description: >-
   with microvalve-controlled flow for comprehensive drug evaluation
   and toxicity assessment.
 type: "OrganOnChip"
-spatial_context: "Multi-layer microfluidic platform with interconnected organ spheroids"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0002048"
   name: "lung"
@@ -275,7 +272,7 @@ models:
 
 ### 5. Multi-Organ Considerations
 - **Primary organ**: Use for required `organ_modeled` field
-- **Connected systems**: Document in `spatial_context` and models
+- **Connected systems**: Document in the description, the chip design and `models`
 - **Cross-talk**: Capture organ-organ communication in functional assays
 - **System-level endpoints**: Focus on integrated physiological responses
 

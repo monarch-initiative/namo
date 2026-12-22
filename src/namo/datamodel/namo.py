@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T15:41:02
+# Generation date: 2026-12-22T16:32:04
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -52,7 +52,7 @@
 #   Within each study, you'll find:
 #
 #   ### Model Systems
-#   The core of NAMO is the representation of different [NAM model types](NAMModel.md):
+#   The core of NAMO is the representation of different [kinds of model system](ModelSystem.md):
 #
 #   - **[Organoids](Organoid.md)**: Self-organizing 3D tissue models derived from stem cells that
 #     recapitulate organ-specific architecture and function. Examples include brain organoids for
@@ -77,6 +77,11 @@
 #
 #   - **[Co-Culture Systems](CoCulture.md)**: Multi-cell-type culture systems that model cellular
 #     interactions, tissue interfaces, and organ-level communication pathways.
+#
+#   - **[Explant Systems](ExplantSystem.md)**: Tissue or organs kept alive outside the body with
+#     their native architecture intact, the methods usually called ex vivo, such as
+#     [precision-cut tissue slices](PrecisionCutTissueSlice.md), excised corneas and isolated
+#     organs.
 #
 #   ### Computational Models
 #   NAMO supports various in silico approaches:
@@ -326,11 +331,7 @@ class AnimalModelId(ModelSystemId):
     pass
 
 
-class NAMModelId(ModelSystemId):
-    pass
-
-
-class CellularSystemId(NAMModelId):
+class CellularSystemId(ModelSystemId):
     pass
 
 
@@ -350,7 +351,7 @@ class OrganoidId(ThreeDCellCultureId):
     pass
 
 
-class MicrophysiologicalSystemId(NAMModelId):
+class MicrophysiologicalSystemId(ModelSystemId):
     pass
 
 
@@ -362,7 +363,7 @@ class TissueOnChipId(MicrophysiologicalSystemId):
     pass
 
 
-class CellFreeSystemId(NAMModelId):
+class CellFreeSystemId(ModelSystemId):
     pass
 
 
@@ -382,7 +383,15 @@ class PhysicochemicalAssayId(CellFreeSystemId):
     pass
 
 
-class InSilicoModelId(NAMModelId):
+class ExplantSystemId(ModelSystemId):
+    pass
+
+
+class PrecisionCutTissueSliceId(ExplantSystemId):
+    pass
+
+
+class InSilicoModelId(ModelSystemId):
     pass
 
 
@@ -768,37 +777,11 @@ class AnimalModel(ModelSystem):
 
 
 @dataclass(repr=False)
-class NAMModel(ModelSystem):
-    """
-    A New Approach Methodology (NAM) model, which is a type of model system that does not involve the use of animals.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = NAMO["NAMModel"]
-    class_class_curie: ClassVar[str] = "namo:NAMModel"
-    class_name: ClassVar[str] = "NAMModel"
-    class_model_uri: ClassVar[URIRef] = NAMO.NAMModel
-
-    id: Union[str, NAMModelId] = None
-    spatial_context: Optional[str] = None
-    complexity_level: Optional[Union[str, "ComplexityLevelEnum"]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.spatial_context is not None and not isinstance(self.spatial_context, str):
-            self.spatial_context = str(self.spatial_context)
-
-        if self.complexity_level is not None and not isinstance(self.complexity_level, ComplexityLevelEnum):
-            self.complexity_level = ComplexityLevelEnum(self.complexity_level)
-
-        super().__post_init__(**kwargs)
-        self.type = str(self.class_name)
-
-
-@dataclass(repr=False)
-class CellularSystem(NAMModel):
+class CellularSystem(ModelSystem):
     """
     Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems,
-    and co-cultures.
+    and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what
+    format the cells are grown.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -820,6 +803,11 @@ class CellularSystem(NAMModel):
     culture_conditions: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, CellularSystemId):
+            self.id = CellularSystemId(self.id)
+
         self._normalize_inlined_as_list(slot_name="cell_types", slot_type=Cell, key_name="id", keyed=True)
 
         if not isinstance(self.cell_source, list):
@@ -1000,7 +988,7 @@ class Organoid(ThreeDCellCulture):
 
 
 @dataclass(repr=False)
-class MicrophysiologicalSystem(NAMModel):
+class MicrophysiologicalSystem(ModelSystem):
     """
     Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate
     tissue-level physiology and dynamics.
@@ -1136,7 +1124,7 @@ class TissueOnChip(MicrophysiologicalSystem):
 
 
 @dataclass(repr=False)
-class CellFreeSystem(NAMModel):
+class CellFreeSystem(ModelSystem):
     """
     A test system with no intact cells present during the measurement: a reaction between the test substance and
     defined chemical or biological components, such as synthetic peptides, a purified or recombinant protein, a
@@ -1294,9 +1282,99 @@ class PhysicochemicalAssay(CellFreeSystem):
 
 
 @dataclass(repr=False)
-class InSilicoModel(NAMModel):
+class ExplantSystem(ModelSystem):
     """
-    Computational models that simulate biological processes without physical biological components.
+    Tissue or an organ, or a piece of one, removed from an organism and kept alive outside it with its native
+    architecture intact: its cells stay in the arrangement they had in the body, and were never dissociated and
+    re-assembled. Includes precision-cut tissue slices, excised tissue such as cornea or skin, whole isolated organs,
+    and organs kept by machine perfusion. Includes the methods usually called ex vivo. Use this class directly for an
+    explant that its subclass does not fit, or when the source says only that a method is ex vivo and the system is
+    intact tissue.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["ExplantSystem"]
+    class_class_curie: ClassVar[str] = "namo:ExplantSystem"
+    class_name: ClassVar[str] = "ExplantSystem"
+    class_model_uri: ClassVar[URIRef] = NAMO.ExplantSystem
+
+    id: Union[str, ExplantSystemId] = None
+    donor_tissue_state: Optional[Union[Union[str, "DonorTissueStateEnum"], list[Union[str, "DonorTissueStateEnum"]]]] = empty_list()
+    donor_disease: Optional[Union[dict[Union[str, DiseaseId], Union[dict, "Disease"]], list[Union[dict, "Disease"]]]] = empty_dict()
+    tissue_of_origin: Optional[Union[dict, "GrossAnatomicalStructure"]] = None
+    species: Optional[Union[dict, "OrganismTaxon"]] = None
+    preparation: Optional[str] = None
+    maintenance_conditions: Optional[str] = None
+    viability_duration: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ExplantSystemId):
+            self.id = ExplantSystemId(self.id)
+
+        if not isinstance(self.donor_tissue_state, list):
+            self.donor_tissue_state = [self.donor_tissue_state] if self.donor_tissue_state is not None else []
+        self.donor_tissue_state = [v if isinstance(v, DonorTissueStateEnum) else DonorTissueStateEnum(v) for v in self.donor_tissue_state]
+
+        self._normalize_inlined_as_list(slot_name="donor_disease", slot_type=Disease, key_name="id", keyed=True)
+
+        if self.tissue_of_origin is not None and not isinstance(self.tissue_of_origin, GrossAnatomicalStructure):
+            self.tissue_of_origin = GrossAnatomicalStructure(**as_dict(self.tissue_of_origin))
+
+        if self.species is not None and not isinstance(self.species, OrganismTaxon):
+            self.species = OrganismTaxon(**as_dict(self.species))
+
+        if self.preparation is not None and not isinstance(self.preparation, str):
+            self.preparation = str(self.preparation)
+
+        if self.maintenance_conditions is not None and not isinstance(self.maintenance_conditions, str):
+            self.maintenance_conditions = str(self.maintenance_conditions)
+
+        if self.viability_duration is not None and not isinstance(self.viability_duration, QuantityValue):
+            self.viability_duration = QuantityValue(**as_dict(self.viability_duration))
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class PrecisionCutTissueSlice(ExplantSystem):
+    """
+    An explant cut from fresh tissue as slices of uniform, reproducible thickness, usually with a vibrating-blade or
+    rotary tissue slicer, so that every slice keeps the tissue's cell types and architecture and many slices can be
+    taken from one organ. Precision-cut lung slices (PCLS) and precision-cut liver, kidney and intestinal slices are
+    examples.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["PrecisionCutTissueSlice"]
+    class_class_curie: ClassVar[str] = "namo:PrecisionCutTissueSlice"
+    class_name: ClassVar[str] = "PrecisionCutTissueSlice"
+    class_model_uri: ClassVar[URIRef] = NAMO.PrecisionCutTissueSlice
+
+    id: Union[str, PrecisionCutTissueSliceId] = None
+    slice_thickness: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, PrecisionCutTissueSliceId):
+            self.id = PrecisionCutTissueSliceId(self.id)
+
+        if self.slice_thickness is not None and not isinstance(self.slice_thickness, QuantityValue):
+            self.slice_thickness = QuantityValue(**as_dict(self.slice_thickness))
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class InSilicoModel(ModelSystem):
+    """
+    Computational models that simulate biological processes without physical biological components. Use this class
+    directly for a computational model that none of its subclasses fits, or when the source says only that a method is
+    in silico.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1313,6 +1391,11 @@ class InSilicoModel(NAMModel):
     prediction_scope: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, InSilicoModelId):
+            self.id = InSilicoModelId(self.id)
+
         if self.computational_method is not None and not isinstance(self.computational_method, str):
             self.computational_method = str(self.computational_method)
 
@@ -4104,22 +4187,6 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
         description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
-class ComplexityLevelEnum(EnumDefinitionImpl):
-
-    LOW = PermissibleValue(
-        text="LOW",
-        description="Simple, well-defined system with limited variables")
-    MODERATE = PermissibleValue(
-        text="MODERATE",
-        description="Intermediate complexity with multiple interacting components")
-    HIGH = PermissibleValue(
-        text="HIGH",
-        description="Complex system with many variables and emergent properties")
-
-    _defn = EnumDefinition(
-        name="ComplexityLevelEnum",
-    )
-
 class ThreeDArchitectureEnum(EnumDefinitionImpl):
 
     SPHEROID = PermissibleValue(
@@ -4584,12 +4651,6 @@ slots.animalModel__age_value = Slot(uri=NAMO.age_value, name="animalModel__age_v
 slots.animalModel__environment = Slot(uri=NAMO.environment, name="animalModel__environment", curie=NAMO.curie('environment'),
                    model_uri=NAMO.animalModel__environment, domain=None, range=Optional[Union[dict, EnvironmentalExposure]])
 
-slots.nAMModel__spatial_context = Slot(uri=NAMO.spatial_context, name="nAMModel__spatial_context", curie=NAMO.curie('spatial_context'),
-                   model_uri=NAMO.nAMModel__spatial_context, domain=None, range=Optional[str])
-
-slots.nAMModel__complexity_level = Slot(uri=NAMO.complexity_level, name="nAMModel__complexity_level", curie=NAMO.curie('complexity_level'),
-                   model_uri=NAMO.nAMModel__complexity_level, domain=None, range=Optional[Union[str, "ComplexityLevelEnum"]])
-
 slots.cellularSystem__differentiation_method = Slot(uri=NAMO.differentiation_method, name="cellularSystem__differentiation_method", curie=NAMO.curie('differentiation_method'),
                    model_uri=NAMO.cellularSystem__differentiation_method, domain=None, range=Optional[str])
 
@@ -4664,6 +4725,24 @@ slots.cellFreeSystem__readout_method = Slot(uri=NAMO.readout_method, name="cellF
 
 slots.cellFreeSystem__metabolic_activation_system = Slot(uri=NAMO.metabolic_activation_system, name="cellFreeSystem__metabolic_activation_system", curie=NAMO.curie('metabolic_activation_system'),
                    model_uri=NAMO.cellFreeSystem__metabolic_activation_system, domain=None, range=Optional[str])
+
+slots.explantSystem__tissue_of_origin = Slot(uri=NAMO.tissue_of_origin, name="explantSystem__tissue_of_origin", curie=NAMO.curie('tissue_of_origin'),
+                   model_uri=NAMO.explantSystem__tissue_of_origin, domain=None, range=Optional[Union[dict, GrossAnatomicalStructure]])
+
+slots.explantSystem__species = Slot(uri=NAMO.species, name="explantSystem__species", curie=NAMO.curie('species'),
+                   model_uri=NAMO.explantSystem__species, domain=None, range=Optional[Union[dict, OrganismTaxon]])
+
+slots.explantSystem__preparation = Slot(uri=NAMO.preparation, name="explantSystem__preparation", curie=NAMO.curie('preparation'),
+                   model_uri=NAMO.explantSystem__preparation, domain=None, range=Optional[str])
+
+slots.explantSystem__maintenance_conditions = Slot(uri=NAMO.maintenance_conditions, name="explantSystem__maintenance_conditions", curie=NAMO.curie('maintenance_conditions'),
+                   model_uri=NAMO.explantSystem__maintenance_conditions, domain=None, range=Optional[str])
+
+slots.explantSystem__viability_duration = Slot(uri=NAMO.viability_duration, name="explantSystem__viability_duration", curie=NAMO.curie('viability_duration'),
+                   model_uri=NAMO.explantSystem__viability_duration, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.precisionCutTissueSlice__slice_thickness = Slot(uri=NAMO.slice_thickness, name="precisionCutTissueSlice__slice_thickness", curie=NAMO.curie('slice_thickness'),
+                   model_uri=NAMO.precisionCutTissueSlice__slice_thickness, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.inSilicoModel__computational_method = Slot(uri=NAMO.computational_method, name="inSilicoModel__computational_method", curie=NAMO.curie('computational_method'),
                    model_uri=NAMO.inSilicoModel__computational_method, domain=None, range=Optional[str])

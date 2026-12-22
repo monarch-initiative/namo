@@ -1,0 +1,34 @@
+# A whole isolated organ, the example for using ExplantSystem directly
+# (monarch-initiative/namo#55): an isolated eye is intact tissue kept outside
+# the body, and is not a precision-cut slice. The NAMs registry holds the
+# Isolated Chicken Eye test as an untyped record.
+#
+# Written from the abstract alone, which gives the test's history and not its
+# procedure, so preparation, maintenance_conditions and viability_duration
+# are left out.
+id: "explantsystem:isolated-chicken-eye"
+name: "Isolated Chicken Eye test"
+description: >-
+  An eye irritation test on isolated eyes, developed as an alternative to
+  the Draize eye irritation test in rabbits. Its developers introduced "the
+  use of isolated eyes as an alternative test for the Draize eye irritation
+  test" in the early 1980s; the paper describes the development,
+  performance, validation and application of the Isolated Eye Test and its
+  acceptance by regulatory authorities.
+type: "ExplantSystem"
+tissue_of_origin:
+  id: "UBERON:0000970"  # eye
+  name: "eye"
+species:
+  id: "NCBITaxon:9031"  # chicken
+  name: "Gallus gallus"
+references:
+  - id: "PMID:28192172"
+    title: "The Isolated Chicken Eye test to replace the Draize test in rabbits."
+    authors:
+      - "Prinsen MK"
+      - "Hendriksen CFM"
+      - "Krul CAM"
+      - "Woutersen RA"
+    journal: "Regul Toxicol Pharmacol"
+    year: 2017

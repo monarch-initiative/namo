@@ -78,10 +78,12 @@ Only ICCVAM defines NAMs by the 3Rs as a whole, which is the scope NAMO takes.
 
 ## What this means for NAMO
 
-NAMO's class `NAMModel` is defined as a model system "that does not involve the use of animals", the narrowest reading above. Reduction and Refinement mostly concern methods that still use animals, so a 3Rs scope does not fit that definition. Two questions follow, to be settled in NAMO's issues:
+NAMO had a class, `NAMModel`, defined as a model system "that does not involve the use of animals", the narrowest reading above. Reduction and Refinement mostly concern methods that still use animals, so a 3Rs scope did not fit that definition. The class has been removed ([#140](https://github.com/monarch-initiative/namo/issues/140)). Every kind of model system, an animal model included, now sits directly under `ModelSystem`, and no class says whether a model is a NAM. Tissue taken from an animal and kept alive outside it (`ExplantSystem`) shows why: the same kind of system involves an animal or not depending on where the tissue came from.
+
+That settles one question as far as the schema goes: whether a method is a NAM does not depend on its class. Two questions remain, to be settled in NAMO's issues:
 
 - Does "NAM" in NAMO mean new approach methodology or non-animal method?
-- Should whether a method is a NAM depend on its class (no animals), or on what it contributes (which of the 3Rs it serves)?
+- If whether a method is a NAM depends on what it contributes (which of the 3Rs it serves), where is that recorded?
 
 ## Not covered
 

@@ -18,7 +18,6 @@ description: >-
   histidine did not. The assay as later standardised in OECD Test Guideline
   442C uses the cysteine and lysine peptides.
 type: "PeptideReactivityAssay"
-complexity_level: "LOW"
 test_system_components:
   - "Cysteine-containing synthetic peptide"
   - "Lysine-containing synthetic peptide"

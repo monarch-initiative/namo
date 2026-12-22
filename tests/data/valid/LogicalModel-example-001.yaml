@@ -10,10 +10,6 @@ description: >-
   mimic mono and combination treatments and to propose targets and drug
   candidates for repurposing.
 type: "LogicalModel"
-spatial_context: >-
-  Intracellular signalling and regulatory network of a single cell type; no
-  spatial structure is represented.
-complexity_level: "HIGH"
 computational_method: "Boolean network simulation and perturbation"
 prediction_scope: >-
   Whether the apoptosis, proliferation, matrix degradation, bone erosion and

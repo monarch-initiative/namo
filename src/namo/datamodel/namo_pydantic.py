@@ -142,8 +142,8 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     "Within each study, you'll find:\n"
                     '\n'
                     '### Model Systems\n'
-                    'The core of NAMO is the representation of different [NAM '
-                    'model types](NAMModel.md):\n'
+                    'The core of NAMO is the representation of different [kinds of '
+                    'model system](ModelSystem.md):\n'
                     '\n'
                     '- **[Organoids](Organoid.md)**: Self-organizing 3D tissue '
                     'models derived from stem cells that\n'
@@ -182,6 +182,14 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     'culture systems that model cellular\n'
                     '  interactions, tissue interfaces, and organ-level '
                     'communication pathways.\n'
+                    '\n'
+                    '- **[Explant Systems](ExplantSystem.md)**: Tissue or organs '
+                    'kept alive outside the body with\n'
+                    '  their native architecture intact, the methods usually '
+                    'called ex vivo, such as\n'
+                    '  [precision-cut tissue slices](PrecisionCutTissueSlice.md), '
+                    'excised corneas and isolated\n'
+                    '  organs.\n'
                     '\n'
                     '### Computational Models\n'
                     'NAMO supports various in silico approaches:\n'
@@ -961,21 +969,6 @@ class BiologicalOrganizationLevelEnum(str, Enum):
     """
 
 
-class ComplexityLevelEnum(str, Enum):
-    LOW = "LOW"
-    """
-    Simple, well-defined system with limited variables
-    """
-    MODERATE = "MODERATE"
-    """
-    Intermediate complexity with multiple interacting components
-    """
-    HIGH = "HIGH"
-    """
-    Complex system with many variables and emergent properties
-    """
-
-
 class ThreeDArchitectureEnum(str, Enum):
     SPHEROID = "SPHEROID"
     """
@@ -1339,7 +1332,7 @@ class QAOPCoverageEnum(str, Enum):
 class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    model_systems: Optional[list[Union[ModelSystem,AnimalModel,NAMModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+    model_systems: Optional[list[Union[ModelSystem,AnimalModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,ExplantSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,PrecisionCutTissueSlice,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
@@ -1647,7 +1640,7 @@ class AnimalModel(ModelSystem):
     species: OrganismTaxon = Field(default=..., description="""The species of the animal used in the model system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'SpeciesEnum'}],
-         'domain_of': ['AnimalModel', 'ModelDataSource']} })
+         'domain_of': ['AnimalModel', 'ExplantSystem', 'ModelDataSource']} })
     strain: Optional[OrganismTaxon] = Field(default=None, description="""The specific strain of the animal used in the model system. Deliberately unconstrained beyond the class: LinkML dynamic enums cannot filter by taxonomic rank, so any NCBITaxon-rooted enum would be indistinguishable from SpeciesEnum.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnimalModel']} })
     life_stage: Optional[LifeStage] = Field(default=None, description="""The developmental or life-cycle stage of the animal used in the model system.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
@@ -1667,36 +1660,20 @@ class AnimalModel(ModelSystem):
     type: Literal["AnimalModel"] = Field(default="AnimalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
-class NAMModel(ModelSystem):
+class CellularSystem(ModelSystem):
     """
-    A New Approach Methodology (NAM) model, which is a type of model system that does not involve the use of animals.
+    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what format the cells are grown.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'from_schema': 'https://w3id.org/monarch-initiative/namo',
-         'see_also': ['https://doi.org/10.14573/altex.2507041']})
-
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
-    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
-    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
-    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
-         'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
-         'slot_uri': 'schema:name'} })
-    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
-    type: Literal["NAMModel"] = Field(default="NAMModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
-
-
-class CellularSystem(NAMModel):
-    """
-    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
                       'reporting guideline for cellular assays. This class has not '
-                      'been checked against it.'],
+                      'been checked against it.',
+                      'Concrete, as CellFreeSystem is, so that a cell-based model '
+                      'whose culture format is not stated can be typed as what it is '
+                      'known to be. Prefer a subclass whenever the format can be read '
+                      'from the source. (namo#55)',
+                      'The cells of a cellular system were isolated from their tissue, '
+                      'or derived or expanded in culture. Tissue kept intact outside '
+                      'the body is an ExplantSystem.'],
          'from_schema': 'https://w3id.org/monarch-initiative/namo',
          'see_also': ['https://miaca.sourceforge.net/']})
 
@@ -1706,18 +1683,22 @@ class CellularSystem(NAMModel):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1745,18 +1726,22 @@ class TwoDCellCulture(CellularSystem):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1784,18 +1769,22 @@ class ThreeDCellCulture(CellularSystem):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1823,18 +1812,22 @@ class CoCulture(CellularSystem):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1868,18 +1861,22 @@ class Organoid(ThreeDCellCulture):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
     culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1892,7 +1889,7 @@ class Organoid(ThreeDCellCulture):
     type: Literal["Organoid"] = Field(default="Organoid", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
-class MicrophysiologicalSystem(NAMModel):
+class MicrophysiologicalSystem(ModelSystem):
     """
     Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate tissue-level physiology and dynamics.
     """
@@ -1910,11 +1907,17 @@ class MicrophysiologicalSystem(NAMModel):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1922,8 +1925,6 @@ class MicrophysiologicalSystem(NAMModel):
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -1955,11 +1956,17 @@ class OrganOnChip(MicrophysiologicalSystem):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -1967,8 +1974,6 @@ class OrganOnChip(MicrophysiologicalSystem):
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2002,11 +2007,17 @@ class TissueOnChip(MicrophysiologicalSystem):
          'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
     authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
@@ -2014,8 +2025,6 @@ class TissueOnChip(MicrophysiologicalSystem):
     mechanical_forces: Optional[MechanicalStimulation] = Field(default=None, description="""Mechanical forces applied to the model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     perfusion_system: Optional[str] = Field(default=None, description="""Description of perfusion and flow systems""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
     sensor_integration: Optional[list[IntegratedSensorEnum]] = Field(default=None, description="""Sensors integrated for real-time monitoring""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrophysiologicalSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2028,7 +2037,7 @@ class TissueOnChip(MicrophysiologicalSystem):
     type: Literal["TissueOnChip"] = Field(default="TissueOnChip", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
-class CellFreeSystem(NAMModel):
+class CellFreeSystem(ModelSystem):
     """
     A test system with no intact cells present during the measurement: a reaction between the test substance and defined chemical or biological components, such as synthetic peptides, a purified or recombinant protein, a subcellular fraction, simulated physiological fluids or an artificial membrane. Includes the methods OECD calls in chemico, and biochemical reconstitution assays that have nothing to do with a test guideline. Use this class directly for a cell-free system that none of its subclasses fits, or when the source says only that a method is in chemico. Because there are no cells, there is no metabolism, transport or cellular context unless they are added to the system, so a negative result can mean the system cannot host the mechanism rather than that the mechanism is absent; record this in the record's limitations.
     """
@@ -2050,8 +2059,6 @@ class CellFreeSystem(NAMModel):
     reaction_conditions: Optional[str] = Field(default=None, description="""Conditions under which the test substance meets the system, such as buffer, pH, temperature, test substance concentration, solvent and incubation time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     readout_method: Optional[str] = Field(default=None, description="""How the result is measured, e.g. HPLC-UV quantification of the remaining peptide, fluorescence of an enzyme product, or LC-MS of the acceptor compartment. Free text for now; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     metabolic_activation_system: Optional[str] = Field(default=None, description="""Exogenous metabolic activation added to the system, such as liver S9 fraction or a peroxidase. Leave empty if there is none. Without one, a cell-free system cannot detect substances that act only after bioactivation, such as pro-haptens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2075,8 +2082,6 @@ class BiochemicalAssay(CellFreeSystem):
     reaction_conditions: Optional[str] = Field(default=None, description="""Conditions under which the test substance meets the system, such as buffer, pH, temperature, test substance concentration, solvent and incubation time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     readout_method: Optional[str] = Field(default=None, description="""How the result is measured, e.g. HPLC-UV quantification of the remaining peptide, fluorescence of an enzyme product, or LC-MS of the acceptor compartment. Free text for now; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     metabolic_activation_system: Optional[str] = Field(default=None, description="""Exogenous metabolic activation added to the system, such as liver S9 fraction or a peroxidase. Leave empty if there is none. Without one, a cell-free system cannot detect substances that act only after bioactivation, such as pro-haptens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2100,8 +2105,6 @@ class PeptideReactivityAssay(BiochemicalAssay):
     reaction_conditions: Optional[str] = Field(default=None, description="""Conditions under which the test substance meets the system, such as buffer, pH, temperature, test substance concentration, solvent and incubation time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     readout_method: Optional[str] = Field(default=None, description="""How the result is measured, e.g. HPLC-UV quantification of the remaining peptide, fluorescence of an enzyme product, or LC-MS of the acceptor compartment. Free text for now; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     metabolic_activation_system: Optional[str] = Field(default=None, description="""Exogenous metabolic activation added to the system, such as liver S9 fraction or a peroxidase. Leave empty if there is none. Without one, a cell-free system cannot detect substances that act only after bioactivation, such as pro-haptens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2125,8 +2128,6 @@ class SimulatedFluidSystem(CellFreeSystem):
     reaction_conditions: Optional[str] = Field(default=None, description="""Conditions under which the test substance meets the system, such as buffer, pH, temperature, test substance concentration, solvent and incubation time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     readout_method: Optional[str] = Field(default=None, description="""How the result is measured, e.g. HPLC-UV quantification of the remaining peptide, fluorescence of an enzyme product, or LC-MS of the acceptor compartment. Free text for now; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     metabolic_activation_system: Optional[str] = Field(default=None, description="""Exogenous metabolic activation added to the system, such as liver S9 fraction or a peroxidase. Leave empty if there is none. Without one, a cell-free system cannot detect substances that act only after bioactivation, such as pro-haptens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2150,8 +2151,6 @@ class PhysicochemicalAssay(CellFreeSystem):
     reaction_conditions: Optional[str] = Field(default=None, description="""Conditions under which the test substance meets the system, such as buffer, pH, temperature, test substance concentration, solvent and incubation time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     readout_method: Optional[str] = Field(default=None, description="""How the result is measured, e.g. HPLC-UV quantification of the remaining peptide, fluorescence of an enzyme product, or LC-MS of the acceptor compartment. Free text for now; a structured representation of what a model measures is being worked out in namo#59.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
     metabolic_activation_system: Optional[str] = Field(default=None, description="""Exogenous metabolic activation added to the system, such as liver S9 fraction or a peroxidase. Leave empty if there is none. Without one, a cell-free system cannot detect substances that act only after bioactivation, such as pro-haptens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellFreeSystem']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2164,19 +2163,134 @@ class PhysicochemicalAssay(CellFreeSystem):
     type: Literal["PhysicochemicalAssay"] = Field(default="PhysicochemicalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
-class InSilicoModel(NAMModel):
+class ExplantSystem(ModelSystem):
     """
-    Computational models that simulate biological processes without physical biological components.
+    Tissue or an organ, or a piece of one, removed from an organism and kept alive outside it with its native architecture intact: its cells stay in the arrangement they had in the body, and were never dissociated and re-assembled. Includes precision-cut tissue slices, excised tissue such as cornea or skin, whole isolated organs, and organs kept by machine perfusion. Includes the methods usually called ex vivo. Use this class directly for an explant that its subclass does not fit, or when the source says only that a method is ex vivo and the system is intact tissue.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True, 'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'aliases': ['ex vivo system',
+                     'ex vivo model',
+                     'tissue explant',
+                     'organ culture'],
+         'comments': ['Named for what the system is made of, as CellularSystem and '
+                      'CellFreeSystem are, rather than for the method kind. What '
+                      'separates an explant from a cellular system is that the '
+                      "tissue's own architecture is kept. Cells isolated from tissue "
+                      'and then cultured are a CellularSystem, however fresh the '
+                      'tissue, and so are cells that grow out of an explant onto a '
+                      'culture surface.',
+                      'A source\'s filing a method under "ex vivo" does not decide its '
+                      'class. An organoid grown from tissue-derived stem cells is an '
+                      'Organoid, and whole blood or blood cells cultured as they were '
+                      'drawn are a CellularSystem, although both are often called ex '
+                      'vivo. An explant held on a microfluidic device is a '
+                      'MicrophysiologicalSystem. A decellularized tissue scaffold has '
+                      'no living tissue and is not an explant: it is the matrix of '
+                      'whatever culture is seeded onto it.',
+                      'An explant has no cell_source. None of its cells were isolated, '
+                      'expanded, reprogrammed or immortalized, which is all '
+                      'CellSourceEnum describes; the tissue itself was taken. Where it '
+                      'was taken from is in tissue_of_origin and species, and whether '
+                      'it was healthy in donor_tissue_state and donor_disease.',
+                      'Whether an explant involves the use of an animal depends on '
+                      'where the tissue came from: an animal killed for the purpose, '
+                      'an animal slaughtered for food, as in the isolated chicken eye '
+                      'and bovine cornea tests of OECD Test Guidelines 438 and 437, or '
+                      'human tissue from surgery or donation. species and preparation '
+                      'record that; the class does not.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'related_mappings': ['BAO:0000221', 'NCIT:C16941', 'NCIT:C70676']})
+
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'DiseaseEnum'}],
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    tissue_of_origin: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The tissue or organ the explant is, as an UBERON term: lung for a precision-cut lung slice, cornea for an excised cornea. It is the tissue itself, not something the explant is built to resemble, which is why this is not organ_modeled.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'AnatomicalStructureEnum'}],
+         'domain_of': ['ExplantSystem']} })
+    species: Optional[OrganismTaxon] = Field(default=None, description="""The species the tissue was taken from.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'SpeciesEnum'}],
+         'domain_of': ['AnimalModel', 'ExplantSystem', 'ModelDataSource']} })
+    preparation: Optional[str] = Field(default=None, description="""How the tissue was obtained and prepared: where it came from, such as surgical resection, organ donation, an abattoir or an animal killed for the purpose, and what was done to it, such as dissection, slicing or cannulation for perfusion.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    maintenance_conditions: Optional[str] = Field(default=None, description="""How the explant is kept alive: medium or perfusate, temperature, oxygenation, and whether it is submerged, at an air-liquid interface or perfused.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    viability_duration: Optional[QuantityValue] = Field(default=None, description="""How long the explant stays viable and usable under these conditions, as a numeric value with a unit. An explant cannot be expanded or passaged, so this bounds what can be done with it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["ExplantSystem"] = Field(default="ExplantSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class PrecisionCutTissueSlice(ExplantSystem):
+    """
+    An explant cut from fresh tissue as slices of uniform, reproducible thickness, usually with a vibrating-blade or rotary tissue slicer, so that every slice keeps the tissue's cell types and architecture and many slices can be taken from one organ. Precision-cut lung slices (PCLS) and precision-cut liver, kidney and intestinal slices are examples.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'aliases': ['precision-cut slice', 'PCTS'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    slice_thickness: Optional[QuantityValue] = Field(default=None, description="""The thickness the slices are cut to, as a numeric value with a unit.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrecisionCutTissueSlice']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'DiseaseEnum'}],
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    tissue_of_origin: Optional[GrossAnatomicalStructure] = Field(default=None, description="""The tissue or organ the explant is, as an UBERON term: lung for a precision-cut lung slice, cornea for an excised cornea. It is the tissue itself, not something the explant is built to resemble, which is why this is not organ_modeled.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'AnatomicalStructureEnum'}],
+         'domain_of': ['ExplantSystem']} })
+    species: Optional[OrganismTaxon] = Field(default=None, description="""The species the tissue was taken from.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'SpeciesEnum'}],
+         'domain_of': ['AnimalModel', 'ExplantSystem', 'ModelDataSource']} })
+    preparation: Optional[str] = Field(default=None, description="""How the tissue was obtained and prepared: where it came from, such as surgical resection, organ donation, an abattoir or an animal killed for the purpose, and what was done to it, such as dissection, slicing or cannulation for perfusion.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    maintenance_conditions: Optional[str] = Field(default=None, description="""How the explant is kept alive: medium or perfusate, temperature, oxygenation, and whether it is submerged, at an air-liquid interface or perfused.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    viability_duration: Optional[QuantityValue] = Field(default=None, description="""How long the explant stays viable and usable under these conditions, as a numeric value with a unit. An explant cannot be expanded or passaged, so this bounds what can be done with it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ExplantSystem']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["PrecisionCutTissueSlice"] = Field(default="PrecisionCutTissueSlice", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class InSilicoModel(ModelSystem):
+    """
+    Computational models that simulate biological processes without physical biological components. Use this class directly for a computational model that none of its subclasses fits, or when the source says only that a method is in silico.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Concrete, as CellFreeSystem is, so that a computational model '
+                      'whose kind is not stated, or has no class yet, can be typed as '
+                      'what it is known to be. Prefer a subclass whenever one fits. '
+                      '(namo#55)'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
     computational_method: Optional[str] = Field(default=None, description="""Primary computational method or algorithm used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     software_platform: Optional[str] = Field(default=None, description="""Software platform or programming language used""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2268,8 +2382,6 @@ class QSARModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2297,8 +2409,6 @@ class MolecularModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2409,8 +2519,6 @@ class PBPKModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2487,8 +2595,6 @@ class DigitalTwin(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2517,8 +2623,6 @@ class MLModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2552,8 +2656,6 @@ class KineticModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2613,8 +2715,6 @@ class LogicalModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2687,8 +2787,6 @@ class AgentBasedModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2750,8 +2848,6 @@ class BiomechanicalModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2853,8 +2949,6 @@ class RuleBasedModel(KineticModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2896,8 +2990,6 @@ class BayesianNetworkModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2924,8 +3016,6 @@ class ComputationalFluidDynamicsModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2952,8 +3042,6 @@ class CompartmentalPKModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -2983,8 +3071,6 @@ class MetabolicModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -3092,8 +3178,6 @@ class QuantitativeKERModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -3333,8 +3417,6 @@ class QuantitativeAOPModel(InSilicoModel):
     validation_datasets: Optional[list[str]] = Field(default=None, description="""Datasets used for model training and validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     data_sources: Optional[list[ModelDataSource]] = Field(default=None, description="""The model systems whose data this model is built on, evaluated against or takes as input, one entry per source and role. Where validation_datasets names a dataset in free text, this names the model system that produced the data, by the id of its own record, with what was measured in it. It is on InSilicoModel because the question is general: a PBPK model's parameters, a QSAR model's training set and a quantitative AOP's measurements all come from named systems.""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
     prediction_scope: Optional[str] = Field(default=None, description="""Scope and limitations of model predictions""", json_schema_extra = { "linkml_meta": {'domain_of': ['InSilicoModel']} })
-    spatial_context: Optional[str] = Field(default=None, description="""Description of spatial organization and context captured by the model""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
-    complexity_level: Optional[ComplexityLevelEnum] = Field(default=None, description="""Level of biological complexity represented (subcellular, cellular, tissue, organ, system)""", json_schema_extra = { "linkml_meta": {'domain_of': ['NAMModel']} })
     models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
@@ -3708,11 +3790,17 @@ class CellPopulation(ConfiguredBaseModel):
          'domain_of': ['CellPopulation', 'CellRatio', 'CellTypeProportion']} })
     cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
     cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
-    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
     donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'DiseaseEnum'}],
-         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
 
 
 class CellRatio(ConfiguredBaseModel):
@@ -3742,7 +3830,7 @@ class ModelDataSource(ConfiguredBaseModel):
     species: Optional[OrganismTaxon] = Field(default=None, description="""The species the data were measured in.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
                        'obligation_level': 'REQUIRED',
                        'range': 'SpeciesEnum'}],
-         'domain_of': ['AnimalModel', 'ModelDataSource']} })
+         'domain_of': ['AnimalModel', 'ExplantSystem', 'ModelDataSource']} })
     population_stratum: Optional[str] = Field(default=None, description="""The part of the population the data were measured in, where the in silico model treats it separately, such as one sex or one life stage.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
     substances_tested: Optional[list[str]] = Field(default=None, description="""The chemicals or other stressors the data cover, by name, or a description of the set where it is too large to list.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelDataSource']} })
 
@@ -4568,7 +4656,6 @@ NamedThing.model_rebuild()
 Study.model_rebuild()
 ModelSystem.model_rebuild()
 AnimalModel.model_rebuild()
-NAMModel.model_rebuild()
 CellularSystem.model_rebuild()
 TwoDCellCulture.model_rebuild()
 ThreeDCellCulture.model_rebuild()
@@ -4582,6 +4669,8 @@ BiochemicalAssay.model_rebuild()
 PeptideReactivityAssay.model_rebuild()
 SimulatedFluidSystem.model_rebuild()
 PhysicochemicalAssay.model_rebuild()
+ExplantSystem.model_rebuild()
+PrecisionCutTissueSlice.model_rebuild()
 InSilicoModel.model_rebuild()
 QSARModel.model_rebuild()
 MolecularModel.model_rebuild()

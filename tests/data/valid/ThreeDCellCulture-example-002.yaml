@@ -25,8 +25,6 @@ description: >-
   microenvironment for drug testing. The fibroblasts appear to form a dense
   inner core, with the tumour cells adhering to the outside.
 type: "ThreeDCellCulture"
-spatial_context: "3D tumor microenvironment with hypoxic core and proliferative outer layers"
-complexity_level: "MODERATE"
 three_d_architecture: "SPHEROID"
 matrix_composition: "Self-assembled cell aggregates in ultra-low attachment conditions"
 size_range: "200-500 micrometers diameter"

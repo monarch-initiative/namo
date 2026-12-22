@@ -1,0 +1,49 @@
+# A precision-cut lung slice, the example for PrecisionCutTissueSlice
+# (monarch-initiative/namo#55). The NAMs registry holds mouse precision-cut
+# lung slices as an untyped record because NAMO had no class for intact
+# tissue kept outside the body.
+#
+# Written from the abstract alone. The abstract does not give the slice
+# thickness, the slicer or the mouse strain, so slice_thickness and
+# preparation are left out; the full text would supply them.
+#
+# There is no cell_source: the tissue was taken whole, and none of its cells
+# were isolated or expanded.
+id: "precisioncuttissueslice:mouse-lung-li-2020"
+name: "Mouse precision-cut lung slices kept contractile in insulin-supplemented medium"
+description: >-
+  Precision-cut lung slices from mouse, used to measure small airway
+  contraction. Such measurements are usually limited to exposures of minutes
+  to hours; with an insulin-supplemented culture medium the authors "prolong
+  the small airway contractility in mouse PCLS for up to two weeks". The
+  medium gave no added benefit for cell viability or airway structure over
+  conventional medium, but protected airway smooth muscle against loss of
+  smooth muscle myosin heavy chain expression. The authors use it to model
+  IL-13-induced airway hyper-responsiveness.
+type: "PrecisionCutTissueSlice"
+tissue_of_origin:
+  id: "UBERON:0002048"  # lung
+  name: "lung"
+species:
+  id: "NCBITaxon:10090"  # mouse
+  name: "Mus musculus"
+maintenance_conditions: "Insulin-supplemented culture medium"
+viability_duration:
+  # Two weeks is how long small airway contractility was kept, which is what
+  # this model is used for.
+  has_numeric_value: 2.0
+  has_unit: "UO:0000034"  # week
+references:
+  - id: "PMID:32296115"
+    title: "Preserving Airway Smooth Muscle Contraction in Precision-Cut Lung Slices."
+    authors:
+      - "Li G"
+      - "Cohen JA"
+      - "Martines C"
+      - "Ram-Mohan S"
+      - "Brain JD"
+      - "Krishnan R"
+      - "Ai X"
+      - "Bai Y"
+    journal: "Sci Rep"
+    year: 2020
