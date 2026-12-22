@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T14:39:03
+# Generation date: 2026-12-22T14:55:35
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -4071,18 +4071,15 @@ class DonorTissueStateEnum(EnumDefinitionImpl):
 class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
     """
     Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow
-    the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with three
-    levels added that models distinguish and key events do not: SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two
+    levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
     """
     MOLECULAR = PermissibleValue(
         text="MOLECULAR",
-        description="""Molecules and their interactions, considered apart from any cell: a chemical binding or reacting with a protein, peptide or nucleic acid, or the activity of an isolated enzyme or receptor.""")
-    SUBCELLULAR = PermissibleValue(
-        text="SUBCELLULAR",
-        description="""Structures and processes within a cell: organelles, compartments, and signalling or metabolic pathways in their cellular location.""")
+        description="""Molecules and their interactions, described without regard to the cell they occur in: a chemical binding or reacting with a protein, peptide or nucleic acid, the activity of an enzyme or receptor, or the expression of a gene.""")
     CELLULAR = PermissibleValue(
         text="CELLULAR",
-        description="Individual cell level - single cell behavior and properties")
+        description="""A cell, or cells of one type: the state or behaviour of cells, such as proliferation, differentiation or death, or a process inside the cell, such as mitochondrial function, ion flux or a signalling pathway's activity.""")
     CELLULAR_NEIGHBORHOOD = PermissibleValue(
         text="CELLULAR_NEIGHBORHOOD",
         description="Cell-cell interactions and local microenvironments")
@@ -4104,7 +4101,7 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="BiologicalOrganizationLevelEnum",
-        description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with three levels added that models distinguish and key events do not: SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
+        description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
 class ComplexityLevelEnum(EnumDefinitionImpl):

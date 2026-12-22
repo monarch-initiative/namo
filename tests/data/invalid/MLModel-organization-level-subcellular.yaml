@@ -1,0 +1,8 @@
+# Invalid: BiologicalOrganizationLevelEnum has no SUBCELLULAR. A location
+# within a cell is not a level of organization. An interaction between
+# molecules is MOLECULAR, and a process inside a cell is CELLULAR.
+id: "namo:example/mlmodel-organization-level-subcellular"
+name: "ML model with the removed organization level SUBCELLULAR"
+type: "MLModel"
+models:
+  - biological_organization_level: "SUBCELLULAR"
