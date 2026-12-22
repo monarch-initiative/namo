@@ -67,17 +67,29 @@ Learn to curate organ-on-chip and microphysiological system papers with focus on
 ## Model Type Decision Tree
 
 ```
-Is it a microfluidic device?
-├─ Yes: Use OrganOnChip or TissueOnChip guide
-│   ├─ Focus on organ physiology → OrganOnChip
-│   └─ Focus on tissue function → TissueOnChip
-└─ No: Is it self-organizing from stem cells?
-    ├─ Yes: Use Organoid guide
-    └─ No: Consider other NAM model types
-        ├─ 3D cell culture without microfluidics → ThreeDCellCulture
-        ├─ Computational model → MLModel, QSARModel, etc.
-        └─ Animal model → AnimalModel
+Is it intact tissue or an organ kept alive outside the body,
+with its cells never dissociated? (Often called ex vivo.)
+├─ Yes: an explant, whether or not it is kept on a microfluidic device
+│   ├─ Cut as slices of uniform thickness → PrecisionCutTissueSlice
+│   └─ Anything else (excised cornea, isolated organ) → ExplantSystem
+└─ No: Is it built from cells in a microfluidic device?
+    ├─ Yes: Use OrganOnChip or TissueOnChip guide
+    │   ├─ Focus on organ physiology → OrganOnChip
+    │   └─ Focus on tissue function → TissueOnChip
+    └─ No: Is it self-organizing from stem cells?
+        ├─ Yes: Use Organoid guide
+        └─ No: Consider the other classes
+            ├─ 3D cell culture without microfluidics → ThreeDCellCulture
+            ├─ Cell culture, format not stated → CellularSystem
+            ├─ No intact cells (in chemico) → CellFreeSystem or a subclass
+            ├─ Computational model → MLModel, QSARModel, etc.;
+            │   InSilicoModel if no subclass fits
+            └─ Animal model → AnimalModel
 ```
+
+A source's "ex vivo" label does not decide the class. An organoid grown from
+tissue-derived stem cells is an `Organoid`, and cells isolated from tissue and
+then cultured are a `CellularSystem`.
 
 ## Schema Classes Summary
 
@@ -88,13 +100,12 @@ Is it a microfluidic device?
 | `TissueOnChip` | No | Microfluidic, tissue function | `anatomical_structure_modeled`, `microfluidic_design` |
 | `MicrophysiologicalSystem` | **Yes** | Use concrete subclasses above | N/A |
 | `ThreeDCellCulture` | No | 3D without microfluidics | `three_d_architecture` |
+| `ExplantSystem` | No | Intact tissue or organ kept outside the body | None beyond `id` and `name`; give `tissue_of_origin` and `species` |
+| `PrecisionCutTissueSlice` | No | Explant cut as uniform slices | As `ExplantSystem`; give `slice_thickness` |
+| `CellularSystem` | No | Use directly only when the culture format is not stated | None beyond `id` and `name` |
+| `InSilicoModel` | No | Use directly only when no subclass fits | None beyond `id` and `name` |
 
 ## Common Enum Values
-
-### Complexity Levels
-- `LOW`: Simple, single-parameter models
-- `MODERATE`: Multi-parameter with some interactions  
-- `HIGH`: Complex, multi-system interactions
 
 ### Architecture Types  
 - **Microfluidic**: `SINGLE_CHANNEL`, `MULTI_CHANNEL`, `LAYERED`
