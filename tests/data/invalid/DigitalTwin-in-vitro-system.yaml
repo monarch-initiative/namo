@@ -26,11 +26,6 @@ description: >-
   system. The same parameters informed a separate whole-body PBPK model used
   to predict fetal exposure in pregnant women.
 type: "DigitalTwin"
-spatial_context: >-
-  The chambers, channels and reservoirs of the gut, liver and placenta
-  chips, each represented as a well-mixed compartment; the placenta chip has
-  maternal and fetal sides.
-complexity_level: "MODERATE"
 computational_method: >-
   Ordinary differential equation compartmental model of the chip
   architecture, with parameters estimated by weighted least-squares fitting

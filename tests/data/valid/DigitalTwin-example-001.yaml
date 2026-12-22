@@ -16,10 +16,6 @@ description: >-
   feasibility study of 5 patients in which the predicted sites were ablated
   without prior electrical mapping.
 type: "DigitalTwin"
-spatial_context: >-
-  The ventricles of one patient, reconstructed from that patient's MRI, with
-  scar, gray zone and non-injured myocardium as separate regions.
-complexity_level: "HIGH"
 computational_method: >-
   Monodomain simulation of cardiac electrical activity on a patient-specific
   finite element mesh, with an ionic model of the human ventricular action

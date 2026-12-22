@@ -7,8 +7,6 @@ description: >-
   drug targets with minimal side effects. Used for systematic identification
   of anti-cancer therapeutic targets and metabolic biomarkers.
 type: "MetabolicModel"
-spatial_context: "Cellular metabolic network with flux distributions and pathway interactions"
-complexity_level: "HIGH"
 references:
   - id: "doi:10.1186/1752-0509-5-S1-S11"
     title: "Two-stage flux balance analysis of metabolic networks for drug target identification"

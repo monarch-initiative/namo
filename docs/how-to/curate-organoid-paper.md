@@ -56,7 +56,6 @@ type: "Organoid"
 
 #### Biological Context
 ```yaml
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000160"  # intestine
   name: "intestine"
@@ -172,7 +171,6 @@ structured_concordance:
 A key innovation of this study: *"Extensive cost-reduction strategies including collagen gel matrix and conditioned medium use"*
 
 ```yaml
-spatial_context: "3D intestinal epithelial architecture with cost-reduced culture matrix"
 special_features:
   - "Cost-reduced culture using collagen gel instead of Matrigel"
   - "L-WRNH conditioned medium to replace expensive growth factors"
@@ -205,8 +203,6 @@ description: >-
   screening. Features collagen gel matrix and conditioned medium to
   reduce culture costs while maintaining physiological relevance.
 type: "Organoid"
-spatial_context: "3D intestinal epithelial architecture with cost-reduced culture matrix"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000160"
   name: "intestine"

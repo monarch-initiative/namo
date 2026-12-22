@@ -1,0 +1,6 @@
+# Invalid: complexity_level is no longer a slot. It was a curator's judgment
+# with no stated criteria, and repeated what other slots hold.
+id: "namo:example/computationalfluiddynamicsmodel-complexity-level"
+name: "CFD model with the removed slot complexity_level"
+type: "ComputationalFluidDynamicsModel"
+complexity_level: "HIGH"

@@ -9,8 +9,6 @@ type: "TissueOnChip"
 cell_source:
   - PRIMARY
 cell_source_description: "Primary human intestinal epithelial cells and immune cells"
-spatial_context: "3D intestinal villus-like architecture with apical-basal polarity and tight junctions"
-complexity_level: "HIGH"
 anatomical_structure_modeled:
   id: "UBERON:0001555"
   name: "digestive tract"

@@ -1,0 +1,7 @@
+# Invalid: an explant has no cell_source. The tissue was taken whole, and
+# none of its cells were isolated, expanded, reprogrammed or immortalized.
+id: "namo:example/precisioncuttissueslice-cell-source"
+name: "Precision-cut slice given a cell source"
+type: "PrecisionCutTissueSlice"
+cell_source:
+  - "PRIMARY"

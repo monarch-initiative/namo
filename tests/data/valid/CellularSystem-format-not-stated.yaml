@@ -1,0 +1,16 @@
+# The example for using CellularSystem directly (monarch-initiative/namo#55):
+# a cell-based model whose source does not say in what format the cells are
+# grown. It is illustrative, not taken from a publication. Before this class
+# was concrete, such a record could take no class at all.
+id: "cellularsystem:format-not-stated"
+name: "Primary human hepatocyte culture, format not stated"
+description: >-
+  A culture of primary human hepatocytes described by its source only as an
+  in vitro hepatocyte model, with no statement of whether the cells are grown
+  as a monolayer, a sandwich culture or spheroids.
+type: "CellularSystem"
+cell_source:
+  - "PRIMARY"
+cell_types:
+  - id: "CL:0000182"  # hepatocyte
+    name: "hepatocyte"

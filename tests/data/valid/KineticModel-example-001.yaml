@@ -11,10 +11,6 @@ description: >-
   hypoparathyroidism, hyperparathyroidism, renal insufficiency, daily
   PTH 1-34 administration and RANKL inhibition.
 type: "KineticModel"
-spatial_context: >-
-  Whole-body calcium and phosphate balance coupled to bone remodeling; no
-  spatial structure is represented.
-complexity_level: "HIGH"
 computational_method: "Physiologically based mathematical model"
 prediction_scope: >-
   Plasma PTH, calcitriol, calcium and phosphate, and bone-remodeling markers

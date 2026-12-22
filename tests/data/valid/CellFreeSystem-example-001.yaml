@@ -19,7 +19,6 @@ description: >-
   effect and a direct explanation for dominant inheritance of a heterozygous
   variant.
 type: "CellFreeSystem"
-complexity_level: "MODERATE"
 test_system_components:
   - "Purified wild-type or variant VAMP2"
   - "Partner SNARE proteins (syntaxin-1, SNAP-25)"

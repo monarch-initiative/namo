@@ -7,8 +7,6 @@ description: >-
   ratios of cell types and demonstrates synaptic activity for mechanistic
   neurotoxicity studies.
 type: "CoCulture"
-spatial_context: "2D co-culture with neuron-astrocyte cellular interactions and communication"
-complexity_level: "MODERATE"
 coculture_configuration: "DIRECT_CONTACT"
 cell_ratios:
   - cell_type:

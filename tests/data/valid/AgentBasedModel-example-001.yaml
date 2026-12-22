@@ -11,10 +11,6 @@ description: >-
   as altered fibroblast or satellite stem cell behaviour, influence
   regeneration in healthy and mdx mouse muscle.
 type: "AgentBasedModel"
-spatial_context: >-
-  Injured skeletal muscle in which individual cells interact; recovery is
-  measured as muscle cross-sectional area.
-complexity_level: "HIGH"
 computational_method: "Agent-based simulation"
 prediction_scope: >-
   Satellite stem cell counts and recovery of muscle cross-sectional area over

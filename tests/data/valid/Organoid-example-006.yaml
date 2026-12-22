@@ -8,8 +8,6 @@ description: >-
   organoid intelligence research, and screening environmental chemicals for
   neurodevelopmental effects.
 type: "Organoid"
-spatial_context: "3D brain tissue architecture with cortical layering and neural networks"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000955"
   name: "brain"

@@ -1,0 +1,10 @@
+# The example for using InSilicoModel directly (monarch-initiative/namo#55):
+# a computational model whose source says only that the method is in silico.
+# It is illustrative, not taken from a publication.
+id: "insilicomodel:kind-not-stated"
+name: "In silico skin sensitisation prediction, kind of model not stated"
+description: >-
+  A computational method listed in a catalogue of non-animal methods as an in
+  silico prediction of skin sensitisation, with no statement of what kind of
+  model it is.
+type: "InSilicoModel"

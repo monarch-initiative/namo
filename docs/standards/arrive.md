@@ -41,7 +41,7 @@ ValidationStudy:
   attributes:
     animal_comparison:
       animal_model: AnimalModel
-      nam_model: NAMModel
+      nam_model: ModelSystem
       concordance_metrics:
         phenotypic: percentage
         molecular: percentage
@@ -97,7 +97,7 @@ comparative_study:
 ```yaml
 three_rs_assessment:
   replacement:
-    nam_type: NAMModel reference
+    nam_type: ModelSystem reference
     replacement_scope: partial/full
 
   refinement:

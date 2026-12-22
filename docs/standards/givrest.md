@@ -204,6 +204,6 @@ GIVReST principles apply to all NAM types:
 ## Related NAMO Classes
 
 - [Study](../elements/Study.md)
-- [NAMModel](../elements/NAMModel.md)
+- [ModelSystem](../elements/ModelSystem.md)
 - [CellularSystem](../elements/CellularSystem.md)
 - [ExperimentalConditions](../elements/ExperimentalConditions.md)

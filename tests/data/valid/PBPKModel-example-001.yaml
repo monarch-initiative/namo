@@ -6,8 +6,6 @@ description: >-
   The model predicts plasma concentrations and hepatotoxicity risk following 
   oral administration across different dosing regimens.
 type: "PBPKModel"
-spatial_context: "Whole-body physiological representation with organ-specific kinetics"
-complexity_level: "HIGH"
 computational_method: "Ordinary differential equations with physiological parameters"
 software_platform: "MATLAB with SimBiology toolbox"
 validation_datasets:

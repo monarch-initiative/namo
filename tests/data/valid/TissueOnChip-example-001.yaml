@@ -6,8 +6,6 @@ description: >-
   The model features physiological shear stress, tight junction formation, and 
   selective permeability for drug transport studies.
 type: "TissueOnChip"
-spatial_context: "3D tissue architecture with vascular and neural compartments separated by BBB"
-complexity_level: "HIGH"
 anatomical_structure_modeled:
   id: "UBERON:0000120"
   name: "blood-brain barrier"

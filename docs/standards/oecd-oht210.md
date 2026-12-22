@@ -39,7 +39,7 @@ Study:
 | OHT210 Element | NAMO Mapping | Purpose |
 |----------------|--------------|---------|
 | Test chemical | `perturbations.chemical` | Substance identity |
-| Test system | `NAMModel` type | Model description |
+| Test system | `ModelSystem` type | Model description |
 | Endpoint | `Study.endpoints` | Measured outcome |
 | Prediction model | `MLModel` | QSAR/AI component |
 | Applicability domain | `prediction_scope` | Model limitations |
@@ -60,5 +60,5 @@ OECD-relevant toxicity endpoints in NAMO:
 ## Related NAMO Classes
 
 - [Study](../elements/Study.md)
-- [NAMModel](../elements/NAMModel.md)
+- [ModelSystem](../elements/ModelSystem.md)
 - [InSilicoModel](../elements/InSilicoModel.md)

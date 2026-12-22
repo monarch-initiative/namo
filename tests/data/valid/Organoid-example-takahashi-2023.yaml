@@ -7,8 +7,6 @@ description: >-
   reduce culture costs while maintaining physiological relevance for
   drug absorption and metabolism studies.
 type: "Organoid"
-spatial_context: "3D intestinal epithelial architecture with cost-reduced culture matrix"
-complexity_level: "HIGH"
 organ_modeled:
   id: "UBERON:0000160"
   name: "intestine"

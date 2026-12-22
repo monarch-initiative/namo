@@ -6,8 +6,6 @@ description: >-
   signaling between cell types and enables investigation of fibrosis mechanisms
   and potential therapeutic interventions.
 type: "CoCulture"
-spatial_context: "Hepatocytes and stellate cells in defined spatial arrangement with paracrine interactions"
-complexity_level: "MODERATE"
 cell_types:
   - id: "CL:0000182"
     name: "hepatocyte"
