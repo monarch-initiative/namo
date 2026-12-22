@@ -6,7 +6,6 @@ description: >-
   human astrocytes. The astrocytes support neuronal maturation and synapse
   formation, which the neurons reach slowly or not at all when cultured alone.
 type: "CoCulture"
-biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 complexity_level: "MODERATE"
 coculture_configuration: "DIRECT_CONTACT"
 cell_types:

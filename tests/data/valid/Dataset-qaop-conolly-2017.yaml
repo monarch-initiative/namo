@@ -135,6 +135,10 @@ model_systems:
       shows how a toxic equivalence calculation lets it predict the effects
       of a second, untested aromatase inhibitor, iprodione.
     type: "QuantitativeAOPModel"
+    models:
+      # The outcome predicted is a population trajectory. No BiologicalSystem record is named
+      # for it here.
+      - biological_organization_level: "POPULATION"
     aop: "aop:25"
     qaop_type: "MECHANISTIC"
     component_models:

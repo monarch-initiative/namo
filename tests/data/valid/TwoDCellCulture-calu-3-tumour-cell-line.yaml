@@ -10,7 +10,6 @@ description: >-
   The Calu-3 lung adenocarcinoma cell line grown as a monolayer at the
   air-liquid interface, a model of the airway epithelial barrier.
 type: "TwoDCellCulture"
-biological_organization_level: "TISSUE"
 cell_source:
   - IMMORTALIZED_CELL_LINE
 cell_source_description: "Calu-3 (Cellosaurus CVCL_0609)"

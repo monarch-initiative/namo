@@ -26,7 +26,6 @@ description: >-
   system. The same parameters informed a separate whole-body PBPK model used
   to predict fetal exposure in pregnant women.
 type: "DigitalTwin"
-biological_organization_level: "SYSTEM"
 spatial_context: >-
   The chambers, channels and reservoirs of the gut, liver and placenta
   chips, each represented as a well-mixed compartment; the placenta chip has

@@ -7,7 +7,6 @@ description: >-
   arrhythmia risk, and cardiomyocyte viability. Designed for early-stage
   drug development and regulatory safety assessment.
 type: "MLModel"
-biological_organization_level: "SUBCELLULAR"
 spatial_context: "Chemical-biological interaction space with molecular target predictions"
 complexity_level: "HIGH"
 ml_algorithm: "DEEP_LEARNING"
@@ -23,6 +22,7 @@ cross_validation:
 model_interpretability: "INTERPRETABLE"
 models:
   - biological_system_modeled: "cardiotoxicity_prediction:001"
+    biological_organization_level: "SUBCELLULAR"
     is_computed: true
     concordance:
       molecular_similarity: "High correlation with experimental cardiotoxicity endpoints"

@@ -7,7 +7,6 @@ description: >-
   includes perfusable vascular channels. Used for drug metabolism studies,
   hepatotoxicity screening, and disease modeling.
 type: "ThreeDCellCulture"
-biological_organization_level: "TISSUE"
 spatial_context: "3D liver lobule architecture with hepatocyte cords and sinusoidal spaces"
 complexity_level: "HIGH"
 three_d_architecture: "SCAFFOLD_BASED"
@@ -41,6 +40,7 @@ references:
     url: "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1457872/full"
 models:
   - biological_system_modeled: "liver_metabolism:002"
+    biological_organization_level: "TISSUE"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of hepatic metabolism enzymes and transporters"

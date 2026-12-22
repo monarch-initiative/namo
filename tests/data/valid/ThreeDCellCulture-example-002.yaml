@@ -25,7 +25,6 @@ description: >-
   microenvironment for drug testing. The fibroblasts appear to form a dense
   inner core, with the tumour cells adhering to the outside.
 type: "ThreeDCellCulture"
-biological_organization_level: "CELLULAR_NEIGHBORHOOD"
 spatial_context: "3D tumor microenvironment with hypoxic core and proliferative outer layers"
 complexity_level: "MODERATE"
 three_d_architecture: "SPHEROID"
@@ -83,6 +82,7 @@ references:
     url: "https://onlinelibrary.wiley.com/doi/10.1002/cai2.102"
 models:
   - biological_system_modeled: "ovarian_cancer:001"
+    biological_organization_level: "CELLULAR_NEIGHBORHOOD"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of ovarian cancer markers and drug resistance genes"

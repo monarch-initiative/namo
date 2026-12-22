@@ -34,7 +34,6 @@ description: >-
   a patient compound heterozygous for EARS2 c.322C>T and c.334G>C, grown on
   Matrigel, and forebrain-type neurons differentiated from them for 15 days.
 type: "TwoDCellCulture"
-biological_organization_level: "CELLULAR"
 cell_types:
   - id: "CL:0011020"
     name: "neural progenitor cell"

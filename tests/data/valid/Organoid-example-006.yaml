@@ -8,7 +8,6 @@ description: >-
   organoid intelligence research, and screening environmental chemicals for
   neurodevelopmental effects.
 type: "Organoid"
-biological_organization_level: "ORGAN"
 spatial_context: "3D brain tissue architecture with cortical layering and neural networks"
 complexity_level: "HIGH"
 organ_modeled:
@@ -52,6 +51,7 @@ references:
     url: "https://www.mdpi.com/1422-0067/25/23/12523"
 models:
   - biological_system_modeled: "neurodevelopmental_toxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of neural development and plasticity genes"

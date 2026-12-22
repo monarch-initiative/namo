@@ -8,7 +8,6 @@ description: >-
   cell line in ultra-low-attachment plates, used for repeated-dose
   hepatotoxicity screening.
 type: "ThreeDCellCulture"
-biological_organization_level: "CELLULAR"
 three_d_architecture: "SPHEROID"
 cell_types:
   - id: "CL:0000182"

@@ -8,7 +8,6 @@ description: >-
   cardiotoxicity screening, particularly doxorubicin-induced cardiomyopathy
   and drug safety assessment.
 type: "Organoid"
-biological_organization_level: "ORGAN"
 spatial_context: "3D cardiac chamber-like structures with organized sarcomeric architecture"
 complexity_level: "HIGH"
 organ_modeled:
@@ -50,6 +49,7 @@ references:
     url: "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2025.1537730/full"
 models:
   - biological_system_modeled: "cardiac_toxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: false
     concordance:
       molecular_similarity: "High expression of cardiac-specific markers and cardiotoxicity genes"

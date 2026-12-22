@@ -6,7 +6,6 @@ description: >-
   compounds with known hepatotoxicity profiles and achieves high accuracy in 
   predicting liver toxicity risk.
 type: "QSARModel"
-biological_organization_level: "ORGAN"
 spatial_context: "Whole liver toxicity prediction without spatial resolution"
 complexity_level: "MODERATE"
 computational_method: "Random Forest with molecular fingerprints and physicochemical descriptors"
@@ -32,6 +31,7 @@ model_performance:
   rmse: 0.31
 models:
   - biological_system_modeled: "liver_toxicity:001"
+    biological_organization_level: "ORGAN"
     is_computed: true
     concordance:
       molecular_similarity: "Based on chemical structure similarity"

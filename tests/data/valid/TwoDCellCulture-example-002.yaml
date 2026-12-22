@@ -7,7 +7,6 @@ description: >-
   embryonic stem cells, used to assess drug effects on beating and
   electrophysiology.
 type: "TwoDCellCulture"
-biological_organization_level: "CELLULAR"
 cell_types:
   - id: "CL:0000746"
     name: "cardiac muscle cell"

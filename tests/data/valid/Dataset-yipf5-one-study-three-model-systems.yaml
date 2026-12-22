@@ -45,7 +45,6 @@ model_systems:
     description: >-
       The human beta-cell line EndoC-betaH1 grown as a monolayer.
     type: "TwoDCellCulture"
-    biological_organization_level: "CELLULAR"
     cell_types:
       - id: "CL:0000169"
         name: "type B pancreatic cell"
@@ -67,7 +66,6 @@ model_systems:
       cell line through a seven-stage protocol: stages 1 to 4 in adherent
       culture, stage 5 in AggreWell plates, and stages 6 and 7 in suspension.
     type: "ThreeDCellCulture"
-    biological_organization_level: "TISSUE"
     three_d_architecture: "SPHEROID"
     cell_types:
       - id: "CL:0000169"
@@ -84,7 +82,6 @@ model_systems:
       Stage 7 islet-like aggregates differentiated from iPSCs of two patients
       homozygous for YIPF5 p.(Ile98Ser).
     type: "ThreeDCellCulture"
-    biological_organization_level: "TISSUE"
     three_d_architecture: "SPHEROID"
     cell_types:
       - id: "CL:0000169"

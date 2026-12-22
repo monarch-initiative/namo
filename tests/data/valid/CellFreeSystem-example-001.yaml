@@ -19,7 +19,6 @@ description: >-
   effect and a direct explanation for dominant inheritance of a heterozygous
   variant.
 type: "CellFreeSystem"
-biological_organization_level: "SUBCELLULAR"
 complexity_level: "MODERATE"
 test_system_components:
   - "Purified wild-type or variant VAMP2"

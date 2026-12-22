@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-19T15:38:51
+# Generation date: 2026-12-22T14:39:03
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -780,14 +780,10 @@ class NAMModel(ModelSystem):
     class_model_uri: ClassVar[URIRef] = NAMO.NAMModel
 
     id: Union[str, NAMModelId] = None
-    biological_organization_level: Optional[Union[str, "BiologicalOrganizationLevelEnum"]] = None
     spatial_context: Optional[str] = None
     complexity_level: Optional[Union[str, "ComplexityLevelEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.biological_organization_level is not None and not isinstance(self.biological_organization_level, BiologicalOrganizationLevelEnum):
-            self.biological_organization_level = BiologicalOrganizationLevelEnum(self.biological_organization_level)
-
         if self.spatial_context is not None and not isinstance(self.spatial_context, str):
             self.spatial_context = str(self.spatial_context)
 
@@ -2650,6 +2646,7 @@ class ModelsRelationship(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = NAMO.ModelsRelationship
 
     biological_system_modeled: Optional[Union[str, BiologicalSystemId]] = None
+    biological_organization_level: Optional[Union[str, "BiologicalOrganizationLevelEnum"]] = None
     is_computed: Optional[Union[bool, Bool]] = None
     concordance: Optional[Union[dict, "ConcordanceResult"]] = None
     structured_concordance: Optional[Union[dict, "StructuredConcordanceResult"]] = None
@@ -2657,6 +2654,9 @@ class ModelsRelationship(YAMLRoot):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.biological_system_modeled is not None and not isinstance(self.biological_system_modeled, BiologicalSystemId):
             self.biological_system_modeled = BiologicalSystemId(self.biological_system_modeled)
+
+        if self.biological_organization_level is not None and not isinstance(self.biological_organization_level, BiologicalOrganizationLevelEnum):
+            self.biological_organization_level = BiologicalOrganizationLevelEnum(self.biological_organization_level)
 
         if self.is_computed is not None and not isinstance(self.is_computed, Bool):
             self.is_computed = Bool(self.is_computed)
@@ -4069,10 +4069,17 @@ class DonorTissueStateEnum(EnumDefinitionImpl):
     )
 
 class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
-
+    """
+    Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow
+    the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with three
+    levels added that models distinguish and key events do not: SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.
+    """
+    MOLECULAR = PermissibleValue(
+        text="MOLECULAR",
+        description="""Molecules and their interactions, considered apart from any cell: a chemical binding or reacting with a protein, peptide or nucleic acid, or the activity of an isolated enzyme or receptor.""")
     SUBCELLULAR = PermissibleValue(
         text="SUBCELLULAR",
-        description="Within a cell - subcellular components and molecular interactions")
+        description="""Structures and processes within a cell: organelles, compartments, and signalling or metabolic pathways in their cellular location.""")
     CELLULAR = PermissibleValue(
         text="CELLULAR",
         description="Individual cell level - single cell behavior and properties")
@@ -4085,12 +4092,19 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
     ORGAN = PermissibleValue(
         text="ORGAN",
         description="Organ-level physiology and function")
-    SYSTEM = PermissibleValue(
-        text="SYSTEM",
-        description="Organ system and whole-body physiological integration")
+    ORGAN_SYSTEM = PermissibleValue(
+        text="ORGAN_SYSTEM",
+        description="""Several organs working together, as an anatomical organ system or as organs linked by circulation: the hypothalamic-pituitary-gonadal axis, the cardiovascular system, or the gut and liver in first-pass metabolism. Not the whole organism; see ORGANISM.""")
+    ORGANISM = PermissibleValue(
+        text="ORGANISM",
+        description="""The whole individual: survival, growth, body weight, behaviour, reproduction, whole-body exposure, or a clinical sign, symptom or disease of the individual.""")
+    POPULATION = PermissibleValue(
+        text="POPULATION",
+        description="""A group of organisms considered as a group rather than as individuals: population size, growth rate, abundance, recruitment or sex ratio, or the distribution of an outcome across a human population.""")
 
     _defn = EnumDefinition(
         name="BiologicalOrganizationLevelEnum",
+        description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION follow the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with three levels added that models distinguish and key events do not: SUBCELLULAR, CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
 class ComplexityLevelEnum(EnumDefinitionImpl):
@@ -4573,9 +4587,6 @@ slots.animalModel__age_value = Slot(uri=NAMO.age_value, name="animalModel__age_v
 slots.animalModel__environment = Slot(uri=NAMO.environment, name="animalModel__environment", curie=NAMO.curie('environment'),
                    model_uri=NAMO.animalModel__environment, domain=None, range=Optional[Union[dict, EnvironmentalExposure]])
 
-slots.nAMModel__biological_organization_level = Slot(uri=NAMO.biological_organization_level, name="nAMModel__biological_organization_level", curie=NAMO.curie('biological_organization_level'),
-                   model_uri=NAMO.nAMModel__biological_organization_level, domain=None, range=Optional[Union[str, "BiologicalOrganizationLevelEnum"]])
-
 slots.nAMModel__spatial_context = Slot(uri=NAMO.spatial_context, name="nAMModel__spatial_context", curie=NAMO.curie('spatial_context'),
                    model_uri=NAMO.nAMModel__spatial_context, domain=None, range=Optional[str])
 
@@ -4992,6 +5003,9 @@ slots.mechanicalStimulation__duration_minutes = Slot(uri=NAMO.duration_minutes, 
 
 slots.modelsRelationship__biological_system_modeled = Slot(uri=NAMO.biological_system_modeled, name="modelsRelationship__biological_system_modeled", curie=NAMO.curie('biological_system_modeled'),
                    model_uri=NAMO.modelsRelationship__biological_system_modeled, domain=None, range=Optional[Union[str, BiologicalSystemId]])
+
+slots.modelsRelationship__biological_organization_level = Slot(uri=NAMO.biological_organization_level, name="modelsRelationship__biological_organization_level", curie=NAMO.curie('biological_organization_level'),
+                   model_uri=NAMO.modelsRelationship__biological_organization_level, domain=None, range=Optional[Union[str, "BiologicalOrganizationLevelEnum"]])
 
 slots.modelsRelationship__is_computed = Slot(uri=NAMO.is_computed, name="modelsRelationship__is_computed", curie=NAMO.curie('is_computed'),
                    model_uri=NAMO.modelsRelationship__is_computed, domain=None, range=Optional[Union[bool, Bool]])

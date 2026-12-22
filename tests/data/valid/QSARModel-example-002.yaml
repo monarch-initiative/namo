@@ -7,7 +7,6 @@ description: >-
   chemical databases to predict drug-drug interactions, cytotoxicity, and
   pharmacokinetic properties across multiple species.
 type: "QSARModel"
-biological_organization_level: "SUBCELLULAR"
 spatial_context: "Chemical space defined by molecular descriptors and pharmacophore features"
 complexity_level: "HIGH"
 activity_endpoint: "Hepatotoxicity and multi-organ ADMET properties"
@@ -25,6 +24,7 @@ model_performance:
   r_squared: 0.82
 models:
   - biological_system_modeled: "hepatotoxicity_prediction:002"
+    biological_organization_level: "SUBCELLULAR"
     is_computed: true
     concordance:
       molecular_similarity: "High correlation with experimental cytotoxicity data"

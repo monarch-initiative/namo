@@ -10,7 +10,6 @@ description: >-
   read as lower fluorescence. Measurements are taken 0.5 hours after dosing
   in a 96-well plate.
 type: "BiochemicalAssay"
-biological_organization_level: "SUBCELLULAR"
 complexity_level: "LOW"
 test_system_components:
   - "Human thyroperoxidase (TPO) protein"

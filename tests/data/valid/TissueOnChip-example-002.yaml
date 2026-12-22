@@ -9,7 +9,6 @@ type: "TissueOnChip"
 cell_source:
   - PRIMARY
 cell_source_description: "Primary human intestinal epithelial cells and immune cells"
-biological_organization_level: "TISSUE"
 spatial_context: "3D intestinal villus-like architecture with apical-basal polarity and tight junctions"
 complexity_level: "HIGH"
 anatomical_structure_modeled:
@@ -70,6 +69,7 @@ sensor_integration:
   - "PH"
 models:
   - biological_system_modeled: "intestinal_absorption:001"
+    biological_organization_level: "TISSUE"
     is_computed: false
     concordance:
       molecular_similarity: "Expression of intestinal transporters and tight junction proteins"
