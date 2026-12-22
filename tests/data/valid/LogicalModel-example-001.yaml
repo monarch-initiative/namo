@@ -10,7 +10,7 @@ description: >-
   mimic mono and combination treatments and to propose targets and drug
   candidates for repurposing.
 type: "LogicalModel"
-spatial_representation: "NONE"
+computational_spatial_structure: "NONE"
 computational_method: "Boolean network simulation and perturbation"
 prediction_scope: >-
   Whether the apoptosis, proliferation, matrix degradation, bone erosion and

@@ -38,17 +38,17 @@ changes:
       repeated three_d_architecture, the co-culture configuration or the
       chip design, or described tissue microanatomy, which is open-ended.
       In records of in silico models it said how the model represents
-      space, which no other slot held; spatial_representation now holds
+      space, which no other slot held; computational_spatial_structure now holds
       that (namo#140).
     migration: >-
       Delete spatial_context from each record. For an in silico model, set
-      spatial_representation to NONE, COMPARTMENTAL or GEOMETRIC where the
+      computational_spatial_structure to NONE, COMPARTMENTAL or GEOMETRIC where the
       old text says which. Where the text held something else that no other
       slot does, move that into the description.
   - elements:
-      - spatial_representation
-      - SpatialRepresentationEnum
-    summary: In silico models say how they represent space, with spatial_representation
+      - computational_spatial_structure
+      - ComputationalSpatialStructureEnum
+    summary: In silico models say how their computation is structured in space, with computational_spatial_structure
     reason: >-
       Across the in silico records, spatial_context gave one of three
       answers: no spatial structure, well-mixed compartments, or explicit

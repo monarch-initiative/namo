@@ -1,7 +1,0 @@
-# Invalid: spatial_representation takes a value from
-# SpatialRepresentationEnum (NONE, COMPARTMENTAL or GEOMETRIC), not the free
-# text the removed slot spatial_context held.
-id: "namo:example/pbpkmodel-spatial-representation-free-text"
-name: "PBPK model with free text for its spatial representation"
-type: "PBPKModel"
-spatial_representation: "Whole-body physiological representation with organ-specific kinetics"

@@ -1004,11 +1004,13 @@ classes:
       software_platform:
         description: >-
           Software platform or programming language used
-      spatial_representation:
-        range: SpatialRepresentationEnum
+      computational_spatial_structure:
+        range: ComputationalSpatialStructureEnum
         description: >-
-          How the model represents space: not at all, as well-mixed
-          compartments, or as explicit geometry. Leave it unset when the
+          How the computation is structured in space: not at all, as
+          well-mixed compartments, or as explicit geometry. It describes the
+          model's mathematics, not where in the body the modelled biology
+          sits; that is in `models`. Leave it unset when the
           source does not say. Single-valued: for a model with parts of
           more than one kind, such as an airway flow simulation coupled to
           a compartmental kinetic model, give the most explicit one.
@@ -3744,11 +3746,12 @@ enums:
           or sex ratio, or the distribution of an outcome across a human
           population.
 
-  SpatialRepresentationEnum:
+  ComputationalSpatialStructureEnum:
     description: >-
-      How an in silico model represents space. It is a property of the
-      model's mathematics, not of the biological system the model stands in
-      for: a whole-body model can have no spatial structure, and a model of
+      How the computation of an in silico model is structured in space. It
+      is a property of the model's mathematics, not of the biological system
+      the model stands in for, and it does not say where anything is in the
+      body: a whole-body model can have no spatial structure, and a model of
       one protein can have explicit geometry. The values run from least to
       most explicit. This is the part of the removed slot spatial_context
       that no other slot held. (namo#140)

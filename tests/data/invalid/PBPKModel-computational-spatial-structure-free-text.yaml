@@ -1,0 +1,7 @@
+# Invalid: computational_spatial_structure takes a value from
+# ComputationalSpatialStructureEnum (NONE, COMPARTMENTAL or GEOMETRIC), not the free
+# text the removed slot spatial_context held.
+id: "namo:example/pbpkmodel-computational-spatial-structure-free-text"
+name: "PBPK model with free text for its computational spatial structure"
+type: "PBPKModel"
+computational_spatial_structure: "Whole-body physiological representation with organ-specific kinetics"

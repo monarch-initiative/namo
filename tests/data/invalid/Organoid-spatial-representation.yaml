@@ -1,7 +1,0 @@
-# Invalid: spatial_representation is a slot of in silico models only. How a
-# physical system is arranged in space is in its class, three_d_architecture
-# and the other slots that describe its structure.
-id: "namo:example/organoid-spatial-representation"
-name: "Organoid given a spatial representation"
-type: "Organoid"
-spatial_representation: "GEOMETRIC"

@@ -7,7 +7,7 @@ description: >-
   arrhythmia risk, and cardiomyocyte viability. Designed for early-stage
   drug development and regulatory safety assessment.
 type: "MLModel"
-spatial_representation: "NONE"
+computational_spatial_structure: "NONE"
 ml_algorithm: "DEEP_LEARNING"
 feature_types:
   - "MOLECULAR"

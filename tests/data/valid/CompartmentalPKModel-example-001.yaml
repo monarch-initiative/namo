@@ -12,7 +12,7 @@ description: >-
   beetles exposed to metals through food, and compared with the models first
   used to analyse those data.
 type: "CompartmentalPKModel"
-spatial_representation: "COMPARTMENTAL"
+computational_spatial_structure: "COMPARTMENTAL"
 computational_method: "One-compartment first-order toxicokinetic model"
 prediction_scope: >-
   Body metal concentration over time during uptake and decontamination, and
