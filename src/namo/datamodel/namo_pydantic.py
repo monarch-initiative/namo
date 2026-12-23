@@ -971,7 +971,7 @@ class BiologicalOrganizationLevelEnum(str, Enum):
 
 class UnclassifiedReasonEnum(str, Enum):
     """
-    Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)
+    Why a model system has been given no more specific class than UnclassifiedModelSystem.
     """
     SOURCE_DOES_NOT_STATE = "SOURCE_DOES_NOT_STATE"
     """
@@ -3518,7 +3518,7 @@ class UnclassifiedModelSystem(ModelSystem):
                       'a class, split by whether a better source or a change to NAMO '
                       'would give them one. Before it, such a record had to leave its '
                       'class out, and an absent class could not be told from a '
-                      'forgotten one. (namo#55)',
+                      'forgotten one.',
                       'A record of this class is expected to change class. When the '
                       'reason is SOURCE_DOES_NOT_STATE, reading a fuller source '
                       'settles it; when it is NO_NAMO_CLASS, the record waits for a '
