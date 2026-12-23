@@ -100,10 +100,10 @@ then cultured are a `CellularSystem`.
 | `TissueOnChip` | No | Microfluidic, tissue function | `anatomical_structure_modeled`, `microfluidic_design` |
 | `MicrophysiologicalSystem` | **Yes** | Use concrete subclasses above | N/A |
 | `ThreeDCellCulture` | No | 3D without microfluidics | `three_d_architecture` |
-| `ExplantSystem` | No | Intact tissue or organ kept outside the body | None beyond `id` and `name`; give `tissue_of_origin` and `species` |
-| `PrecisionCutTissueSlice` | No | Explant cut as uniform slices | As `ExplantSystem`; give `slice_thickness` |
 | `CellularSystem` | No | Use directly only when the culture format is not stated | None beyond `id` and `name` |
 | `InSilicoModel` | No | Use directly only when no subclass fits | None beyond `id` and `name` |
+| `ExplantSystem` | No | Intact tissue or organ kept outside the body | None beyond `id` and `name`; give `tissue_of_origin` and `species` |
+| `PrecisionCutTissueSlice` | No | Explant cut as uniform slices | As `ExplantSystem`; give `slice_thickness` |
 
 ## Common Enum Values
 
