@@ -1,0 +1,15 @@
+# The example for a model system that NAMO has no class for
+# (monarch-initiative/namo#55). It is illustrative, not taken from a
+# publication. A decellularized scaffold holds no cells, so it is not an
+# ExplantSystem or a CellularSystem, and it is not a cell-free reaction, so it
+# is not a CellFreeSystem. The description says what the system is, so that
+# the missing class can be recognised.
+id: "unclassifiedmodelsystem:no-namo-class"
+name: "Decellularized mouse lung scaffold"
+description: >-
+  A mouse lung from which the cells have been removed with detergent,
+  leaving the extracellular matrix with the shape of the airways and vessels.
+  The scaffold itself, before any cells are seeded onto it, is used to study
+  the matrix.
+type: "UnclassifiedModelSystem"
+unclassified_reason: "NO_NAMO_CLASS"

@@ -1,0 +1,13 @@
+# The example for a model system whose source does not say enough to choose a
+# class (monarch-initiative/namo#55). It is illustrative, not taken from a
+# publication: a catalogue entry that names a method and its endpoint and does
+# not say what the method is run on.
+id: "unclassifiedmodelsystem:source-does-not-state"
+name: "Skin irritation screening method, system not stated"
+description: >-
+  A method listed in a catalogue of non-animal methods under the endpoint
+  skin irritation. The entry gives the method's name and the endpoint, and
+  does not say whether the method uses cultured cells, reconstructed tissue,
+  a cell-free reaction or a computation.
+type: "UnclassifiedModelSystem"
+unclassified_reason: "SOURCE_DOES_NOT_STATE"

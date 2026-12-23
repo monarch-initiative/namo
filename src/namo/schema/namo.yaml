@@ -1740,6 +1740,45 @@ classes:
             obligation_level: REQUIRED
 
   # ==========================================
+  # MODEL SYSTEMS OF NO DETERMINED KIND
+  # ==========================================
+  # Not a kind of model system. It is where a record goes when none of the
+  # classes above can be chosen, with the reason said in the record. (namo#55)
+
+  UnclassifiedModelSystem:
+    is_a: ModelSystem
+    description: >-
+      A model system that has not been placed in any other class of model
+      system, either because its source does not say enough to choose one or
+      because NAMO has no class for what it is. The record says which in
+      `unclassified_reason`. Use this class only when no other class can be
+      chosen: a record whose source gives the family and nothing more takes
+      the class at the head of that family, such as CellularSystem for a cell
+      culture of unstated format, InSilicoModel for a computational model of
+      unstated kind, or ExplantSystem for intact tissue described only as ex
+      vivo.
+    comments:
+      - >-
+        This class says nothing about what the model system is, so it has no
+        slots of its own beyond the reason. It exists so that a record with no
+        determined class can still be written, validated and found: a query
+        for this class returns the records that need a class, split by
+        whether a better source or a change to NAMO would give them one.
+        Before it, such a record had to leave its class out, and an absent
+        class could not be told from a forgotten one. (namo#55)
+      - >-
+        A record of this class is expected to change class. When the reason
+        is SOURCE_DOES_NOT_STATE, reading a fuller source settles it; when it
+        is NO_NAMO_CLASS, the record waits for a class to be added to NAMO,
+        and its `description` should say what kind of system it is so that
+        the missing class can be recognised.
+    slots:
+      - unclassified_reason
+    slot_usage:
+      unclassified_reason:
+        required: true
+
+  # ==========================================
   # PROTOCOLS
   # ==========================================
 
@@ -3158,6 +3197,12 @@ slots:
     description: A human-readable description for a thing
   type:
     designates_type: true
+  unclassified_reason:
+    range: UnclassifiedReasonEnum
+    description: >-
+      Why the model system has no more specific class: its source does not
+      say enough to choose one, or NAMO has no class for what it is. The two
+      call for different follow-up, so a record gives exactly one.
   cell_source:
     range: CellSourceEnum
     multivalued: true
@@ -3756,6 +3801,26 @@ enums:
           individuals: population size, growth rate, abundance, recruitment
           or sex ratio, or the distribution of an outcome across a human
           population.
+
+  UnclassifiedReasonEnum:
+    description: >-
+      Why a model system has been given no more specific class than
+      UnclassifiedModelSystem. (namo#55)
+    permissible_values:
+      SOURCE_DOES_NOT_STATE:
+        description: >-
+          The source does not say enough to choose a class. A catalogue entry
+          that gives a name, an endpoint and an organ, and does not say
+          whether the method uses cells, tissue, a cell-free reaction or a
+          computation, is an example. A fuller source could settle the class
+          without any change to NAMO.
+      NO_NAMO_CLASS:
+        description: >-
+          What the model system is can be told from the source, and NAMO has
+          no class for it. A decellularized tissue scaffold is an example:
+          it holds no cells, so it is not an explant or a cell culture, and
+          it is not a cell-free reaction either. Giving the record a class
+          needs a change to NAMO.
 
   ComputationalSpatialStructureEnum:
     description: >-

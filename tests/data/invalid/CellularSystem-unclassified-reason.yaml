@@ -1,0 +1,7 @@
+# Invalid: unclassified_reason belongs only to UnclassifiedModelSystem. A
+# record that has a class, even the class at the head of a family, is
+# classified.
+id: "namo:example/cellularsystem-unclassified-reason"
+name: "Cell culture given a reason for having no class"
+type: "CellularSystem"
+unclassified_reason: "SOURCE_DOES_NOT_STATE"
