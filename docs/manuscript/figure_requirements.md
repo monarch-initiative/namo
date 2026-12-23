@@ -6,16 +6,18 @@
 
 **Key Elements:**
 - Root: ModelSystem (abstract class)
-- Level 1 branches:
-  - AnimalModel
-  - NAMModel
-- Level 2 (under NAMModel):
+- Level 1 branches (all direct children of ModelSystem):
   - CellularSystem
   - MicrophysiologicalSystem
+  - CellFreeSystem
   - InSilicoModel
-- Level 3 (examples):
-  - Under CellularSystem: TwoDCellCulture, ThreeDCellCulture, Organoid, CoCulture, CellLineModel
+  - ExplantSystem
+  - AnimalModel
+- Level 2 (examples):
+  - Under CellularSystem: TwoDCellCulture, ThreeDCellCulture (with Organoid beneath it), CoCulture
   - Under MicrophysiologicalSystem: OrganOnChip, TissueOnChip
+  - Under CellFreeSystem: BiochemicalAssay, PhysicochemicalAssay, SimulatedFluidSystem
+  - Under ExplantSystem: PrecisionCutTissueSlice
   - Under InSilicoModel: QSARModel, PBPKModel, MLModel, DigitalTwin, MetabolicModel
 
 **Design suggestions:**

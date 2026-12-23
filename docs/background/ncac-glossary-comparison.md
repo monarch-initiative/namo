@@ -3,7 +3,7 @@
 This page sets each term of the [NAMs Glossary](https://acceleratecures.org/glossary) published by the National Center to Accelerate Cures (NCAC; authors C-Path NAMs-DC, NCAC and FNIH-VQN) beside the NAMO schema element that holds the same concept and beside what the [NAMs registry](https://github.com/monarch-initiative/nams-registry) holds for it, and says how the three differ.
 
 - Glossary read on 2026-12-02. It has 58 terms and calls itself a living document, so it may have changed since.
-- NAMO schema read from `src/namo/schema/namo.yaml` at commit `7da5d18` (2026-12-11). What the page says about animal models, `NAMModel` and ex vivo methods was updated on 2026-12-22, when `NAMModel` was removed and `ExplantSystem` was added ([#143](https://github.com/monarch-initiative/namo/pull/143)), and the 3Rs row was updated for the 3Rs definitions added on 2026-12-17; every other row is as read at `7da5d18`.
+- NAMO schema read from `src/namo/schema/namo.yaml` at commit `7da5d18` (2026-12-11). What the page says about animal models, non-animal model systems and ex vivo methods was updated on 2026-12-22, when the class for non-animal model systems was removed and `ExplantSystem` was added ([#143](https://github.com/monarch-initiative/namo/pull/143)), and the 3Rs row was updated for the 3Rs definitions added on 2026-12-17; every other row is as read at `7da5d18`.
 - Registry read at commit `130fd23` (2026-12-11): its schema `src/nams_registry/schema/nam_records.yaml` and the 1,297 records in `nams/`. Record counts are from that commit and will drift.
 - The glossary is copyright NCAC and states no licence. Each row quotes only the sentence that defines the term. Read the full entry on the glossary page.
 
@@ -44,7 +44,7 @@ The first version of this page read NAMO at `292eb6a`. Since then:
 - `KineticModel`, `LogicalModel`, `AgentBasedModel` and `BiomechanicalModel` were added under `InSilicoModel`.
 - The mappings to MISpheroID, GIVReST, MIACA, ISO 10991, ISO 22916, ARRIVE and OECD OHT 210 were removed. `Organoid` no longer maps to a spheroid term.
 - `Organoid.organ_modeled` and `OrganOnChip.organ_modeled` accept any anatomical structure, not only organs.
-- `NAMModel`, which was defined as a model system "that does not involve the use of animals", was removed ([#140](https://github.com/monarch-initiative/namo/issues/140)). `CellularSystem`, `MicrophysiologicalSystem`, `CellFreeSystem`, `InSilicoModel`, `ExplantSystem` and `AnimalModel` are all direct children of `ModelSystem`.
+- The class for non-animal model systems, which was defined as a model system "that does not involve the use of animals", was removed ([#140](https://github.com/monarch-initiative/namo/issues/140)). `CellularSystem`, `MicrophysiologicalSystem`, `CellFreeSystem`, `InSilicoModel`, `ExplantSystem` and `AnimalModel` are all direct children of `ModelSystem`.
 - `ExplantSystem` and `PrecisionCutTissueSlice` were added for ex vivo methods ([#55](https://github.com/monarch-initiative/namo/issues/55)).
 - The schema description and the home page now define each of the 3Rs and state that NAMO's scope is all three.
 
