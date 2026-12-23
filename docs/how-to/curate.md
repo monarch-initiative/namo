@@ -84,8 +84,17 @@ with its cells never dissociated? (Often called ex vivo.)
             ├─ No intact cells (in chemico) → CellFreeSystem or a subclass
             ├─ Computational model → MLModel, QSARModel, etc.;
             │   InSilicoModel if no subclass fits
-            └─ Animal model → AnimalModel
+            ├─ Animal model → AnimalModel
+            └─ None of these can be chosen → UnclassifiedModelSystem,
+                with unclassified_reason
 ```
+
+Use `UnclassifiedModelSystem` only as a last resort, and say why in
+`unclassified_reason`: `SOURCE_DOES_NOT_STATE` when the source does not say
+enough to choose a class, `NO_NAMO_CLASS` when it is clear what the system is
+and NAMO has no class for it. When the source gives the family and nothing
+more, use the class at the head of the family instead (`CellularSystem`,
+`InSilicoModel`, `ExplantSystem`, `CellFreeSystem`).
 
 A source's "ex vivo" label does not decide the class. An organoid grown from
 tissue-derived stem cells is an `Organoid`, and cells isolated from tissue and
@@ -104,6 +113,7 @@ then cultured are a `CellularSystem`.
 | `InSilicoModel` | No | Use directly only when no subclass fits | None beyond `id` and `name` |
 | `ExplantSystem` | No | Intact tissue or organ kept outside the body | None beyond `id` and `name`; give `tissue_of_origin` and `species` |
 | `PrecisionCutTissueSlice` | No | Explant cut as uniform slices | As `ExplantSystem`; give `slice_thickness` |
+| `UnclassifiedModelSystem` | No | Last resort: no other class can be chosen | `unclassified_reason` |
 
 ## Common Enum Values
 

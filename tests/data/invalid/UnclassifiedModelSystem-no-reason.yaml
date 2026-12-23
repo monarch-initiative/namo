@@ -1,0 +1,6 @@
+# Invalid: an unclassified model system must say why it has no class. Without
+# the reason, "the source did not say" cannot be told from "NAMO has no class
+# for this".
+id: "namo:example/unclassifiedmodelsystem-no-reason"
+name: "Unclassified model system with no reason given"
+type: "UnclassifiedModelSystem"

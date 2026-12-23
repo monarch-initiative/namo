@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-22T21:34:38
+# Generation date: 2026-12-23T13:36:36
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -456,6 +456,10 @@ class QuantitativeKERModelId(InSilicoModelId):
 
 
 class QuantitativeAOPModelId(InSilicoModelId):
+    pass
+
+
+class UnclassifiedModelSystemId(ModelSystemId):
     pass
 
 
@@ -2002,6 +2006,41 @@ class QuantitativeAOPModel(InSilicoModel):
         self.component_models = [v if isinstance(v, InSilicoModelId) else InSilicoModelId(v) for v in self.component_models]
 
         self._normalize_inlined_as_list(slot_name="prediction_species", slot_type=OrganismTaxon, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class UnclassifiedModelSystem(ModelSystem):
+    """
+    A model system that has not been placed in any other class of model system, either because its source does not say
+    enough to choose one or because NAMO has no class for what it is. The record says which in `unclassified_reason`.
+    Use this class only when no other class can be chosen: a record whose source gives the family and nothing more
+    takes the class at the head of that family, such as CellularSystem for a cell culture of unstated format,
+    InSilicoModel for a computational model of unstated kind, or ExplantSystem for intact tissue described only as ex
+    vivo.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["UnclassifiedModelSystem"]
+    class_class_curie: ClassVar[str] = "namo:UnclassifiedModelSystem"
+    class_name: ClassVar[str] = "UnclassifiedModelSystem"
+    class_model_uri: ClassVar[URIRef] = NAMO.UnclassifiedModelSystem
+
+    id: Union[str, UnclassifiedModelSystemId] = None
+    unclassified_reason: Union[str, "UnclassifiedReasonEnum"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, UnclassifiedModelSystemId):
+            self.id = UnclassifiedModelSystemId(self.id)
+
+        if self._is_empty(self.unclassified_reason):
+            self.MissingRequiredField("unclassified_reason")
+        if not isinstance(self.unclassified_reason, UnclassifiedReasonEnum):
+            self.unclassified_reason = UnclassifiedReasonEnum(self.unclassified_reason)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -4198,6 +4237,22 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
         description="""Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.""",
     )
 
+class UnclassifiedReasonEnum(EnumDefinitionImpl):
+    """
+    Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)
+    """
+    SOURCE_DOES_NOT_STATE = PermissibleValue(
+        text="SOURCE_DOES_NOT_STATE",
+        description="""The source does not say enough to choose a class. A catalogue entry that gives a name, an endpoint and an organ, and does not say whether the method uses cells, tissue, a cell-free reaction or a computation, is an example. A fuller source could settle the class without any change to NAMO.""")
+    NO_NAMO_CLASS = PermissibleValue(
+        text="NO_NAMO_CLASS",
+        description="""What the model system is can be told from the source, and NAMO has no class for it. A decellularized tissue scaffold is an example: it holds no cells, so it is not an explant or a cell culture, and it is not a cell-free reaction either. Giving the record a class needs a change to NAMO.""")
+
+    _defn = EnumDefinition(
+        name="UnclassifiedReasonEnum",
+        description="Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)",
+    )
+
 class ComputationalSpatialStructureEnum(EnumDefinitionImpl):
     """
     How the computation of an in silico model is structured in space. It is a property of the model's mathematics, not
@@ -4605,6 +4660,9 @@ slots.description = Slot(uri=SCHEMA.description, name="description", curie=SCHEM
 
 slots.type = Slot(uri=NAMO.type, name="type", curie=NAMO.curie('type'),
                    model_uri=NAMO.type, domain=None, range=Optional[str])
+
+slots.unclassified_reason = Slot(uri=NAMO.unclassified_reason, name="unclassified_reason", curie=NAMO.curie('unclassified_reason'),
+                   model_uri=NAMO.unclassified_reason, domain=None, range=Optional[Union[str, "UnclassifiedReasonEnum"]])
 
 slots.cell_source = Slot(uri=NAMO.cell_source, name="cell_source", curie=NAMO.curie('cell_source'),
                    model_uri=NAMO.cell_source, domain=None, range=Optional[Union[Union[str, "CellSourceEnum"], list[Union[str, "CellSourceEnum"]]]])
@@ -5394,6 +5452,9 @@ slots.quantityValue__has_unit = Slot(uri=BIOLINK.has_unit, name="quantityValue__
 
 slots.ExplantSystem_cell_types = Slot(uri=NAMO.cell_types, name="ExplantSystem_cell_types", curie=NAMO.curie('cell_types'),
                    model_uri=NAMO.ExplantSystem_cell_types, domain=ExplantSystem, range=Optional[Union[dict[Union[str, CellId], Union[dict, "Cell"]], list[Union[dict, "Cell"]]]])
+
+slots.UnclassifiedModelSystem_unclassified_reason = Slot(uri=NAMO.unclassified_reason, name="UnclassifiedModelSystem_unclassified_reason", curie=NAMO.curie('unclassified_reason'),
+                   model_uri=NAMO.UnclassifiedModelSystem_unclassified_reason, domain=UnclassifiedModelSystem, range=Union[str, "UnclassifiedReasonEnum"])
 
 slots.CellPopulation_cell_type = Slot(uri=NAMO.cell_type, name="CellPopulation_cell_type", curie=NAMO.curie('cell_type'),
                    model_uri=NAMO.CellPopulation_cell_type, domain=CellPopulation, range=Union[dict, "Cell"])

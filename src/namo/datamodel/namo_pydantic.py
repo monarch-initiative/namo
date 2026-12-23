@@ -969,6 +969,20 @@ class BiologicalOrganizationLevelEnum(str, Enum):
     """
 
 
+class UnclassifiedReasonEnum(str, Enum):
+    """
+    Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)
+    """
+    SOURCE_DOES_NOT_STATE = "SOURCE_DOES_NOT_STATE"
+    """
+    The source does not say enough to choose a class. A catalogue entry that gives a name, an endpoint and an organ, and does not say whether the method uses cells, tissue, a cell-free reaction or a computation, is an example. A fuller source could settle the class without any change to NAMO.
+    """
+    NO_NAMO_CLASS = "NO_NAMO_CLASS"
+    """
+    What the model system is can be told from the source, and NAMO has no class for it. A decellularized tissue scaffold is an example: it holds no cells, so it is not an explant or a cell culture, and it is not a cell-free reaction either. Giving the record a class needs a change to NAMO.
+    """
+
+
 class ComputationalSpatialStructureEnum(str, Enum):
     """
     How the computation of an in silico model is structured in space. It is a property of the model's mathematics, not of the biological system the model stands in for, and it does not say where anything is in the body: a whole-body model can have no spatial structure, and a model of one protein can have explicit geometry. The values run from least to most explicit. This is the part of the removed slot spatial_context that no other slot held. (namo#140)
@@ -1350,7 +1364,7 @@ class QAOPCoverageEnum(str, Enum):
 class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    model_systems: Optional[list[Union[ModelSystem,AnimalModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,ExplantSystem,InSilicoModel,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,PrecisionCutTissueSlice,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+    model_systems: Optional[list[Union[ModelSystem,AnimalModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,ExplantSystem,InSilicoModel,UnclassifiedModelSystem,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,PrecisionCutTissueSlice,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
@@ -3493,6 +3507,41 @@ class QuantitativeAOPModel(InSilicoModel):
     type: Literal["QuantitativeAOPModel"] = Field(default="QuantitativeAOPModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
+class UnclassifiedModelSystem(ModelSystem):
+    """
+    A model system that has not been placed in any other class of model system, either because its source does not say enough to choose one or because NAMO has no class for what it is. The record says which in `unclassified_reason`. Use this class only when no other class can be chosen: a record whose source gives the family and nothing more takes the class at the head of that family, such as CellularSystem for a cell culture of unstated format, InSilicoModel for a computational model of unstated kind, or ExplantSystem for intact tissue described only as ex vivo.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['This class says nothing about what the model system is, so it '
+                      'has no slots of its own beyond the reason. It exists so that a '
+                      'record with no determined class can still be written, validated '
+                      'and found: a query for this class returns the records that need '
+                      'a class, split by whether a better source or a change to NAMO '
+                      'would give them one. Before it, such a record had to leave its '
+                      'class out, and an absent class could not be told from a '
+                      'forgotten one. (namo#55)',
+                      'A record of this class is expected to change class. When the '
+                      'reason is SOURCE_DOES_NOT_STATE, reading a fuller source '
+                      'settles it; when it is NO_NAMO_CLASS, the record waits for a '
+                      'class to be added to NAMO, and its `description` should say '
+                      'what kind of system it is so that the missing class can be '
+                      'recognised.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'slot_usage': {'unclassified_reason': {'name': 'unclassified_reason',
+                                                'required': True}}})
+
+    unclassified_reason: UnclassifiedReasonEnum = Field(default=..., description="""Why the model system has no more specific class: its source does not say enough to choose one, or NAMO has no class for what it is. The two call for different follow-up, so a record gives exactly one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['UnclassifiedModelSystem']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["UnclassifiedModelSystem"] = Field(default="UnclassifiedModelSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
 class Protocol(NamedThing):
     """
     A step-by-step description of how to carry out a method, in enough detail that another laboratory could reproduce it. It lists the preparations, reagents, supplies and equipment, the conditions and timing of each step, and the criteria for judging the outcome. A protocol is information: it is neither the system it produces nor the process of following it.
@@ -4752,6 +4801,7 @@ CompartmentalPKModel.model_rebuild()
 MetabolicModel.model_rebuild()
 QuantitativeKERModel.model_rebuild()
 QuantitativeAOPModel.model_rebuild()
+UnclassifiedModelSystem.model_rebuild()
 Protocol.model_rebuild()
 ProtocolStep.model_rebuild()
 ProtocolReagent.model_rebuild()
