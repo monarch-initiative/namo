@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-23T13:36:36
+# Generation date: 2026-12-23T16:29:01
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -4239,7 +4239,7 @@ class BiologicalOrganizationLevelEnum(EnumDefinitionImpl):
 
 class UnclassifiedReasonEnum(EnumDefinitionImpl):
     """
-    Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)
+    Why a model system has been given no more specific class than UnclassifiedModelSystem.
     """
     SOURCE_DOES_NOT_STATE = PermissibleValue(
         text="SOURCE_DOES_NOT_STATE",
@@ -4250,7 +4250,7 @@ class UnclassifiedReasonEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="UnclassifiedReasonEnum",
-        description="Why a model system has been given no more specific class than UnclassifiedModelSystem. (namo#55)",
+        description="Why a model system has been given no more specific class than UnclassifiedModelSystem.",
     )
 
 class ComputationalSpatialStructureEnum(EnumDefinitionImpl):
