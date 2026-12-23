@@ -74,7 +74,7 @@ The source of truth is the LinkML schema at `src/namo/schema/namo.yaml`. All oth
 
 1. **LinkML Schema** (`src/namo/schema/namo.yaml`): Defines the ontology structure with classes like:
    - `Dataset`: Top-level container for model systems and studies
-   - `ModelSystem`: Abstract base for every kind of model system. Its direct children are AnimalModel, ExplantSystem, CellularSystem, MicrophysiologicalSystem, CellFreeSystem and InSilicoModel
+   - `ModelSystem`: Abstract base for every kind of model system. Its direct children are CellularSystem, MicrophysiologicalSystem, CellFreeSystem, InSilicoModel, ExplantSystem and AnimalModel
    - `Study`: Research investigation with context, perturbations, endpoints
    - `NamedThing`: Base class for identifiable entities
 
