@@ -1,0 +1,26 @@
+# A model system that two databases hold, each under its own identifier and
+# title (monarch-initiative/namo#153). CAMERA lists it as entry 5 and
+# NAMs.network as entry 288. The titles and identifiers are the databases' own;
+# the description is limited to what CAMERA's entry states.
+id: "twodcellculture:keratinosens"
+name: "KeratinoSens assay"
+description: >-
+  A stably transfected human keratinocyte cell line derived from HaCaT cells,
+  carrying a luciferase reporter gene under the control of the antioxidant
+  response element, used in the KeratinoSens test method (OECD TG 442D).
+type: "TwoDCellCulture"
+cell_source:
+  - "IMMORTALIZED_CELL_LINE"
+database_entries:
+  - database:
+      name: "CAMERA"
+      url: "https://camera.od.nih.gov/"
+    entry_id: "5"
+    url: "https://camera.od.nih.gov/method-detail/5"
+    name_in_database: "KeratinoSens Assay"
+  - database:
+      name: "NAMs.network"
+      url: "https://nams.network/"
+    entry_id: "288"
+    url: "https://nams.network/details/288"
+    name_in_database: "KeratinoSens™ test method"

@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-23T16:29:01
+# Generation date: 2026-12-27T21:02:35
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -717,6 +717,7 @@ class ModelSystem(NamedThing):
     protocols: Optional[Union[Union[str, ProtocolId], list[Union[str, ProtocolId]]]] = empty_list()
     studies: Optional[Union[Union[str, StudyId], list[Union[str, StudyId]]]] = empty_list()
     references: Optional[Union[dict[Union[str, ReferenceId], Union[dict, "Reference"]], list[Union[dict, "Reference"]]]] = empty_dict()
+    database_entries: Optional[Union[Union[dict, "DatabaseEntry"], list[Union[dict, "DatabaseEntry"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if not isinstance(self.models, list):
@@ -732,6 +733,10 @@ class ModelSystem(NamedThing):
         self.studies = [v if isinstance(v, StudyId) else StudyId(v) for v in self.studies]
 
         self._normalize_inlined_as_list(slot_name="references", slot_type=Reference, key_name="id", keyed=True)
+
+        if not isinstance(self.database_entries, list):
+            self.database_entries = [self.database_entries] if self.database_entries is not None else []
+        self.database_entries = [v if isinstance(v, DatabaseEntry) else DatabaseEntry(**as_dict(v)) for v in self.database_entries]
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)
@@ -3503,6 +3508,74 @@ class Reference(YAMLRoot):
 
 
 @dataclass(repr=False)
+class Database(YAMLRoot):
+    """
+    A database, catalogue or registry outside NAMO, named so that a record can point at it. It says which database is
+    meant and where to find it, and nothing about what the database holds.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["Database"]
+    class_class_curie: ClassVar[str] = "namo:Database"
+    class_name: ClassVar[str] = "Database"
+    class_model_uri: ClassVar[URIRef] = NAMO.Database
+
+    name: str = None
+    url: Optional[Union[str, URI]] = None
+    registry_id: Optional[Union[str, URIorCURIE]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self.url is not None and not isinstance(self.url, URI):
+            self.url = URI(self.url)
+
+        if self.registry_id is not None and not isinstance(self.registry_id, URIorCURIE):
+            self.registry_id = URIorCURIE(self.registry_id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class DatabaseEntry(YAMLRoot):
+    """
+    One entry for a model system in a database that holds it: which database, the entry's identifier and page there,
+    and what the database calls it.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["DatabaseEntry"]
+    class_class_curie: ClassVar[str] = "namo:DatabaseEntry"
+    class_name: ClassVar[str] = "DatabaseEntry"
+    class_model_uri: ClassVar[URIRef] = NAMO.DatabaseEntry
+
+    database: Union[dict, Database] = None
+    entry_id: Optional[str] = None
+    url: Optional[Union[str, URI]] = None
+    name_in_database: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.database):
+            self.MissingRequiredField("database")
+        if not isinstance(self.database, Database):
+            self.database = Database(**as_dict(self.database))
+
+        if self.entry_id is not None and not isinstance(self.entry_id, str):
+            self.entry_id = str(self.entry_id)
+
+        if self.url is not None and not isinstance(self.url, URI):
+            self.url = URI(self.url)
+
+        if self.name_in_database is not None and not isinstance(self.name_in_database, str):
+            self.name_in_database = str(self.name_in_database)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class BiolinkEntity(YAMLRoot):
     """
     Abstract parent for NAMO classes that stand in for a class in the Biolink Model.
@@ -4730,6 +4803,9 @@ slots.modelSystem__studies = Slot(uri=NAMO.studies, name="modelSystem__studies",
 slots.modelSystem__references = Slot(uri=NAMO.references, name="modelSystem__references", curie=NAMO.curie('references'),
                    model_uri=NAMO.modelSystem__references, domain=None, range=Optional[Union[dict[Union[str, ReferenceId], Union[dict, Reference]], list[Union[dict, Reference]]]])
 
+slots.modelSystem__database_entries = Slot(uri=NAMO.database_entries, name="modelSystem__database_entries", curie=NAMO.curie('database_entries'),
+                   model_uri=NAMO.modelSystem__database_entries, domain=None, range=Optional[Union[Union[dict, DatabaseEntry], list[Union[dict, DatabaseEntry]]]])
+
 slots.animalModel__species = Slot(uri=NAMO.species, name="animalModel__species", curie=NAMO.curie('species'),
                    model_uri=NAMO.animalModel__species, domain=None, range=Union[dict, OrganismTaxon])
 
@@ -5443,6 +5519,27 @@ slots.reference__year = Slot(uri=NAMO.year, name="reference__year", curie=NAMO.c
 
 slots.reference__url = Slot(uri=NAMO.url, name="reference__url", curie=NAMO.curie('url'),
                    model_uri=NAMO.reference__url, domain=None, range=Optional[Union[str, URI]])
+
+slots.database__name = Slot(uri=NAMO.name, name="database__name", curie=NAMO.curie('name'),
+                   model_uri=NAMO.database__name, domain=None, range=str)
+
+slots.database__url = Slot(uri=NAMO.url, name="database__url", curie=NAMO.curie('url'),
+                   model_uri=NAMO.database__url, domain=None, range=Optional[Union[str, URI]])
+
+slots.database__registry_id = Slot(uri=NAMO.registry_id, name="database__registry_id", curie=NAMO.curie('registry_id'),
+                   model_uri=NAMO.database__registry_id, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.databaseEntry__database = Slot(uri=NAMO.database, name="databaseEntry__database", curie=NAMO.curie('database'),
+                   model_uri=NAMO.databaseEntry__database, domain=None, range=Union[dict, Database])
+
+slots.databaseEntry__entry_id = Slot(uri=NAMO.entry_id, name="databaseEntry__entry_id", curie=NAMO.curie('entry_id'),
+                   model_uri=NAMO.databaseEntry__entry_id, domain=None, range=Optional[str])
+
+slots.databaseEntry__url = Slot(uri=NAMO.url, name="databaseEntry__url", curie=NAMO.curie('url'),
+                   model_uri=NAMO.databaseEntry__url, domain=None, range=Optional[Union[str, URI]])
+
+slots.databaseEntry__name_in_database = Slot(uri=NAMO.name_in_database, name="databaseEntry__name_in_database", curie=NAMO.curie('name_in_database'),
+                   model_uri=NAMO.databaseEntry__name_in_database, domain=None, range=Optional[str])
 
 slots.quantityValue__has_numeric_value = Slot(uri=BIOLINK.has_numeric_value, name="quantityValue__has_numeric_value", curie=BIOLINK.curie('has_numeric_value'),
                    model_uri=NAMO.quantityValue__has_numeric_value, domain=None, range=Optional[float])
