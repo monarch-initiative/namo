@@ -1,0 +1,8 @@
+# Invalid: a database entry must say which database it is in. An identifier
+# alone, such as 5, means nothing without the database that issued it.
+id: "twodcellculture:keratinosens-no-database"
+name: "KeratinoSens assay"
+type: "TwoDCellCulture"
+database_entries:
+  - entry_id: "5"
+    url: "https://camera.od.nih.gov/method-detail/5"

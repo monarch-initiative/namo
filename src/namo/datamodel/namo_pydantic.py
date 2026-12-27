@@ -1379,7 +1379,7 @@ class NamedThing(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["NamedThing"] = Field(default="NamedThing", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1507,7 +1507,7 @@ class Study(NamedThing):
     plan_comparators: Optional[str] = Field(default=None, description="""What the study compares its results against. A comparator may be one of the study's own arms, such as untreated, control-treated, unedited or gene-corrected cells, or a healthy donor's line; or a reference from outside the study, such as human data, another model system, or, where one exists, a gold-standard assay or a high-quality reference system. A study often needs several comparators, especially in a field where no reference is yet accepted as standard.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Study"] = Field(default="Study", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1657,9 +1657,10 @@ class ModelSystem(NamedThing):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ModelSystem"] = Field(default="ModelSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1684,9 +1685,10 @@ class AnimalModel(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["AnimalModel"] = Field(default="AnimalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1735,9 +1737,10 @@ class CellularSystem(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellularSystem"] = Field(default="CellularSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1778,9 +1781,10 @@ class TwoDCellCulture(CellularSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["TwoDCellCulture"] = Field(default="TwoDCellCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1821,9 +1825,10 @@ class ThreeDCellCulture(CellularSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ThreeDCellCulture"] = Field(default="ThreeDCellCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1864,9 +1869,10 @@ class CoCulture(CellularSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CoCulture"] = Field(default="CoCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1913,9 +1919,10 @@ class Organoid(ThreeDCellCulture):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Organoid"] = Field(default="Organoid", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -1961,9 +1968,10 @@ class MicrophysiologicalSystem(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MicrophysiologicalSystem"] = Field(default="MicrophysiologicalSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2010,9 +2018,10 @@ class OrganOnChip(MicrophysiologicalSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["OrganOnChip"] = Field(default="OrganOnChip", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2061,9 +2070,10 @@ class TissueOnChip(MicrophysiologicalSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["TissueOnChip"] = Field(default="TissueOnChip", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2095,9 +2105,10 @@ class CellFreeSystem(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellFreeSystem"] = Field(default="CellFreeSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2118,9 +2129,10 @@ class BiochemicalAssay(CellFreeSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiochemicalAssay"] = Field(default="BiochemicalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2141,9 +2153,10 @@ class PeptideReactivityAssay(BiochemicalAssay):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PeptideReactivityAssay"] = Field(default="PeptideReactivityAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2164,9 +2177,10 @@ class SimulatedFluidSystem(CellFreeSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["SimulatedFluidSystem"] = Field(default="SimulatedFluidSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2187,9 +2201,10 @@ class PhysicochemicalAssay(CellFreeSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PhysicochemicalAssay"] = Field(default="PhysicochemicalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2282,9 +2297,10 @@ class ExplantSystem(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ExplantSystem"] = Field(default="ExplantSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2329,9 +2345,10 @@ class PrecisionCutTissueSlice(ExplantSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PrecisionCutTissueSlice"] = Field(default="PrecisionCutTissueSlice", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2357,9 +2374,10 @@ class InSilicoModel(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["InSilicoModel"] = Field(default="InSilicoModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2449,9 +2467,10 @@ class QSARModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["QSARModel"] = Field(default="QSARModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2477,9 +2496,10 @@ class MolecularModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MolecularModel"] = Field(default="MolecularModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2588,9 +2608,10 @@ class PBPKModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PBPKModel"] = Field(default="PBPKModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2665,9 +2686,10 @@ class DigitalTwin(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["DigitalTwin"] = Field(default="DigitalTwin", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2694,9 +2716,10 @@ class MLModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MLModel"] = Field(default="MLModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2728,9 +2751,10 @@ class KineticModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["KineticModel"] = Field(default="KineticModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2788,9 +2812,10 @@ class LogicalModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["LogicalModel"] = Field(default="LogicalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2861,9 +2886,10 @@ class AgentBasedModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["AgentBasedModel"] = Field(default="AgentBasedModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -2923,9 +2949,10 @@ class BiomechanicalModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiomechanicalModel"] = Field(default="BiomechanicalModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3025,9 +3052,10 @@ class RuleBasedModel(KineticModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["RuleBasedModel"] = Field(default="RuleBasedModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3067,9 +3095,10 @@ class BayesianNetworkModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BayesianNetworkModel"] = Field(default="BayesianNetworkModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3094,9 +3123,10 @@ class ComputationalFluidDynamicsModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ComputationalFluidDynamicsModel"] = Field(default="ComputationalFluidDynamicsModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3121,9 +3151,10 @@ class CompartmentalPKModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CompartmentalPKModel"] = Field(default="CompartmentalPKModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3151,9 +3182,10 @@ class MetabolicModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MetabolicModel"] = Field(default="MetabolicModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3259,9 +3291,10 @@ class QuantitativeKERModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["QuantitativeKERModel"] = Field(default="QuantitativeKERModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3499,9 +3532,10 @@ class QuantitativeAOPModel(InSilicoModel):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["QuantitativeAOPModel"] = Field(default="QuantitativeAOPModel", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3534,9 +3568,10 @@ class UnclassifiedModelSystem(ModelSystem):
     protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["UnclassifiedModelSystem"] = Field(default="UnclassifiedModelSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3678,7 +3713,7 @@ class Protocol(NamedThing):
     references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Protocol"] = Field(default="Protocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3706,7 +3741,7 @@ class ProtocolStep(NamedThing):
          'domain_of': ['ProtocolStep']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ProtocolStep"] = Field(default="ProtocolStep", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3733,7 +3768,7 @@ class ProtocolReagent(NamedThing):
     supplier: Optional[str] = Field(default=None, description="""The supplier and catalogue number, where the protocol depends on a particular product, as protocols using a proprietary matrix or conditioned medium often do.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProtocolReagent']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ProtocolReagent"] = Field(default="ProtocolReagent", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3785,7 +3820,7 @@ class DerivationProtocol(Protocol):
     references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["DerivationProtocol"] = Field(default="DerivationProtocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3871,7 +3906,7 @@ class TestMethodProtocol(Protocol):
     references: Optional[list[Reference]] = Field(default=None, description="""Publications that describe this protocol, such as the paper or guideline it was published in.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["TestMethodProtocol"] = Field(default="TestMethodProtocol", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -3954,7 +3989,7 @@ class KeyEventReference(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    name: str = Field(default=..., description="""The key event as the source names it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity']} })
+    name: str = Field(default=..., description="""The key event as the source names it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity']} })
     key_event: Optional[str] = Field(default=None, description="""The AOP-Wiki key event, e.g. aop.events:36. Leave it empty where the source's wording could match more than one key event.""", json_schema_extra = { "linkml_meta": {'domain_of': ['KeyEventReference']} })
 
 
@@ -3984,7 +4019,7 @@ class PBPKCompartment(NamedThing):
     partition_coefficient: Optional[float] = Field(default=None, description="""Tissue-to-plasma partition coefficient""", json_schema_extra = { "linkml_meta": {'domain_of': ['PBPKCompartment']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PBPKCompartment"] = Field(default="PBPKCompartment", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4039,7 +4074,7 @@ class MicrofluidicDesign(NamedThing):
     special_features: Optional[list[str]] = Field(default=None, description="""Additional special features of the device (e.g., valves, mixers, gradient generators)""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicrofluidicDesign']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MicrofluidicDesign"] = Field(default="MicrofluidicDesign", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4075,7 +4110,7 @@ class MechanicalStimulation(NamedThing):
     duration_minutes: Optional[float] = Field(default=None, description="""Duration of mechanical stimulation in minutes""", json_schema_extra = { "linkml_meta": {'domain_of': ['MechanicalStimulation']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MechanicalStimulation"] = Field(default="MechanicalStimulation", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4171,7 +4206,7 @@ class Endpoint(NamedThing):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Endpoint"] = Field(default="Endpoint", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4200,7 +4235,7 @@ class BiologicalSystem(NamedThing):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["BiologicalSystem"] = Field(default="BiologicalSystem", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4266,7 +4301,7 @@ class MolecularSimilarity(NamedThing):
     statistical_significance: Optional[StatisticalSignificance] = Field(default=None, description="""Statistical measures of significance for the molecular similarity.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularSimilarity']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["MolecularSimilarity"] = Field(default="MolecularSimilarity", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4285,7 +4320,7 @@ class PathwayConcordance(NamedThing):
     enrichment_statistics: Optional[list[EnrichmentStatistics]] = Field(default=None, description="""Statistical measures of pathway enrichment.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PathwayConcordance']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PathwayConcordance"] = Field(default="PathwayConcordance", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4312,7 +4347,7 @@ class PhenotypeOverlap(NamedThing):
          'domain_of': ['PhenotypeOverlap']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["PhenotypeOverlap"] = Field(default="PhenotypeOverlap", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4337,7 +4372,7 @@ class CellTypeCoverage(NamedThing):
     single_cell_method: Optional[str] = Field(default=None, description="""Method used for single-cell analysis (e.g., scRNA-seq, flow cytometry).""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellTypeCoverage']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["CellTypeCoverage"] = Field(default="CellTypeCoverage", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4356,7 +4391,7 @@ class FunctionalParity(NamedThing):
     dose_response_similarity: Optional[DoseResponseSimilarity] = Field(default=None, description="""Comparison of dose-response relationships for therapeutic compounds.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FunctionalParity']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["FunctionalParity"] = Field(default="FunctionalParity", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4376,7 +4411,7 @@ class ReproducibilityAssessment(NamedThing):
     quality_control_metrics: Optional[list[QualityControlMetric]] = Field(default=None, description="""List of quality control measures and their values.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReproducibilityAssessment']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ReproducibilityAssessment"] = Field(default="ReproducibilityAssessment", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4396,7 +4431,7 @@ class Gene(NamedThing):
     adjusted_p_value: Optional[float] = Field(default=None, description="""Multiple testing corrected p-value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Gene', 'StatisticalSignificance']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Gene"] = Field(default="Gene", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4414,7 +4449,7 @@ class Pathway(NamedThing):
     enrichment_score: Optional[float] = Field(default=None, description="""Statistical enrichment score for the pathway.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Pathway', 'EnrichmentStatistics']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["Pathway"] = Field(default="Pathway", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4588,7 +4623,7 @@ class FunctionalAssay(NamedThing):
     methodology: Optional[str] = Field(default=None, description="""Detailed methodology for the assay.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularSimilarity', 'FunctionalAssay']} })
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["FunctionalAssay"] = Field(default="FunctionalAssay", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
@@ -4630,7 +4665,38 @@ class Reference(ConfiguredBaseModel):
     authors: Optional[list[str]] = Field(default=None, description="""Authors of the publication""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference']} })
     journal: Optional[str] = Field(default=None, description="""Journal or publication venue""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference']} })
     year: Optional[int] = Field(default=None, description="""Publication year""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference']} })
-    url: Optional[str] = Field(default=None, description="""URL to access the publication""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference']} })
+    url: Optional[str] = Field(default=None, description="""URL to access the publication""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference', 'Database', 'DatabaseEntry']} })
+
+
+class Database(ConfiguredBaseModel):
+    """
+    A database, catalogue or registry outside NAMO, named so that a record can point at it. It says which database is meant and where to find it, and nothing about what the database holds.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    name: str = Field(default=..., description="""The database's name, as the database gives it, e.g. CAMERA.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity']} })
+    url: Optional[str] = Field(default=None, description="""The database's home page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference', 'Database', 'DatabaseEntry']} })
+    registry_id: Optional[str] = Field(default=None, description="""An identifier for the database in a registry of databases, where it has one. It lets two records be seen to name the same database when they spell its name differently.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Database']} })
+
+
+class DatabaseEntry(ConfiguredBaseModel):
+    """
+    One entry for a model system in a database that holds it: which database, the entry's identifier and page there, and what the database calls it.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['An entry is a listing of the model system itself. A database '
+                      'whose data a model system was compared against, or was built '
+                      'from, is not one of its entries.',
+                      'A database of test methods lists a method and not the system '
+                      'the method runs on. Its entry is recorded on the model system '
+                      'the method uses.',
+                      "A vendor's catalogue page for a product is not an entry, and "
+                      'neither is the place a curator came across the model system.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo'})
+
+    database: Database = Field(default=..., description="""The database that holds the entry.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatabaseEntry']} })
+    entry_id: Optional[str] = Field(default=None, description="""The database's own identifier for the entry, written as the database writes it, e.g. 288. Leave it out for a database that gives its entries no identifier.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatabaseEntry']} })
+    url: Optional[str] = Field(default=None, description="""The entry's page in the database.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference', 'Database', 'DatabaseEntry']} })
+    name_in_database: Optional[str] = Field(default=None, description="""The entry's title as the database gives it. It can differ from the model system's `name`, and from the title another database gives the same model system.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatabaseEntry']} })
 
 
 class BiolinkEntity(ConfiguredBaseModel):
@@ -4641,7 +4707,7 @@ class BiolinkEntity(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4656,7 +4722,7 @@ class OrganismTaxon(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4671,7 +4737,7 @@ class Cell(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4686,7 +4752,7 @@ class GrossAnatomicalStructure(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4701,7 +4767,7 @@ class Disease(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4716,7 +4782,7 @@ class PhenotypicFeature(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4731,7 +4797,7 @@ class LifeStage(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4746,7 +4812,7 @@ class EnvironmentalExposure(BiolinkEntity):
 
     id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
          'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'BiolinkEntity'],
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
 
@@ -4838,6 +4904,8 @@ FunctionalAssay.model_rebuild()
 DoseResponseSimilarity.model_rebuild()
 QualityControlMetric.model_rebuild()
 Reference.model_rebuild()
+Database.model_rebuild()
+DatabaseEntry.model_rebuild()
 BiolinkEntity.model_rebuild()
 OrganismTaxon.model_rebuild()
 Cell.model_rebuild()

@@ -465,6 +465,16 @@ classes:
         description: >-
           Literature references that describe, validate, or support this model
           system
+      database_entries:
+        range: DatabaseEntry
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The entries for this model system in databases that hold it, one
+          item per entry. A database that lists the model system more than
+          once, for example once per endpoint, gets one item for each entry.
+          Two records that name the same entry describe the same model system.
+          A publication goes in `references`, not here.
 
   AnimalModel:
     is_a: ModelSystem
@@ -3056,6 +3066,66 @@ classes:
         range: uri
         description: >-
           URL to access the publication
+
+  Database:
+    description: >-
+      A database, catalogue or registry outside NAMO, named so that a record
+      can point at it. It says which database is meant and where to find it,
+      and nothing about what the database holds.
+    attributes:
+      name:
+        required: true
+        description: >-
+          The database's name, as the database gives it, e.g. CAMERA.
+      url:
+        range: uri
+        description: >-
+          The database's home page.
+      registry_id:
+        range: uriorcurie
+        description: >-
+          An identifier for the database in a registry of databases, where it
+          has one. It lets two records be seen to name the same database when
+          they spell its name differently.
+
+  DatabaseEntry:
+    description: >-
+      One entry for a model system in a database that holds it: which
+      database, the entry's identifier and page there, and what the database
+      calls it.
+    comments:
+      - >-
+        An entry is a listing of the model system itself. A database whose
+        data a model system was compared against, or was built from, is not
+        one of its entries.
+      - >-
+        A database of test methods lists a method and not the system the
+        method runs on. Its entry is recorded on the model system the method
+        uses.
+      - >-
+        A vendor's catalogue page for a product is not an entry, and neither
+        is the place a curator came across the model system.
+    attributes:
+      database:
+        range: Database
+        required: true
+        inlined: true
+        description: >-
+          The database that holds the entry.
+      entry_id:
+        description: >-
+          The database's own identifier for the entry, written as the database
+          writes it, e.g. 288. Leave it out for a database that gives its
+          entries no identifier.
+      url:
+        range: uri
+        description: >-
+          The entry's page in the database.
+      name_in_database:
+        description: >-
+          The entry's title as the database gives it. It can differ from the
+          model system's `name`, and from the title another database gives
+          the same model system.
 
   # ==========================================
   # BIOLINK-MAPPED CLASSES
