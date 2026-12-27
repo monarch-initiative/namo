@@ -18,8 +18,8 @@ changes:
     summary: Database is added, to name a database outside NAMO
     reason: >-
       A database entry has to say which database it is in. Database holds the
-      database's name, its home page and, where it has one, its identifier in
-      a registry of databases. It is its own class, not a string on
+      database's name, its home page and, where the NAMs Registry has a record
+      for it, its id there. It is its own class, not a string on
       DatabaseEntry, so that any other part of the schema that needs to name
       an outside database can use the same one; namo#117 asks for that for the
       database a benchmarking comparison was made against (namo#153).

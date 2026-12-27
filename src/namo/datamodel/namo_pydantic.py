@@ -4676,7 +4676,7 @@ class Database(ConfiguredBaseModel):
 
     name: str = Field(default=..., description="""The database's name, as the database gives it, e.g. CAMERA.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity']} })
     url: Optional[str] = Field(default=None, description="""The database's home page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Reference', 'Database', 'DatabaseEntry']} })
-    registry_id: Optional[str] = Field(default=None, description="""An identifier for the database in a registry of databases, where it has one. It lets two records be seen to name the same database when they spell its name differently.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Database']} })
+    registry_id: Optional[str] = Field(default=None, description="""The database's id in the NAMs Registry (https://github.com/monarch-initiative/nams-registry), which keeps one record for each database in its `resources/` folder, e.g. camera. Leave it out for a database the NAMs Registry has no record for. It lets two records be seen to name the same database when they spell its name differently.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Database']} })
 
 
 class DatabaseEntry(ConfiguredBaseModel):

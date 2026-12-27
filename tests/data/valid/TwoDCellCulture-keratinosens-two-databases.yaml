@@ -15,12 +15,14 @@ database_entries:
   - database:
       name: "CAMERA"
       url: "https://camera.od.nih.gov/"
+      registry_id: "camera"
     entry_id: "5"
     url: "https://camera.od.nih.gov/method-detail/5"
     name_in_database: "KeratinoSens Assay"
   - database:
       name: "NAMs.network"
       url: "https://nams.network/"
+      registry_id: "namsnetwork"
     entry_id: "288"
     url: "https://nams.network/details/288"
     name_in_database: "KeratinoSens™ test method"
