@@ -4670,7 +4670,7 @@ class Reference(ConfiguredBaseModel):
 
 class Database(ConfiguredBaseModel):
     """
-    A database, catalogue or registry outside NAMO, named so that a record can point at it. It says which database is meant and where to find it, and nothing about what the database holds.
+    A database, catalogue or registry outside NAMO, named so that a record can point at it. It says which database is meant and where to find it. A description of the database itself, such as what it covers, who maintains it and how it is accessed, belongs in the database's record in the NAMs Registry, which `registry_id` names.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 

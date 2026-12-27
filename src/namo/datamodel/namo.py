@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-27T21:48:56
+# Generation date: 2026-12-27T21:50:07
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -3511,7 +3511,8 @@ class Reference(YAMLRoot):
 class Database(YAMLRoot):
     """
     A database, catalogue or registry outside NAMO, named so that a record can point at it. It says which database is
-    meant and where to find it, and nothing about what the database holds.
+    meant and where to find it. A description of the database itself, such as what it covers, who maintains it and how
+    it is accessed, belongs in the database's record in the NAMs Registry, which `registry_id` names.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
