@@ -3082,10 +3082,12 @@ classes:
         description: >-
           The database's home page.
       registry_id:
-        range: uriorcurie
         description: >-
-          An identifier for the database in a registry of databases, where it
-          has one. It lets two records be seen to name the same database when
+          The database's id in the NAMs Registry
+          (https://github.com/monarch-initiative/nams-registry), which keeps
+          one record for each database in its `resources/` folder, e.g.
+          camera. Leave it out for a database the NAMs Registry has no record
+          for. It lets two records be seen to name the same database when
           they spell its name differently.
 
   DatabaseEntry:

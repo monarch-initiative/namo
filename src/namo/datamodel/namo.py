@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-27T21:02:35
+# Generation date: 2026-12-27T21:48:56
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -3522,7 +3522,7 @@ class Database(YAMLRoot):
 
     name: str = None
     url: Optional[Union[str, URI]] = None
-    registry_id: Optional[Union[str, URIorCURIE]] = None
+    registry_id: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.name):
@@ -3533,8 +3533,8 @@ class Database(YAMLRoot):
         if self.url is not None and not isinstance(self.url, URI):
             self.url = URI(self.url)
 
-        if self.registry_id is not None and not isinstance(self.registry_id, URIorCURIE):
-            self.registry_id = URIorCURIE(self.registry_id)
+        if self.registry_id is not None and not isinstance(self.registry_id, str):
+            self.registry_id = str(self.registry_id)
 
         super().__post_init__(**kwargs)
 
@@ -5527,7 +5527,7 @@ slots.database__url = Slot(uri=NAMO.url, name="database__url", curie=NAMO.curie(
                    model_uri=NAMO.database__url, domain=None, range=Optional[Union[str, URI]])
 
 slots.database__registry_id = Slot(uri=NAMO.registry_id, name="database__registry_id", curie=NAMO.curie('registry_id'),
-                   model_uri=NAMO.database__registry_id, domain=None, range=Optional[Union[str, URIorCURIE]])
+                   model_uri=NAMO.database__registry_id, domain=None, range=Optional[str])
 
 slots.databaseEntry__database = Slot(uri=NAMO.database, name="databaseEntry__database", curie=NAMO.curie('database'),
                    model_uri=NAMO.databaseEntry__database, domain=None, range=Union[dict, Database])
