@@ -1,0 +1,25 @@
+changes:
+  - elements:
+      - database_entries
+      - DatabaseEntry
+    summary: A model system can list the databases that hold it, with database_entries
+    reason: >-
+      One model system is often held by several databases, each under its own
+      identifier and title: the KeratinoSens assay is entry 5 in CAMERA and
+      entry 288 in NAMs.network. ModelSystem had references for publications
+      and nothing for a database entry, so a record could not say which
+      databases hold it or what each one calls it. Two records that name the
+      same entry describe the same model system, which is what a merge of
+      duplicate records rests on. A database that lists a model system more
+      than once gets one item per entry, so each keeps its own page and
+      title. The slot is optional and existing records stay valid (namo#153).
+  - elements:
+      - Database
+    summary: Database is added, to name a database outside NAMO
+    reason: >-
+      A database entry has to say which database it is in. Database holds the
+      database's name, its home page and, where it has one, its identifier in
+      a registry of databases. It is its own class, not a string on
+      DatabaseEntry, so that any other part of the schema that needs to name
+      an outside database can use the same one; namo#117 asks for that for the
+      database a benchmarking comparison was made against (namo#153).
