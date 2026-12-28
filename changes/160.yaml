@@ -1,0 +1,18 @@
+changes:
+  - elements:
+      - AirLiquidInterfaceCulture
+      - CellularSystem
+    summary: AirLiquidInterfaceCulture is added for cells grown on a permeable support and exposed to air
+    reason: >-
+      A culture at the air-liquid interface could only be typed as 2D or 3D
+      cell culture. The literature calls the format 2D, 2.5D and 3D, and
+      neither class says what defines it, which is the exposure of the cells'
+      apical surface to air. It is now a class of its own beside both, and the
+      description of CellularSystem names it. Cultures of two or more cell
+      types stay CoCulture, and reconstructed human epidermis and cornea-like
+      epithelium stay ThreeDCellCulture, until namo#159 settles whether they
+      belong in the class.
+    migration: >-
+      Existing records stay valid. Retype a TwoDCellCulture or
+      ThreeDCellCulture record as AirLiquidInterfaceCulture when its cells
+      grow on a permeable support with their apical surface exposed to air.
