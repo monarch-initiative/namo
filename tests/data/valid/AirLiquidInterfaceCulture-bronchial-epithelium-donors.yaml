@@ -1,0 +1,43 @@
+# An air-liquid interface culture written from a paper that describes how it was
+# grown (namo#159). The paper calls these cultures 3D; others call the same
+# format 2D or 2.5D, which is why it has a class of its own.
+#
+# The paper also studies SmallAir cultures, bought ready-made from another
+# supplier. They are a different model system and are not described here.
+#
+# cell_source: the paper calls the cells primary and says the cultures derive
+# from basal cells, which are tissue-resident progenitors. It does not say
+# which value fits, so the parent of PRIMARY and ADULT_STEM_CELL_DERIVED is used.
+id: "airliquidinterfaceculture:bronchial_epithelium_donors"
+name: "Human bronchial epithelial culture at the air-liquid interface"
+description: >-
+  Normal human bronchial epithelial cells from five donors, seeded on
+  collagen-coated membrane inserts and air-lifted after three days, where they
+  form an epithelium with ciliated and goblet cells. Used to compare
+  morphology, barrier function, cilia beating and cytochrome P450 activity
+  between donors.
+type: "AirLiquidInterfaceCulture"
+cell_types:
+  - id: "CL:0000067"
+    name: "ciliated epithelial cell"
+  - id: "CL:0002370"
+    name: "respiratory tract goblet cell"
+cell_source:
+  - SOMATIC_TISSUE_DERIVED
+cell_source_description: >-
+  Primary normal human bronchial epithelial cells from five donors: one
+  smoker, two nonsmokers and two of unknown smoking status (Lonza)
+differentiation_method: >-
+  Air-lift: after 3 days submerged, the apical medium is removed and the basal
+  medium replaced with PneumaCult-ALI medium. Cultures were considered mature
+  after 4 weeks at the air-liquid interface.
+culture_conditions: >-
+  50,000 cells seeded on a 6.5 mm collagen I-coated Transwell insert with
+  0.4 um pores; 37 C, 5% CO2 and 90% relative humidity; basal medium renewed
+  every 2 or 3 days.
+references:
+  - id: "PMID:34345837"
+    title: "Comparison of the basic morphology and function of 3D lung epithelial cultures derived from several donors."
+    journal: "Curr Res Toxicol"
+    year: 2020
+    url: "https://doi.org/10.1016/j.crtox.2020.08.002"

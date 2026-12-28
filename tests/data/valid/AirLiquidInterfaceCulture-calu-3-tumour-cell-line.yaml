@@ -4,12 +4,12 @@
 # adenocarcinoma (Cellosaurus CVCL_0609). Without donor_disease, a query for
 # tumour-derived models would miss it, because nothing in cell_source says so
 # (namo#124).
-id: "twodcellculture:calu_3_ali"
+id: "airliquidinterfaceculture:calu_3_ali"
 name: "Calu-3 monolayer at the air-liquid interface"
 description: >-
   The Calu-3 lung adenocarcinoma cell line grown as a monolayer at the
   air-liquid interface, a model of the airway epithelial barrier.
-type: "TwoDCellCulture"
+type: "AirLiquidInterfaceCulture"
 cell_source:
   - IMMORTALIZED_CELL_LINE
 cell_source_description: "Calu-3 (Cellosaurus CVCL_0609)"

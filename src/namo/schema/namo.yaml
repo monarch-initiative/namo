@@ -74,6 +74,10 @@ description: |
   - **[2D Cell Cultures](TwoDCellCulture.md)**: Monolayer cell culture systems with specialized
     configurations, substrates, and culture conditions optimized for specific applications.
 
+  - **[Air-Liquid Interface Cultures](AirLiquidInterfaceCulture.md)**: Cells grown on a permeable
+    support with their apical surface exposed to air, such as airway epithelium used to test
+    inhaled aerosols, gases and particles.
+
   - **[Co-Culture Systems](CoCulture.md)**: Multi-cell-type culture systems that model cellular
     interactions, tissue interfaces, and organ-level communication pathways.
 
@@ -528,9 +532,9 @@ classes:
     is_a: ModelSystem
     description: >-
       Cell-based model systems that use living cells to model biological processes.
-      Includes 2D cultures, 3D systems, and co-cultures. Use this class
-      directly when the source says the model is a cell culture and does not
-      say in what format the cells are grown.
+      Includes 2D cultures, 3D systems, air-liquid interface cultures, and
+      co-cultures. Use this class directly when the source says the model is a cell culture and does not say
+      in what format the cells are grown.
     comments:
       - >-
         MIACA (Minimum Information About a Cellular Assay) is a reporting
@@ -597,6 +601,46 @@ classes:
       size_range:
         description: >-
           Typical size range of 3D structures
+
+  AirLiquidInterfaceCulture:
+    is_a: CellularSystem
+    description: >-
+      A cell culture grown on a permeable support, such as a membrane insert,
+      with the apical surface of the cells exposed to air and their basal side
+      in contact with culture medium. The cells may form a single layer, a
+      pseudostratified epithelium or a multilayered tissue. The exposure to
+      air lets airway cells differentiate, and lets aerosols, gases and
+      particles reach the cells directly.
+    aliases:
+      - ALI culture
+      - air-lifted culture
+    comments:
+      - >-
+        A class of its own, beside TwoDCellCulture and ThreeDCellCulture,
+        because the literature calls these cultures 2D, 2.5D and 3D, and what
+        defines them is the exposure to air rather than the number of
+        dimensions. Use this class whichever of those a source says.
+        (namo#159)
+      - >-
+        Cells taken from an organoid and grown as a layer at an air-liquid
+        interface are this class. Organoids or pieces of tissue embedded in a
+        matrix, such as collagen, on an insert are not, although that method
+        is also called an air-liquid interface culture: use Organoid,
+        ThreeDCellCulture or ExplantSystem, whichever fits.
+      - >-
+        A microfluidic device with an air-liquid interface is a
+        MicrophysiologicalSystem. Record the interface as AIR_LIQUID in the
+        interface_type of its microfluidic_design.
+      - >-
+        Not settled in namo#159: whether this class should also take
+        air-liquid interface cultures of two or more cell types cultured
+        together, which are CoCulture for now, and reconstructed human
+        epidermis and cornea-like epithelium, which are ThreeDCellCulture for
+        now. One cell source that differentiates into several cell types, as
+        airway basal cells do, is not a co-culture.
+    see_also:
+      - https://doi.org/10.1089/aivt.2017.0034
+      - https://doi.org/10.1016/j.crtox.2020.08.002
 
   CoCulture:
     is_a: CellularSystem

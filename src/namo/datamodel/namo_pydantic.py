@@ -178,6 +178,13 @@ linkml_meta = LinkMLMeta({'default_prefix': 'namo',
                     '  configurations, substrates, and culture conditions '
                     'optimized for specific applications.\n'
                     '\n'
+                    '- **[Air-Liquid Interface '
+                    'Cultures](AirLiquidInterfaceCulture.md)**: Cells grown on a '
+                    'permeable\n'
+                    '  support with their apical surface exposed to air, such as '
+                    'airway epithelium used to test\n'
+                    '  inhaled aerosols, gases and particles.\n'
+                    '\n'
                     '- **[Co-Culture Systems](CoCulture.md)**: Multi-cell-type '
                     'culture systems that model cellular\n'
                     '  interactions, tissue interfaces, and organ-level '
@@ -1364,7 +1371,7 @@ class QAOPCoverageEnum(str, Enum):
 class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/monarch-initiative/namo'})
 
-    model_systems: Optional[list[Union[ModelSystem,AnimalModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,ExplantSystem,InSilicoModel,UnclassifiedModelSystem,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,PrecisionCutTissueSlice,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+    model_systems: Optional[list[Union[ModelSystem,AnimalModel,CellularSystem,MicrophysiologicalSystem,CellFreeSystem,ExplantSystem,InSilicoModel,UnclassifiedModelSystem,QSARModel,MolecularModel,PBPKModel,DigitalTwin,MLModel,KineticModel,LogicalModel,AgentBasedModel,BiomechanicalModel,BayesianNetworkModel,ComputationalFluidDynamicsModel,CompartmentalPKModel,MetabolicModel,QuantitativeKERModel,QuantitativeAOPModel,RuleBasedModel,PrecisionCutTissueSlice,BiochemicalAssay,SimulatedFluidSystem,PhysicochemicalAssay,PeptideReactivityAssay,OrganOnChip,TissueOnChip,TwoDCellCulture,ThreeDCellCulture,AirLiquidInterfaceCulture,CoCulture,Organoid]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
     protocols: Optional[list[Union[Protocol,DerivationProtocol,TestMethodProtocol]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
 
@@ -1696,7 +1703,7 @@ class AnimalModel(ModelSystem):
 
 class CellularSystem(ModelSystem):
     """
-    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what format the cells are grown.
+    Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, air-liquid interface cultures, and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what format the cells are grown.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['MIACA (Minimum Information About a Cellular Assay) is a '
                       'reporting guideline for cellular assays. This class has not '
@@ -1832,6 +1839,71 @@ class ThreeDCellCulture(CellularSystem):
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
     type: Literal["ThreeDCellCulture"] = Field(default="ThreeDCellCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
+
+
+class AirLiquidInterfaceCulture(CellularSystem):
+    """
+    A cell culture grown on a permeable support, such as a membrane insert, with the apical surface of the cells exposed to air and their basal side in contact with culture medium. The cells may form a single layer, a pseudostratified epithelium or a multilayered tissue. The exposure to air lets airway cells differentiate, and lets aerosols, gases and particles reach the cells directly.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'aliases': ['ALI culture', 'air-lifted culture'],
+         'comments': ['A class of its own, beside TwoDCellCulture and '
+                      'ThreeDCellCulture, because the literature calls these cultures '
+                      '2D, 2.5D and 3D, and what defines them is the exposure to air '
+                      'rather than the number of dimensions. Use this class whichever '
+                      'of those a source says. (namo#159)',
+                      'Cells taken from an organoid and grown as a layer at an '
+                      'air-liquid interface are this class. Organoids or pieces of '
+                      'tissue embedded in a matrix, such as collagen, on an insert are '
+                      'not, although that method is also called an air-liquid '
+                      'interface culture: use Organoid, ThreeDCellCulture or '
+                      'ExplantSystem, whichever fits.',
+                      'A microfluidic device with an air-liquid interface is a '
+                      'MicrophysiologicalSystem. Record the interface as AIR_LIQUID in '
+                      'the interface_type of its microfluidic_design.',
+                      'Not settled in namo#159: whether this class should also take '
+                      'air-liquid interface cultures of two or more cell types '
+                      'cultured together, which are CoCulture for now, and '
+                      'reconstructed human epidermis and cornea-like epithelium, which '
+                      'are ThreeDCellCulture for now. One cell source that '
+                      'differentiates into several cell types, as airway basal cells '
+                      'do, is not a co-culture.'],
+         'from_schema': 'https://w3id.org/monarch-initiative/namo',
+         'see_also': ['https://doi.org/10.1089/aivt.2017.0034',
+                      'https://doi.org/10.1016/j.crtox.2020.08.002']})
+
+    cell_types: Optional[list[Cell]] = Field(default=None, description="""The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'CellTypeEnum'}],
+         'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'ExplantSystem']} })
+    cell_source: Optional[list[CellSourceEnum]] = Field(default=None, description="""How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    cell_source_description: Optional[str] = Field(default=None, description="""Free-text detail on where the cells came from that cell_source, donor_tissue_state and donor_disease do not hold: the donor or patient, the tissue, the supplier, a genotype.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem', 'CellPopulation']} })
+    donor_tissue_state: Optional[list[DonorTissueStateEnum]] = Field(default=None, description="""Whether the tissue the cells came from was healthy or diseased. Give both values when the model combines cells from healthy and diseased tissue, and list cell_populations to say which cells came from which. Leave it unset when the source does not say. This is a fact about the cells' origin, not about what the model is used for: a model built from healthy donor cells can still model a disease, and the disease a model stands in for is recorded on its ModelsRelationship. (namo#124)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    donor_disease: Optional[list[Disease]] = Field(default=None, description="""The disease of the tissue the cells came from, as a MONDO term, when donor_tissue_state is DISEASED. On a model system it covers all of the model's cells, so it says only that some of them came from tissue with that disease; where the cells came from more than one tissue, list cell_populations to say which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070 (neoplasm) and its descendants. A cell line from a tumour takes the tumour's disease here. (namo#124)""", json_schema_extra = { "linkml_meta": {'bindings': [{'binds_value_of': 'id',
+                       'obligation_level': 'REQUIRED',
+                       'range': 'DiseaseEnum'}],
+         'domain_of': ['CellularSystem',
+                       'MicrophysiologicalSystem',
+                       'ExplantSystem',
+                       'CellPopulation']} })
+    cell_populations: Optional[list[CellPopulation]] = Field(default=None, description="""The model's cells grouped by cell type and origin: one population for each cell type from each source or tissue, so that healthy and diseased fibroblasts from the same patient are two populations. Give it when the model's cells came from more than one source or tissue and the record has to say which came from where: tumour cells from tumour tissue and T cells from blood, say. When it is given, every cell type in cell_types has a population. A model whose cells all came from one source does not need it. (namo#24)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    passage_range: Optional[str] = Field(default=None, description="""Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    authentication_method: Optional[str] = Field(default=None, description="""Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem', 'MicrophysiologicalSystem']} })
+    differentiation_method: Optional[str] = Field(default=None, description="""Method used to differentiate the cells into the cell type or structure being modeled (e.g., directed differentiation protocol)""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
+    culture_conditions: Optional[str] = Field(default=None, description="""Standard culture conditions and media used""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellularSystem']} })
+    models: Optional[list[ModelsRelationship]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    protocols: Optional[list[str]] = Field(default=None, description="""The ids of the protocols this model system is made or run by. Each protocol record stands on its own; see Protocol.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    studies: Optional[list[str]] = Field(default=None, description="""The ids of the studies that used this model system. Each study holds what was specific to its use of it: its context of use, perturbations and endpoints.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'ModelSystem']} })
+    references: Optional[list[Reference]] = Field(default=None, description="""Literature references that describe, validate, or support this model system""", json_schema_extra = { "linkml_meta": {'domain_of': ['Study', 'ModelSystem', 'Protocol']} })
+    database_entries: Optional[list[DatabaseEntry]] = Field(default=None, description="""The entries for this model system in databases that hold it, one item per entry. A database that lists the model system more than once, for example once per endpoint, gets one item for each entry. Two records that name the same entry describe the same model system. A publication goes in `references`, not here.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ModelSystem']} })
+    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'Reference', 'BiolinkEntity'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'KeyEventReference', 'Database', 'BiolinkEntity'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing', 'BiolinkEntity'], 'slot_uri': 'schema:description'} })
+    type: Literal["AirLiquidInterfaceCulture"] = Field(default="AirLiquidInterfaceCulture", json_schema_extra = { "linkml_meta": {'designates_type': True, 'domain_of': ['NamedThing']} })
 
 
 class CoCulture(CellularSystem):
@@ -4838,6 +4910,7 @@ AnimalModel.model_rebuild()
 CellularSystem.model_rebuild()
 TwoDCellCulture.model_rebuild()
 ThreeDCellCulture.model_rebuild()
+AirLiquidInterfaceCulture.model_rebuild()
 CoCulture.model_rebuild()
 Organoid.model_rebuild()
 MicrophysiologicalSystem.model_rebuild()
