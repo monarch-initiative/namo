@@ -46,6 +46,7 @@ The first version of this page read NAMO at `292eb6a`. Since then:
 - `Organoid.organ_modeled` and `OrganOnChip.organ_modeled` accept any anatomical structure, not only organs.
 - The class for non-animal model systems, which was defined as a model system "that does not involve the use of animals", was removed ([#140](https://github.com/monarch-initiative/namo/issues/140)). `CellularSystem`, `MicrophysiologicalSystem`, `CellFreeSystem`, `InSilicoModel`, `ExplantSystem` and `AnimalModel` are all direct children of `ModelSystem`.
 - `ExplantSystem` and `PrecisionCutTissueSlice` were added for ex vivo methods ([#55](https://github.com/monarch-initiative/namo/issues/55)).
+- `AirLiquidInterfaceCulture` was added for cells grown on a permeable support and exposed to air ([#159](https://github.com/monarch-initiative/namo/issues/159)). The Air-Liquid Interface row below was read before it existed.
 - The schema description and the home page now define each of the 3Rs and state that NAMO's scope is all three.
 
 The registry still pins NAMO at `292eb6a`, 13 commits behind. Its 69 records that fill `cell_source` hold free text such as "pluripotent stem cells" and "adult tissue", which will need mapping to `CellSourceEnum` when the pin moves.

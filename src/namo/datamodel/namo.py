@@ -1,5 +1,5 @@
 # Auto generated from namo.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-27T21:50:07
+# Generation date: 2026-12-28T22:11:30
 # Schema: namo
 #
 # id: https://w3id.org/monarch-initiative/namo
@@ -74,6 +74,10 @@
 #
 #   - **[2D Cell Cultures](TwoDCellCulture.md)**: Monolayer cell culture systems with specialized
 #     configurations, substrates, and culture conditions optimized for specific applications.
+#
+#   - **[Air-Liquid Interface Cultures](AirLiquidInterfaceCulture.md)**: Cells grown on a permeable
+#     support with their apical surface exposed to air, such as airway epithelium used to test
+#     inhaled aerosols, gases and particles.
 #
 #   - **[Co-Culture Systems](CoCulture.md)**: Multi-cell-type culture systems that model cellular
 #     interactions, tissue interfaces, and organ-level communication pathways.
@@ -340,6 +344,10 @@ class TwoDCellCultureId(CellularSystemId):
 
 
 class ThreeDCellCultureId(CellularSystemId):
+    pass
+
+
+class AirLiquidInterfaceCultureId(CellularSystemId):
     pass
 
 
@@ -789,8 +797,8 @@ class AnimalModel(ModelSystem):
 class CellularSystem(ModelSystem):
     """
     Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems,
-    and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what
-    format the cells are grown.
+    air-liquid interface cultures, and co-cultures. Use this class directly when the source says the model is a cell
+    culture and does not say in what format the cells are grown.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -920,6 +928,33 @@ class ThreeDCellCulture(CellularSystem):
 
         if self.size_range is not None and not isinstance(self.size_range, str):
             self.size_range = str(self.size_range)
+
+        super().__post_init__(**kwargs)
+        self.type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class AirLiquidInterfaceCulture(CellularSystem):
+    """
+    A cell culture grown on a permeable support, such as a membrane insert, with the apical surface of the cells
+    exposed to air and their basal side in contact with culture medium. The cells may form a single layer, a
+    pseudostratified epithelium or a multilayered tissue. The exposure to air lets airway cells differentiate, and
+    lets aerosols, gases and particles reach the cells directly.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = NAMO["AirLiquidInterfaceCulture"]
+    class_class_curie: ClassVar[str] = "namo:AirLiquidInterfaceCulture"
+    class_name: ClassVar[str] = "AirLiquidInterfaceCulture"
+    class_model_uri: ClassVar[URIRef] = NAMO.AirLiquidInterfaceCulture
+
+    id: Union[str, AirLiquidInterfaceCultureId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, AirLiquidInterfaceCultureId):
+            self.id = AirLiquidInterfaceCultureId(self.id)
 
         super().__post_init__(**kwargs)
         self.type = str(self.class_name)

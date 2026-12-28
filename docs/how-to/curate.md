@@ -79,6 +79,8 @@ with its cells never dissociated? (Often called ex vivo.)
     └─ No: Is it self-organizing from stem cells?
         ├─ Yes: Use Organoid guide
         └─ No: Consider the other classes
+            ├─ Cells on a permeable support, apical side exposed to air →
+            │   AirLiquidInterfaceCulture
             ├─ 3D cell culture without microfluidics → ThreeDCellCulture
             ├─ Cell culture, format not stated → CellularSystem
             ├─ No intact cells (in chemico) → CellFreeSystem or a subclass
@@ -109,6 +111,7 @@ then cultured are a `CellularSystem`.
 | `TissueOnChip` | No | Microfluidic, tissue function | `anatomical_structure_modeled`, `microfluidic_design` |
 | `MicrophysiologicalSystem` | **Yes** | Use concrete subclasses above | N/A |
 | `ThreeDCellCulture` | No | 3D without microfluidics | `three_d_architecture` |
+| `AirLiquidInterfaceCulture` | No | Cells on a permeable support, exposed to air; not 2D or 3D | None beyond `id` and `name` |
 | `CellularSystem` | No | Use directly only when the culture format is not stated | None beyond `id` and `name` |
 | `InSilicoModel` | No | Use directly only when no subclass fits | None beyond `id` and `name` |
 | `ExplantSystem` | No | Intact tissue or organ kept outside the body | None beyond `id` and `name`; give `tissue_of_origin` and `species` |

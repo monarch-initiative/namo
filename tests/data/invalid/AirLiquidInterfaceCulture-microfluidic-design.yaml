@@ -1,0 +1,11 @@
+# Invalid: an air-liquid interface culture has no microfluidic_design. A
+# microfluidic device with an air-liquid interface is an OrganOnChip or a
+# TissueOnChip, and records the interface in its interface_type.
+id: "namo:example/airliquidinterfaceculture-microfluidic-design"
+name: "Airway chip typed as an air-liquid interface culture"
+type: "AirLiquidInterfaceCulture"
+microfluidic_design:
+  id: "namo:example/airway-chip-design"
+  name: "Airway chip"
+  interface_type:
+    - AIR_LIQUID

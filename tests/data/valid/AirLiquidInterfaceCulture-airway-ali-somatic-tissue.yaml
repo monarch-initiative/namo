@@ -7,13 +7,13 @@
 # donors' airways were healthy.
 # Written from the nams-registry record
 # airway-epithelium-ali-large-airway-adult-tissue.
-id: "twodcellculture:airway_ali_adult_tissue"
+id: "airliquidinterfaceculture:airway_ali_adult_tissue"
 name: "Large airway epithelium at the air-liquid interface"
 description: >-
   Human bronchial or nasal epithelial cells grown on a permeable insert with
   the apical surface exposed to air, where they form a pseudostratified
   epithelium of basal, ciliated and goblet cells.
-type: "TwoDCellCulture"
+type: "AirLiquidInterfaceCulture"
 cell_types:
   - id: "CL:0002633"
     name: "respiratory basal cell"
